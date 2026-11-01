@@ -1,0 +1,43 @@
+0.0%┣                                               ┫ 0/10 [00:00<00:-1, -0s/it]
+[1A10.0%┣████▏                                     ┫ 1/10 [00:00<Inf:Inf, InfGs/it]
+[1A100.0%┣████████████████████████████████████████████┫ 10/10 [00:00<00:00, 35it/s]
+0.0%┣                                               ┫ 0/10 [00:00<00:-1, -0s/it]
+[1A10.0%┣████▏                                     ┫ 1/10 [00:01<Inf:Inf, InfGs/it]
+[1A100.0%┣████████████████████████████████████████████┫ 10/10 [00:01<00:00, 13it/s]
+m = 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000   5%  ETA: 0:01:10[Km = 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 100% Time: 0:00:04[K
+Loading MDP from /root/check/analysis/freeway_10_fs30/consolidated.npz...
+Running value iteration...
+Loading value distributions...
+[k=1] calculating sample complexity
+  failure probability <= 0.0
+  failure probability <= 0.0
+  failure probability <= 0.0
+  failure probability <= 0.0
+  failure probability <= 0.0
+  failure probability <= 1.6352658277392698e-9
+  failure probability <= 0.5020222383110007
+  failure probability <= 0.012654272768722203
+  failure probability <= 0.13661959591102144
+  failure probability <= 0.26506955888515527
+  failure probability <= 0.3978624806537219
+  failure probability <= 0.4455310645441558
+  failure probability <= 0.4728460814962413
+  failure probability <= 0.48719707555347863
+[k=2] calculating sample complexity
+  failure probability <= 0.0
+  failure probability <= 0.0
+  failure probability <= 0.0
+  failure probability <= 0.0
+  failure probability <= 0.0
+  failure probability <= 1.901402399083351e-10
+  failure probability <= 0.7531803834697377
+  failure probability <= 0.011879998882352312
+  failure probability <= 0.23329956951698505
+  failure probability <= 0.5559264475114157
+  failure probability <= 0.36684618630560223
+  failure probability <= 0.455219366275932
+  failure probability <= 0.5087398666447294
+  failure probability <= 0.484417085320918
+  failure probability <= 0.49632774201799384
+Results: {"sample_complexity":11100,"k_results":{"2":{"sample_complexity":54900,"effective_horizon":5.741878646885593419415856250921906086063394684760120928935734583789700676346726},"1":{"sample_complexity":11100,"effective_horizon":4.286799128218272844528773667030251674072912767374969415312432433507512658199939}},"effective_horizon":4.286799128218272844528773667030251674072912767374969415312432433507512658199939}
+Saving results to /root/check/analysis/freeway_10_fs30/consolidated_gorp_bounds.json...

@@ -1,0 +1,4 @@
+DQN expl=0.1      n=3 median=128202  per-seed=[189759, 121908, 128202]
+    ['exit=0 wall=427s', 'exit=0 wall=241s', 'exit=0 wall=250s']
+PPO n_steps=128   n=3 median=236024  per-seed=[340640, 213248, 236024]
+    ['exit=0 wall=283s', 'exit=0 wall=174s', 'exit=0 wall=180s']

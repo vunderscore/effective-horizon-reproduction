@@ -1,0 +1,407 @@
+0.0%┣                                              ┫ 0/100 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                         ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1A100.0%┣█████████████████████████████████████████┫ 100/100 [00:00<00:00, 308it/s]
+0.0%┣                                              ┫ 0/100 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                         ┫ 1/100 [00:01<Inf:Inf, InfGs/it]
+[1A27.0%┣███████████▉                                ┫ 27/100 [00:01<00:02, 37it/s]
+[1A51.0%┣██████████████████████▍                     ┫ 51/100 [00:01<00:01, 67it/s]
+[1A66.0%┣█████████████████████████████               ┫ 66/100 [00:01<00:00, 81it/s]
+[1A94.0%┣████████████████████████████████████████▍  ┫ 94/100 [00:01<00:00, 109it/s]
+[1A100.0%┣█████████████████████████████████████████┫ 100/100 [00:01<00:00, 116it/s]
+Trying k = 1 0.0%┣                                 ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 1 1.0%┣▎                            ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 1 100.0%┣████████████████████████████┫ 100/100 [00:00<00:00, 531it/s]
+0.0%┣                                              ┫ 0/100 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                         ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1A100.0%┣████████████████████████████████████████┫ 100/100 [00:00<00:00, 1.6kit/s]
+0.0%┣                                              ┫ 0/100 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                         ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1A30.0%┣█████████████                              ┫ 30/100 [00:00<00:00, 284it/s]
+[1A56.0%┣████████████████████████                   ┫ 56/100 [00:00<00:00, 361it/s]
+[1A65.0%┣████████████████████████████               ┫ 65/100 [00:00<00:00, 305it/s]
+[1A100.0%┣█████████████████████████████████████████┫ 100/100 [00:00<00:00, 396it/s]
+0.0%┣                                              ┫ 0/100 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                         ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1A100.0%┣█████████████████████████████████████████┫ 100/100 [00:00<00:00, 633it/s]
+Trying k = 1 0.0%┣                                 ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 1 1.0%┣▎                            ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 1 59.0%┣█████████████████▊            ┫ 59/100 [00:00<00:00, 168it/s]
+[1ATrying k = 1 100.0%┣████████████████████████████┫ 100/100 [00:00<00:00, 256it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A61.6%┣███████████████████████████▏                ┫ 61/99 [00:00<00:00, 367it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 485it/s]
+Trying k = 2 0.0%┣                                 ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 2 1.0%┣▎                            ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 2 78.0%┣███████████████████████▍      ┫ 78/100 [00:00<00:00, 749it/s]
+[1ATrying k = 2 100.0%┣████████████████████████████┫ 100/100 [00:00<00:00, 874it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A50.5%┣██████████████████████▎                     ┫ 50/99 [00:00<00:00, 483it/s]
+[1A83.8%┣█████████████████████████████████████       ┫ 83/99 [00:00<00:00, 539it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 556it/s]
+Trying k = 3 0.0%┣                                 ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 3 1.0%┣▎                            ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 3 56.0%┣████████████████▉             ┫ 56/100 [00:00<00:00, 538it/s]
+[1ATrying k = 3 100.0%┣████████████████████████████┫ 100/100 [00:00<00:00, 668it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A46.5%┣████████████████████▌                       ┫ 46/99 [00:00<00:00, 442it/s]
+[1A83.8%┣█████████████████████████████████████       ┫ 83/99 [00:00<00:00, 538it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 563it/s]
+Trying k = 4 0.0%┣                                 ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 4 1.0%┣▎                            ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 4 66.0%┣███████████████████▉          ┫ 66/100 [00:00<00:00, 647it/s]
+[1ATrying k = 4 100.0%┣████████████████████████████┫ 100/100 [00:00<00:00, 730it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A47.5%┣█████████████████████                       ┫ 47/99 [00:00<00:00, 458it/s]
+[1A80.8%┣███████████████████████████████████▋        ┫ 80/99 [00:00<00:00, 523it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 541it/s]
+Trying k = 5 0.0%┣                                 ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 5 1.0%┣▎                            ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 5 56.0%┣████████████████▉             ┫ 56/100 [00:00<00:00, 547it/s]
+[1ATrying k = 5 78.0%┣███████████████████████▍      ┫ 78/100 [00:00<00:00, 412it/s]
+[1ATrying k = 5 100.0%┣████████████████████████████┫ 100/100 [00:00<00:00, 501it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A54.5%┣████████████████████████                    ┫ 54/99 [00:00<00:00, 529it/s]
+[1A93.9%┣█████████████████████████████████████████▍  ┫ 93/99 [00:00<00:00, 608it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 617it/s]
+Trying k = 6 0.0%┣                                 ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 6 1.0%┣▎                            ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 6 62.0%┣██████████████████▋           ┫ 62/100 [00:00<00:00, 604it/s]
+[1ATrying k = 6 100.0%┣████████████████████████████┫ 100/100 [00:00<00:00, 688it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A55.6%┣████████████████████████▌                   ┫ 55/99 [00:00<00:00, 537it/s]
+[1A97.0%┣██████████████████████████████████████████▊ ┫ 96/99 [00:00<00:00, 629it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 634it/s]
+Trying k = 7 0.0%┣                                 ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 7 1.0%┣▎                            ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 7 70.0%┣█████████████████████         ┫ 70/100 [00:00<00:00, 686it/s]
+[1ATrying k = 7 100.0%┣████████████████████████████┫ 100/100 [00:00<00:00, 788it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A55.6%┣████████████████████████▌                   ┫ 55/99 [00:00<00:00, 538it/s]
+[1A98.0%┣███████████████████████████████████████████▏┫ 97/99 [00:00<00:00, 634it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 633it/s]
+Trying k = 8 0.0%┣                                 ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 8 1.0%┣▎                            ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 8 73.0%┣██████████████████████        ┫ 73/100 [00:00<00:00, 719it/s]
+[1ATrying k = 8 100.0%┣████████████████████████████┫ 100/100 [00:00<00:00, 821it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A47.5%┣█████████████████████                       ┫ 47/99 [00:00<00:00, 448it/s]
+[1A85.9%┣█████████████████████████████████████▉      ┫ 85/99 [00:00<00:00, 548it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 560it/s]
+Trying k = 9 0.0%┣                                 ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 9 1.0%┣▎                            ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 9 55.0%┣████████████████▌             ┫ 55/100 [00:00<00:00, 538it/s]
+[1ATrying k = 9 78.0%┣███████████████████████▍      ┫ 78/100 [00:00<00:00, 398it/s]
+[1ATrying k = 9 100.0%┣████████████████████████████┫ 100/100 [00:00<00:00, 471it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A49.5%┣█████████████████████▉                      ┫ 49/99 [00:00<00:00, 475it/s]
+[1A84.8%┣█████████████████████████████████████▍      ┫ 84/99 [00:00<00:00, 545it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 576it/s]
+Trying k = 10 0.0%┣                                ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 10 1.0%┣▎                           ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 10 76.0%┣██████████████████████       ┫ 76/100 [00:00<00:00, 744it/s]
+[1ATrying k = 10 100.0%┣███████████████████████████┫ 100/100 [00:00<00:00, 859it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A56.6%┣█████████████████████████                   ┫ 56/99 [00:00<00:00, 546it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 644it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 644it/s]
+Trying k = 11 0.0%┣                                ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 11 1.0%┣▎                           ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 11 72.0%┣████████████████████▉        ┫ 72/100 [00:00<00:00, 707it/s]
+[1ATrying k = 11 100.0%┣███████████████████████████┫ 100/100 [00:00<00:00, 835it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A59.6%┣██████████████████████████▎                 ┫ 59/99 [00:00<00:00, 573it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 668it/s]
+Trying k = 12 0.0%┣                                ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 12 1.0%┣▎                           ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 12 77.0%┣██████████████████████▎      ┫ 77/100 [00:00<00:00, 756it/s]
+[1ATrying k = 12 100.0%┣███████████████████████████┫ 100/100 [00:00<00:00, 866it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A52.5%┣███████████████████████▏                    ┫ 52/99 [00:00<00:00, 508it/s]
+[1A88.9%┣███████████████████████████████████████▏    ┫ 88/99 [00:00<00:00, 573it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 583it/s]
+Trying k = 13 0.0%┣                                ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 13 1.0%┣▎                           ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 13 61.0%┣█████████████████▊           ┫ 61/100 [00:00<00:00, 596it/s]
+[1ATrying k = 13 100.0%┣███████████████████████████┫ 100/100 [00:00<00:00, 710it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A48.5%┣█████████████████████▍                      ┫ 48/99 [00:00<00:00, 465it/s]
+[1A89.9%┣███████████████████████████████████████▋    ┫ 89/99 [00:00<00:00, 581it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 600it/s]
+Trying k = 14 0.0%┣                                ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 14 1.0%┣▎                           ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 14 28.0%┣████████▏                    ┫ 28/100 [00:00<00:00, 268it/s]
+[1ATrying k = 14 92.0%┣██████████████████████████▊  ┫ 92/100 [00:00<00:00, 602it/s]
+[1ATrying k = 14 100.0%┣███████████████████████████┫ 100/100 [00:00<00:00, 648it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A61.6%┣███████████████████████████▏                ┫ 61/99 [00:00<00:00, 593it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 696it/s]
+Trying k = 15 0.0%┣                                ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 15 1.0%┣▎                           ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 15 75.0%┣█████████████████████▊       ┫ 75/100 [00:00<00:00, 728it/s]
+[1ATrying k = 15 100.0%┣███████████████████████████┫ 100/100 [00:00<00:00, 846it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A62.6%┣███████████████████████████▋                ┫ 62/99 [00:00<00:00, 607it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 652it/s]
+Trying k = 16 0.0%┣                                ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 16 1.0%┣▎                           ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 16 68.0%┣███████████████████▊         ┫ 68/100 [00:00<00:00, 667it/s]
+[1ATrying k = 16 100.0%┣███████████████████████████┫ 100/100 [00:00<00:00, 795it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A53.5%┣███████████████████████▋                    ┫ 53/99 [00:00<00:00, 515it/s]
+[1A97.0%┣██████████████████████████████████████████▊ ┫ 96/99 [00:00<00:00, 624it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 629it/s]
+0.0%┣                                              ┫ 0/100 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                         ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1A100.0%┣████████████████████████████████████████┫ 100/100 [00:00<00:00, 1.7kit/s]
+0.0%┣                                              ┫ 0/100 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                         ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1A30.0%┣█████████████                              ┫ 30/100 [00:00<00:00, 221it/s]
+[1A60.0%┣█████████████████████████▉                 ┫ 60/100 [00:00<00:00, 323it/s]
+[1A100.0%┣█████████████████████████████████████████┫ 100/100 [00:00<00:00, 442it/s]
+Trying k = 1 0.0%┣                                 ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 1 1.0%┣▎                            ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 1 67.0%┣████████████████████          ┫ 67/100 [00:00<00:00, 536it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A48.5%┣█████████████████████▍                      ┫ 48/99 [00:00<00:00, 253it/s]
+[1A91.9%┣████████████████████████████████████████▌   ┫ 91/99 [00:00<00:00, 380it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 399it/s]
+Trying k = 2 0.0%┣                                 ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 2 1.0%┣▎                            ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A47.5%┣█████████████████████                       ┫ 47/99 [00:00<00:00, 456it/s]
+[1A56.6%┣█████████████████████████                   ┫ 56/99 [00:00<00:00, 362it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 488it/s]
+Trying k = 3 0.0%┣                                 ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 3 1.0%┣▎                            ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 3 74.0%┣██████████████████████▏       ┫ 74/100 [00:00<00:00, 726it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A56.6%┣█████████████████████████                   ┫ 56/99 [00:00<00:00, 545it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 648it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 647it/s]
+Trying k = 4 0.0%┣                                 ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 4 1.0%┣▎                            ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 4 45.0%┣█████████████▌                ┫ 45/100 [00:00<00:00, 426it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A56.6%┣█████████████████████████                   ┫ 56/99 [00:00<00:00, 548it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 664it/s]
+Trying k = 5 0.0%┣                                 ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 5 1.0%┣▎                            ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A51.5%┣██████████████████████▊                     ┫ 51/99 [00:00<00:00, 424it/s]
+[1A96.0%┣██████████████████████████████████████████▎ ┫ 95/99 [00:00<00:00, 557it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 566it/s]
+Trying k = 6 0.0%┣                                 ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 6 1.0%┣▎                            ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A47.5%┣█████████████████████                       ┫ 47/99 [00:00<00:00, 456it/s]
+[1A80.8%┣███████████████████████████████████▋        ┫ 80/99 [00:00<00:00, 519it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 558it/s]
+Trying k = 7 0.0%┣                                 ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 7 1.0%┣▎                            ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A46.5%┣████████████████████▌                       ┫ 46/99 [00:00<00:00, 449it/s]
+[1A92.9%┣█████████████████████████████████████████   ┫ 92/99 [00:00<00:00, 601it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 615it/s]
+Trying k = 8 0.0%┣                                 ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 8 1.0%┣▎                            ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A58.6%┣█████████████████████████▉                  ┫ 58/99 [00:00<00:00, 563it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 664it/s]
+Trying k = 9 0.0%┣                                 ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 9 1.0%┣▎                            ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A56.6%┣█████████████████████████                   ┫ 56/99 [00:00<00:00, 542it/s]
+[1A98.0%┣███████████████████████████████████████████▏┫ 97/99 [00:00<00:00, 630it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 633it/s]
+Trying k = 10 0.0%┣                                ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 10 1.0%┣▎                           ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A58.6%┣█████████████████████████▉                  ┫ 58/99 [00:00<00:00, 568it/s]
+[1A90.9%┣████████████████████████████████████████    ┫ 90/99 [00:00<00:00, 588it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 608it/s]
+Trying k = 11 0.0%┣                                ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 11 1.0%┣▎                           ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A55.6%┣████████████████████████▌                   ┫ 55/99 [00:00<00:00, 536it/s]
+[1A91.9%┣████████████████████████████████████████▌   ┫ 91/99 [00:00<00:00, 594it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 599it/s]
+Trying k = 12 0.0%┣                                ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 12 1.0%┣▎                           ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A44.4%┣███████████████████▋                        ┫ 44/99 [00:00<00:00, 426it/s]
+[1A89.9%┣███████████████████████████████████████▋    ┫ 89/99 [00:00<00:00, 580it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 592it/s]
+Trying k = 13 0.0%┣                                ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 13 1.0%┣▎                           ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A53.5%┣███████████████████████▋                    ┫ 53/99 [00:00<00:00, 514it/s]
+[1A92.9%┣█████████████████████████████████████████   ┫ 92/99 [00:00<00:00, 597it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 599it/s]
+Trying k = 14 0.0%┣                                ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 14 1.0%┣▎                           ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 14 63.0%┣██████████████████▎          ┫ 63/100 [00:00<00:00, 616it/s]
+0.0%┣                                               ┫ 0/99 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                          ┫ 1/99 [00:00<Inf:Inf, InfGs/it]
+[1A53.5%┣███████████████████████▋                    ┫ 53/99 [00:00<00:00, 515it/s]
+[1A96.0%┣██████████████████████████████████████████▎ ┫ 95/99 [00:00<00:00, 622it/s]
+[1A100.0%┣███████████████████████████████████████████┫ 99/99 [00:00<00:00, 629it/s]
+Trying k = 15 0.0%┣                                ┫ 0/100 [00:00<00:-5, -0s/it]
+[1ATrying k = 15 1.0%┣▎                           ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1ATrying k = 15 88.0%┣█████████████████████████▌   ┫ 88/100 [00:00<00:00, 865it/s]
+[1ATrying k = 15 100.0%┣███████████████████████████┫ 100/100 [00:00<00:00, 955it/s]
+0.0%┣                                              ┫ 0/100 [00:00<00:-5, -0s/it]
+[1A1.0%┣▍                                         ┫ 1/100 [00:00<Inf:Inf, InfGs/it]
+[1A100.0%┣█████████████████████████████████████████┫ 100/100 [00:00<00:00, 678it/s]
+Loading MDP from /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated.npz...
+Running distributional value iteration...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_100.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_99.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_98.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_97.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_96.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_95.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_94.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_93.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_92.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_91.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_90.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_89.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_88.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_87.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_86.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_85.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_84.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_83.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_82.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_81.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_80.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_79.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_78.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_77.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_76.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_75.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_74.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_73.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_72.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_71.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_70.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_69.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_68.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_67.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_66.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_65.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_64.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_63.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_62.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_61.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_60.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_59.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_58.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_57.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_56.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_55.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_54.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_53.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_52.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_51.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_50.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_49.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_48.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_47.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_46.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_45.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_44.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_43.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_42.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_41.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_40.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_39.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_38.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_37.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_36.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_35.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_34.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_33.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_32.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_31.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_30.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_29.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_28.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_27.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_26.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_25.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_24.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_23.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_22.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_21.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_20.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_19.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_18.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_17.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_16.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_15.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_14.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_13.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_12.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_11.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_10.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_9.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_8.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_7.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_6.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_5.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_4.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_3.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_2.npy...
+Saving /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed_value_dists_1.npy...
+Calculating minimum k...
+Calculating effective horizon...
+H_1 = 17.48002195818831424723943399957135758072440917027313584800689192244984356654795
+H_2 = 17.60577106285913680622528068986832918934224996043735051634055025861724715433725
+H_3 = 17.70833208373965273105435865711250598290050914333304471318647431463860253162853
+H_4 = 17.7949398072902951914086598722957977542531898939709890902638829211397312503862
+H_5 = 17.86989565191966484901279879196579368912076516869299912942266497379005148514622
+H_6 = 18.32281906997134955001894725778097157529699205551486199005107758414850054936788
+H_7 = 18.38188946683171310904333806534597312368088089365085063160557703597496920650645
+H_8 = 18.43530192123753884859366834785548649236931627265640782363677780148137756384778
+H_9 = 18.48404620001086947783343877745739431205178283759025090458962330793535917510181
+H_10 = 18.52887315069246976691428286616365812309298687686761335473820238334522894533071
+H_11 = 18.9572187373865287875949565582433852510366734814581251759381917852832755428882
+H_12 = 18.99583961302619718742975630664148355795436514701097003711940777073587223224899
+H_13 = 19.03196318418055995927798059682456084069429415468340563903804732553995081668525
+H_14 = 19.45274824491112032542546687475444898285789331974286930784752962099060071206916
+H_15 = 19.48475525366167931944095863415541886009356806083132469586771363758792336510977
+H_16 = 16.0
+Calculating EPW...
+Calculating minimum state occupancy measure...
+Results: {"min_k":1,"effective_horizon_results":{"ms":[6667295335345,1392035355359,278809136916,54268730212,10344878490,3881656204,719169930,131899527,23989567,4332647,1555678,277857,49406,17501,3089,1],"effective_horizon":16.0,"gaps":[1.7014579925843832e-11,1.02087479555063e-10,6.12524877330378e-10,3.6751492639822676e-9,2.2050895583893606e-8,6.615268675168082e-8,3.9691612051008487e-7,2.381496723060509e-6,1.4288980338363054e-5,8.573388203017832e-5,0.00025720164609053495,0.0015432098765432098,0.009259259259259259,0.027777777777777776,0.16666666666666666,null],"vars":[1.7014579925843832e-11,1.02087479555063e-10,6.12524877330378e-10,3.6751492639822676e-9,2.2050895583893606e-8,6.615268675168082e-8,3.9691612051008487e-7,2.381496723060509e-6,1.4288980338363054e-5,8.573388203017832e-5,0.00025720164609053495,0.0015432098765432098,0.009259259259259259,0.027777777777777776,0.16666666666666666,0.771653863289306],"ks":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]},"effective_horizon":16.0,"epw":15,"min_occupancy_results":{"min_state_occupancy":2.175083902681471e-6,"min_sum_state_action_occupancy":4.8480201837265155e-6,"min_sum_state_occupancy":2.9088121102359094e-5,"min_state_action_occupancy":3.6251398378024517e-7}}
+Saving results to /root/check/analysis/MiniGrid-KeyCorridorS3R1-v0/consolidated_analyzed.json...

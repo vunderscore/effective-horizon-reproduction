@@ -218,3 +218,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# --- Project-specific rules ---
+# Keep run logs under results/ (they are evidence for the reproduction)
+!results/**/*.log
+# Large or regenerable outputs
+results/**/logs/
+*.pt
+*.npz
+__pycache__/

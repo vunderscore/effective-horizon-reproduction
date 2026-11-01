@@ -1,0 +1,10 @@
+DQN expl=0.1      n=5 median=5349  per-seed=[5088, 5220, 5349, 5455, 5789]
+    ['exit=0 wall=340s', 'exit=0 wall=36s', 'exit=0 wall=37s', 'exit=0 wall=37s', 'exit=0 wall=42s']
+DQN expl=1        n=5 median=5666  per-seed=[5432, 5666, 6061, 5972, 5455]
+    ['exit=0 wall=361s', 'exit=0 wall=38s', 'exit=0 wall=37s', 'exit=0 wall=39s', 'exit=0 wall=41s']
+PPO n_steps=128   n=5 median=5272  per-seed=[5640, 5200, 5008, 5360, 5272]
+    ['exit=0 wall=82s', 'exit=0 wall=94s', 'exit=0 wall=25s', 'exit=0 wall=24s', 'exit=0 wall=25s']
+PPO n_steps=1280  n=5 median=5960  per-seed=[6440, 5960, 5968, 5504, 5712]
+    ['exit=0 wall=64s', 'exit=0 wall=64s', 'exit=0 wall=24s', 'exit=0 wall=24s', 'exit=0 wall=23s']
+==> PPO sample complexity (min over hyperparams of median over 5 seeds): 5272
+==> DQN sample complexity (min over hyperparams of median over 5 seeds): 5349

@@ -1,2 +1,75 @@
-# effective-horizon-reproduction
-Reproducibility project for the RL course (p14)
+# Reproducing *Bridging RL Theory and Practice with the Effective Horizon*
+
+Group reproducibility project for the Reinforcement Learning course (UZH, Autumn 2026).
+
+**Paper:** Cassidy Laidlaw, Stuart Russell, Anca Dragan. *Bridging Reinforcement Learning Theory and Practice with the Effective Horizon.* NeurIPS 2023. [arXiv:2304.09853](https://arxiv.org/abs/2304.09853)
+**Authors' code:** [cassidylaidlaw/effective-horizon](https://github.com/cassidylaidlaw/effective-horizon), tested at commit `1a83eb7` (2024-06-26)
+**Dataset:** [BRIDGE v1.1.1 on Zenodo](https://zenodo.org/records/10966777). It is not stored in this repo; the MDP archive is about 18 GB.
+
+## Status
+
+| Stage | Status |
+|---|---|
+| Setup and code check (step 1) | Done. See [`notes/code_check_step1.md`](notes/code_check_step1.md) |
+| Control variables (step 2) | To do |
+| Proposal / scope | To do |
+
+**Code-check headline results:**
+
+- The MDP analysis scripts reproduce the authors' saved outputs **exactly** on 3 MDPs.
+- GORP on Freeway-10 needs 8,700 steps, within its effective-horizon bound of 11,100.
+- PPO/DQN on MiniGrid KeyCorridorS3R1 reproduce within about 1.4× of the paper.
+- On the easiest MDP (Empty-5x5), the released code's success-detection rule creates a floor of about 100 episodes (about 5,300 steps, against the paper's 1,020 and 232).
+
+## Repository layout
+
+```
+setup/      how to install the authors' code, plus the fixes we needed; frozen package versions
+scripts/    our scripts (see below)
+results/    outputs of our runs
+  analysis_check/   recomputed analyze_mdp / compute_gorp_bounds outputs + logs
+  gorp_check/       run_gorp.jl output for Freeway-10
+  rl_check/         PPO/DQN training logs + summary.txt per environment
+notes/      code-check note, deviations log, (later) control-variables table
+report/     proposal, report and poster
+```
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `scripts/compare.py` | Compares our recomputed analysis JSONs with the authors' saved ones, field by field |
+| `scripts/optimal_return.py` | Exact optimal and random-policy return of a tabular MDP (backward induction) |
+| `scripts/run_rl_check.sh` | Runs the paper's PPO/DQN protocol (5 seeds × 2 hyperparameter settings) on one environment |
+| `scripts/summarize_rl.py` | Turns training logs into sample complexities (median over seeds, min over settings) |
+
+### Reproducing the code check
+
+After following [`setup/SETUP.md`](setup/SETUP.md), run from the root of this repo:
+
+```bash
+# 1. MDP analysis (example: Freeway-10, horizon 10)
+cd ~/effective-horizon && export PYTHONPATH=$(pwd)
+OUT=$OLDPWD/results/analysis_check/freeway_10_fs30; mkdir -p $OUT
+cp data/mdps/freeway_10_fs30/consolidated.npz $OUT/
+julia --project=EffectiveHorizon.jl EffectiveHorizon.jl/src/analyze_mdp.jl --mdp $OUT/consolidated.npz --horizon 10
+julia --project=EffectiveHorizon.jl EffectiveHorizon.jl/src/compute_gorp_bounds.jl --mdp $OUT/consolidated.npz \
+      --use_value_dists --horizon 10 --max_k 2 -o $OUT/consolidated_gorp_bounds.json
+cd - && python scripts/compare.py freeway_10_fs30
+
+# 2. GORP (k = 1)
+python scripts/optimal_return.py ~/effective-horizon/data/mdps/freeway_10_fs30/consolidated.npz 10
+julia --project=~/effective-horizon/EffectiveHorizon.jl ~/effective-horizon/EffectiveHorizon.jl/src/run_gorp.jl \
+      --mdp ~/effective-horizon/data/mdps/freeway_10_fs30/consolidated.npz --horizon 10 \
+      --max_sample_complexity 100000000 --num_runs 101 --optimal_return 1 --k 1 -o results/gorp_check/freeway_k1.json
+
+# 3. PPO/DQN
+scripts/run_rl_check.sh BRIDGE/MiniGrid-Empty-5x5-v0 500000
+python scripts/summarize_rl.py results/rl_check/BRIDGE_MiniGrid-Empty-5x5-v0
+```
+
+Horizons for the other bundled MDPs: `maze_easy_l0_30_fs1` uses 30, `MiniGrid-KeyCorridorS3R1-v0` uses 100.
+
+## Deviations from the original setup
+
+All deviations are listed, with reasons, in the deviations log in [`notes/code_check_step1.md`](notes/code_check_step1.md).
