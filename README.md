@@ -12,8 +12,10 @@ Group reproducibility project for the Reinforcement Learning course (UZH, Autumn
 |---|---|
 | Setup and code check (step 1) | Done. See [`notes/code_check_step1.md`](notes/code_check_step1.md) |
 | Paper vs. dataset comparison | Done. See [`notes/dataset_comparison.md`](notes/dataset_comparison.md) |
-| Control variables (step 2) | To do |
-| Proposal / scope | To do |
+| Claims and control variables (step 2) | Done. See [`notes/claims_and_controls.md`](notes/claims_and_controls.md) |
+| Zero-compute checks (Table 2 robustness, Table 3a) | Done. See [`notes/zero_compute_checks.md`](notes/zero_compute_checks.md) |
+| Proposal | Done (shared as a Claude Doc with the TA) |
+| Reruns with full logging (Claims 1, 2a), shaping runs (Claim 3) | To do |
 
 **Code-check headline results:**
 
@@ -27,6 +29,12 @@ Group reproducibility project for the Reinforcement Learning course (UZH, Autumn
 - Our code reproduces the paper's Table 1 and Table 2 exactly from the paper's own numbers.
 - The dataset's DQN numbers are about 6.7× higher than the paper's. On the dataset's numbers, the effective horizon still clearly beats prior bounds for PPO, but not for DQN.
 
+**Zero-compute check headline results:**
+
+- "Effective horizon beats EPW" survives a bootstrap over whole games and dropping MDPs a random policy already solves, for PPO on both sources and DQN on the paper's numbers; it still fails for DQN on the dataset's numbers.
+- A simple baseline, 1 / P(random episode is optimal), comes close to the effective horizon (Spearman 0.69 vs 0.81, paper PPO).
+- Table 3a (reward shaping) from the dataset: holds for PPO (Spearman 0.60), not for DQN (0.20; EPW 0.48).
+
 ## Repository layout
 
 ```
@@ -39,7 +47,7 @@ results/    outputs of our runs
   analysis_check/   recomputed analyze_mdp / compute_gorp_bounds outputs + logs
   gorp_check/       run_gorp.jl output for Freeway-10
   rl_check/         PPO/DQN training logs + summary.txt per environment
-notes/      code-check note, deviations log, (later) control-variables table
+notes/      code-check note, dataset comparison, claims and control variables, zero-compute checks
 report/     proposal, report and poster
 ```
 
@@ -52,6 +60,7 @@ report/     proposal, report and poster
 | `scripts/run_rl_check.sh` | Runs the paper's PPO/DQN protocol (5 seeds × 2 hyperparameter settings) on one environment |
 | `scripts/summarize_rl.py` | Turns training logs into sample complexities (median over seeds, min over settings) |
 | `analysis/compare_paper_dataset.py` | Paper vs. dataset comparison; recomputes Tables 1 and 2 with bootstrap CIs. Run: `python analysis/compare_paper_dataset.py` |
+| `analysis/zero_compute_checks.py` | Table 2 vs simple features, game-clustered bootstrap, per benchmark; Table 3a from the dataset (~4 min). Run: `python analysis/zero_compute_checks.py > results/zero_compute_checks/output.txt` |
 
 The Julia scripts (`analyze_mdp.jl`, `compute_gorp_bounds.jl`, `run_gorp.jl`, …) are part of the **authors'** repo, in `EffectiveHorizon.jl/src/`. We call them; we don't copy them.
 

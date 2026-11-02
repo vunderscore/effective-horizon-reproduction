@@ -1,0 +1,45 @@
+# CLAUDE.md
+
+Context for Claude (and new teammates) working in this repo.
+
+## What this project is
+
+Group reproducibility project (MLRC style) for the UZH Reinforcement Learning course, Autumn 2026. Group: Vishaak Prabakar, Harjot Singh, Arjun Roy, Andrea Fraschetti. Poster session: 15 Dec 2026.
+
+We test claims of Laidlaw, Russell, Dragan, *Bridging RL Theory and Practice with the Effective Horizon* (NeurIPS 2023; we use arXiv v3, 11 Jan 2024). Authors' code: `cassidylaidlaw/effective-horizon` (tested at commit `1a83eb7`), not vendored here. Data: BRIDGE on Zenodo (v1.1.1); only `data/summary.csv` is in this repo, the 18 GB MDP archive is not.
+
+Paper in one paragraph: BRIDGE = 155 deterministic MDPs (67 Atari, 55 Procgen, 33 MiniGrid) with full tabular representations. GORP tries all k-step action sequences, scores each with m random rollouts, and acts greedily. Effective horizon H = min_k (k + log_A m_k); GORP needs T²A^H steps. The paper claims T²A^H predicts PPO/DQN sample complexity better than worst-case, covering-length, EPW and UCB bounds (Table 2), and predicts reward-shaping effects (Table 3a).
+
+## The four claims we test (priority order; drop 4 first)
+
+1. Tables 1 and 2 reproduce (paper numbers, dataset, our reruns).
+2. "H beats prior bounds" survives other success-detection rules (2a, needs reruns) and other evaluation choices (2b, done).
+3. H predicts the effect of reward shaping (reanalysis done; dose-response runs to do).
+4. Independent implementation of H / GORP and the Figure 2 synthetic MDPs (H vs EPW under delayed rewards).
+
+Details, success rules R1–R5, rerun MDP list and control variables: `notes/claims_and_controls.md`.
+
+## Key findings so far (don't rediscover these)
+
+- Authors' Julia analysis reproduces their saved outputs exactly; our Table 1/2 code reproduces the paper's tables exactly from Table G.4.
+- **Three sources of PPO/DQN numbers disagree** (paper G.4, dataset, our rerun of the released code). Dataset DQN is ~6.7× higher than the paper. Cause: different success-detection rules.
+- Released code (`sb3/train.py`, `LogMedianRewardCallback`) stops when the median of the last 100 *training* episodes is optimal, checked only after 100 episodes; greedy eval every 10k steps. On easy MDPs this measures "steps to collect 100 episodes". Appendix F describes a different rule.
+- On dataset numbers, H beats EPW for PPO but not DQN (Spearman diff CI [−0.09, 0.12]). Robust to game-clustered bootstrap and to dropping random-solvable MDPs (`notes/zero_compute_checks.md`).
+- 1/P(random episode optimal) is a strong simple baseline (Spearman 0.69 vs EH 0.81, paper PPO).
+- Table 3a from the dataset: PPO EH Spearman 0.60 (holds); DQN 0.20 (EPW 0.48 better). "No change" has the lowest median ratio for both.
+- Paper Tables G.3 and G.4 disagree on the H bound for 16 MDPs; we use the dataset value (= G.3).
+
+## Working conventions
+
+- Run analysis scripts from the repo root: `python analysis/<script>.py > results/<name>/output.txt`. Every number in `notes/` must be regenerable by a script in `analysis/` or `scripts/`.
+- Use `analysis/load.py` (merges dataset with `data/paper_table_G4.csv`) and `analysis/table2.py` (`bounds`, `metrics`) rather than re-implementing metrics.
+- Sample complexity: `inf` = unsolved within 5M. Spearman over solved MDPs only; AUROC/accuracy predict "solved".
+- Bootstraps: 2,000 resamples, `np.random.default_rng(0)`; prefer resampling whole games (cluster key in `analysis/zero_compute_checks.py`).
+- Training runs: `OMP_NUM_THREADS=1` per run (2-core machines get ~10× slower otherwise); MiniGrid runs take 3–7 min per ~250k steps on CPU.
+- Record every change from the authors' setup in the deviations table in `README.md` with reason and expected impact.
+- `data/summary_sticky.csv` belongs to the follow-up (sticky-action) paper; don't mix it in.
+- Write notes in plain, short language; lead with the result. Notes go in `notes/`, raw outputs in `results/`, proposal/report/poster in `report/`.
+
+## Status / next steps
+
+Done: setup and code check, paper-vs-dataset comparison, claims and control variables, zero-compute checks, proposal (Claude Doc). Next: logging trainer (no early stopping, greedy eval every 1k steps), pilot on DoorKey-8x8, reruns on the 12 MiniGrid MDPs, shaping dose-response, own H implementation. Compute estimate ~80–125 CPU-hours (RenkuLab CPU allocation to request).
