@@ -59,14 +59,14 @@ So the measured number is **"steps needed to collect 100 episodes," not "steps n
 
 | | Per-seed sample complexity | Median | Paper (Table G.4) |
 |---|---|---|---|
-| PPO | 340,640, 213,248, 236,024 | **236,024** | 331,000 |
-| DQN | 189,759, 121,908, 128,202 | **128,202** | 172,000 |
+| PPO | 340,640, 213,248, 236,024 | **236,024** | 331,000 (dataset: 1,100,055) |
+| DQN | 189,759, 121,908, 128,202 | **128,202** | 172,000 (dataset: 1,788,800) |
 
 Each run took 3–7 minutes here with one thread.
 
 **Finding 3: on a medium-difficulty MDP, deep RL does reproduce, and every success came from the training-episode rule.** Our medians are within a factor of about 1.4 of the paper's, which is reasonable given 3 seeds and one hyperparameter setting. But all 6 runs stopped through the "median of last 100 training episodes is optimal" rule. In every run, the most recent deterministic evaluation (argmax/greedy policy) still had return 0. So "found an optimal policy" here means the *stochastic training behaviour* is mostly optimal, not that the greedy policy is. The paper mentions this rule in Appendix F, but in our runs it decided every success. This is worth stating precisely in the report.
 
-**Finding 2: the public code was released after the paper.** In the public git history, the SB3 trainer was added on 2023-12-09 ("Switch to stable baselines 3"), after NeurIPS 2023. Our PDF is the double-blind submission version, and its Appendix F already says SB3. So the authors presumably had private SB3 code, but we can't confirm that the released code is exactly what produced Table G.4. **To do:** get the camera-ready/arXiv version and check whether Appendix F and Table G.4 changed.
+**Finding 2: the public code was released after the paper.** In the public git history, the SB3 trainer was added on 2023-12-09 ("Switch to stable baselines 3"). *Correction (2 Nov):* our PDF is **arXiv v3 (11 Jan 2024), the NeurIPS 2023 camera-ready version**, not the double-blind submission. The "Redacted for double-blind review" lines are leftovers in its datasheet appendix. So the SB3 code existed publicly when this version was posted. The dataset (`summary.csv`) does **not** match the paper's Table G.4 for PPO/DQN either; see `notes/dataset_comparison.md`.
 
 ## Deviations log (setup)
 

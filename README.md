@@ -11,6 +11,7 @@ Group reproducibility project for the Reinforcement Learning course (UZH, Autumn
 | Stage | Status |
 |---|---|
 | Setup and code check (step 1) | Done. See [`notes/code_check_step1.md`](notes/code_check_step1.md) |
+| Paper vs. dataset comparison | Done. See [`notes/dataset_comparison.md`](notes/dataset_comparison.md) |
 | Control variables (step 2) | To do |
 | Proposal / scope | To do |
 
@@ -21,11 +22,19 @@ Group reproducibility project for the Reinforcement Learning course (UZH, Autumn
 - PPO/DQN on MiniGrid KeyCorridorS3R1 reproduce within about 1.4× of the paper.
 - On the easiest MDP (Empty-5x5), the released code's success-detection rule creates a floor of about 100 episodes (about 5,300 steps, against the paper's 1,020 and 232).
 
+**Paper vs. dataset headline results:**
+
+- Our code reproduces the paper's Table 1 and Table 2 exactly from the paper's own numbers.
+- The dataset's DQN numbers are about 6.7× higher than the paper's. On the dataset's numbers, the effective horizon still clearly beats prior bounds for PPO, but not for DQN.
+
 ## Repository layout
 
 ```
 setup/      how to install the authors' code, plus the fixes we needed; frozen package versions
-scripts/    our scripts (see below)
+data/       small published tables: BRIDGE summary.csv / summary_sticky.csv (CC-BY-4.0, authors'),
+            paper_table_G4.csv (Table G.4 of the paper, transcribed by us)
+analysis/   analysis of published numbers (recomputes the paper's Tables 1 and 2)
+scripts/    scripts that run the authors' code and check its outputs (see below)
 results/    outputs of our runs
   analysis_check/   recomputed analyze_mdp / compute_gorp_bounds outputs + logs
   gorp_check/       run_gorp.jl output for Freeway-10
@@ -42,6 +51,9 @@ report/     proposal, report and poster
 | `scripts/optimal_return.py` | Exact optimal and random-policy return of a tabular MDP (backward induction) |
 | `scripts/run_rl_check.sh` | Runs the paper's PPO/DQN protocol (5 seeds × 2 hyperparameter settings) on one environment |
 | `scripts/summarize_rl.py` | Turns training logs into sample complexities (median over seeds, min over settings) |
+| `analysis/compare_paper_dataset.py` | Paper vs. dataset comparison; recomputes Tables 1 and 2 with bootstrap CIs. Run: `python analysis/compare_paper_dataset.py` |
+
+The Julia scripts (`analyze_mdp.jl`, `compute_gorp_bounds.jl`, `run_gorp.jl`, …) are part of the **authors'** repo, in `EffectiveHorizon.jl/src/`. We call them; we don't copy them.
 
 ### Reproducing the code check
 
