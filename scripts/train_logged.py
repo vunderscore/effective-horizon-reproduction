@@ -54,6 +54,8 @@ def parse_args(argv=None):
                    help="default: reward_optimal from data/summary.csv")
     p.add_argument("--out", default=os.path.join(REPO_ROOT, "results", "reruns"))
     p.add_argument("--tag", default="", help="optional extra label for the run directory")
+    p.add_argument("--shaping-scale", type=float, default=None,
+                   help="Claim 3: on a *Shaped env, use reward = base + c * shaping (needs --optimal-return)")
     return p.parse_args(argv)
 
 
@@ -63,6 +65,35 @@ def lookup_optimal_return(env_name):
     if len(row) != 1:
         raise ValueError(f"{env_name} not found in data/summary.csv; pass --optimal-return")
     return float(row.reward_optimal.iloc[0])
+
+
+class _RecordReward(gym.Wrapper):
+    """Sits just inside the authors' shaping wrapper and remembers the unshaped reward."""
+
+    def step(self, action):
+        out = self.env.step(action)
+        self.last = float(out[1])
+        return out
+
+
+class ScaleShaping(gym.Wrapper):
+    """reward = base + c * (shaped - base), using the authors' MinigridShapedRewardWrapper unchanged."""
+
+    def __init__(self, env, c):
+        super().__init__(env)
+        from effective_horizon.envs.minigrid import MinigridShapedRewardWrapper
+        w = env
+        while not isinstance(w, MinigridShapedRewardWrapper):
+            if not hasattr(w, "env"):
+                raise ValueError("--shaping-scale needs a *Shaped BRIDGE env")
+            w = w.env
+        w.env = self.rec = _RecordReward(w.env)
+        self.c = c
+
+    def step(self, action):
+        obs, r, term, trunc, info = self.env.step(action)
+        base = self.rec.last
+        return obs, base + self.c * (float(r) - base), term, trunc, info
 
 
 def setting_label(a):
@@ -152,15 +183,19 @@ def main(argv=None):
     import effective_horizon  # noqa: F401  (registers BRIDGE envs)
 
     env_id = f"BRIDGE/{a.env}"
+    if a.shaping_scale is not None and a.optimal_return is None:
+        raise ValueError("--shaping-scale needs --optimal-return (see results/scaled_shaping/output.txt)")
     opt = a.optimal_return if a.optimal_return is not None else lookup_optimal_return(a.env)
     run_name = f"{a.algo}_{setting_label(a)}_seed{a.seed}" + (f"_{a.tag}" if a.tag else "")
-    out_dir = os.path.join(a.out, a.env, run_name)
+    env_dir = a.env if a.shaping_scale is None else f"{a.env}_c{a.shaping_scale:g}"
+    out_dir = os.path.join(a.out, env_dir, run_name)
     os.makedirs(out_dir, exist_ok=True)
     torch.set_num_threads(1)
 
     def env_creator():
         import effective_horizon  # noqa: F401
-        return gym.make(env_id)
+        e = gym.make(env_id)
+        return e if a.shaping_scale is None else ScaleShaping(e, a.shaping_scale)
 
     n_envs = 8 if a.algo == "PPO" else 1
     env = make_vec_env(env_creator, n_envs=n_envs, seed=a.seed, vec_env_cls=DummyVecEnv)

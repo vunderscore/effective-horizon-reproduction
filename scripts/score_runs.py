@@ -59,7 +59,8 @@ def score_run(run_dir):
         if live != res[r]:
             print(f"WARNING {run_dir}: {r} offline {res[r]} vs online {live}", file=sys.stderr)
     setting = f"nsteps{meta['n_steps']}" if meta["algo"] == "PPO" else f"epsdecay{meta['eps_decay_steps']}"
-    return dict(env=meta["env"], algo=meta["algo"], setting=setting, seed=meta["seed"],
+    env = meta["env"] if meta.get("shaping_scale") is None else f"{meta['env']}_c{meta['shaping_scale']:g}"
+    return dict(env=env, algo=meta["algo"], setting=setting, seed=meta["seed"],
                 steps_run=meta["steps"], cap=meta["cap"], wall_seconds=meta["wall_seconds"],
                 steps_per_second=meta["steps_per_second"],
                 final_eval_ret=float(ev.ret.iloc[-1]) if len(ev) else np.nan, **res)
@@ -86,7 +87,7 @@ def main(root):
     best = agg.groupby(["env", "algo"])[RULES].min().reset_index()
     best["R5_random_solves"] = best.env.map(p_rand) >= 0.5
     ref = summ.set_index("mdp_name")
-    best["dataset"] = [ref.loc[e, f"sample_complexity_{a.lower()}"] for e, a in zip(best.env, best.algo)]
+    best["dataset"] = [ref[f"sample_complexity_{a.lower()}"].get(e, np.nan) for e, a in zip(best.env, best.algo)]
     best.to_csv(os.path.join(root, "aggregated.csv"), index=False)
     print("\nPer setting (median over seeds):")
     print(agg.to_string(index=False))

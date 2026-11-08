@@ -1,0 +1,17 @@
+MDP                                             c     src k_min  EPW       H     T^2A^H    opt P(rand opt)  dataset PPO / DQN
+DoorKey-6x6                                    -1    ours    16   17     inf        inf   0.80    6.84e-05  
+DoorKey-6x6                                     0 dataset     1   14   4.981   7.51e+07   1.00    0.000564  1.1e+06 / 2.62e+06
+DoorKey-6x6                                     0    ours     1   14   4.981   7.51e+07   1.00    0.000564  
+DoorKey-6x6                                   0.5    ours     1   14   5.185   1.08e+08   1.20    0.000495  
+DoorKey-6x6                                     1 dataset     1   14   4.645   4.12e+07   1.40    0.000495  1.8e+05 / inf
+DoorKey-6x6                                     2    ours     1   14   4.235   1.97e+07   1.80    0.000495  
+DoorKey-8x8                                    -1 missing   nan  nan     nan        inf   0.80    2.57e-06  
+DoorKey-8x8                                     0 dataset     1   17   6.589   1.34e+09   1.00     2.6e-05  inf / inf
+DoorKey-8x8                                   0.5 missing   nan  nan     nan        inf   1.20    2.35e-05  
+DoorKey-8x8                                     1 dataset     1   17   5.565   2.14e+08   1.40    2.35e-05  1.2e+06 / inf
+DoorKey-8x8                                     2 missing   nan  nan     nan        inf   1.80    2.35e-05  
+LavaCrossingS9N1                               -1    ours     1    1   3.553   5.82e+06   0.10      0.0219  
+LavaCrossingS9N1                                0 dataset     1   14   3.717    7.8e+06   1.00     0.00374  1.08e+05 / 2.67e+06
+LavaCrossingS9N1                              0.5    ours     1   10   4.068   1.46e+07   1.65     0.00374  
+LavaCrossingS9N1                                1 dataset     1   10   4.575   3.63e+07   2.30     0.00374  1.6e+05 / 1.34e+06
+LavaCrossingS9N1                                2    ours    10   10     inf        inf   3.60     0.00374  

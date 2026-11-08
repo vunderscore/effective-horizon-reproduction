@@ -61,3 +61,11 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
   - c = −1 (misleading shaping): k_min jumps from 1 to 16 and the k = 1 H bound becomes infinite. Theory says this version should be much harder.
   - c = 0.5 and c = 2: still running.
 - **Compute note:** the H bound is slow (a 16-step search, about 6 min per step on DoorKey-6x6, roughly 1.7 h per MDP). DoorKey-8x8 has 7× more states, so we postponed it; LavaCrossing is tiny and quick.
+
+## 8 Nov 2026: shaping dose-response, theory side done (Claim 3)
+
+- **Julia analysis finished** for DoorKey-6x6 (door/key shaping) and LavaCrossingS9N1 (distance shaping) at c ∈ {−1, 0.5, 2}. c = 0 and 1 come from the dataset.
+- **Two strong predictions:** reversed door/key shaping (c = −1) makes DoorKey-6x6 far harder (H goes from 5 to ∞). Doubled distance shaping (c = 2) makes LavaCrossing far harder (H goes from 4.6 to ∞). Middle strengths differ by under 1 unit of H.
+- **Caveat:** on LavaCrossing, c = −1 changes which behaviour is optimal (return 0.1, without reaching the goal), so it is left out of the training set.
+- **Built:** `train_logged.py --shaping-scale c` (it rescales the authors' shaping reward without touching their code; checked: exact match with base and shaped envs) and `run_rerun_set.py --shaping` (90 DQN runs).
+- Details: `notes/shaping_dose_response.md`.

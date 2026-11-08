@@ -15,7 +15,9 @@ Group reproducibility project for the Reinforcement Learning course (UZH, Autumn
 | Claims and control variables (step 2) | Done. See [`notes/claims_and_controls.md`](notes/claims_and_controls.md) |
 | Zero-compute checks (Table 2 robustness, Table 3a) | Done. See [`notes/zero_compute_checks.md`](notes/zero_compute_checks.md) |
 | Proposal | Done (shared as a Claude Doc with the TA) |
-| Reruns with full logging (Claims 1, 2a), shaping runs (Claim 3) | To do |
+| Reruns with full logging (Claims 1, 2a) | Running on a group laptop (240 runs, started 8 Nov) |
+| Shaping dose-response, theory side (Claim 3) | Done for DoorKey-6x6 and LavaCrossingS9N1. See [`notes/shaping_dose_response.md`](notes/shaping_dose_response.md) |
+| Shaping dose-response, training runs (Claim 3) | Ready (`run_rerun_set.py --shaping`), not started |
 
 **Code-check headline results:**
 
@@ -61,8 +63,11 @@ report/     proposal, report and poster
 | `scripts/summarize_rl.py` | Turns training logs into sample complexities (median over seeds, min over settings) |
 | `scripts/train_logged.py` | Logging trainer: authors' env and hyperparameters, no early stopping, greedy eval every 1k steps |
 | `scripts/score_runs.py` | Scores logged runs under success rules R1–R4 (+R5 flag) |
-| `scripts/run_rerun_set.py` | Runs the full rerun set in parallel on any OS; restartable. `python scripts/run_rerun_set.py --jobs 8` |
+| `scripts/run_rerun_set.py` | Runs the full rerun set in parallel on any OS; restartable. `python scripts/run_rerun_set.py --jobs 8`; `--shaping --algos DQN` runs the Claim 3 set (90 runs) |
 | `analysis/compare_paper_dataset.py` | Paper vs. dataset comparison; recomputes Tables 1 and 2 with bootstrap CIs. Run: `python analysis/compare_paper_dataset.py` |
+| `analysis/build_scaled_shaping.py` | Builds shaping strength c MDPs (base + c × shaping) from the dataset subset |
+| `analysis/run_scaled_shaping_julia.sh` | Runs the authors' Julia analysis (k_min, EPW, H) on them |
+| `analysis/scaled_shaping_summary.py` | Table of H, optimal return etc. per c: `results/scaled_shaping/output.txt` |
 | `analysis/zero_compute_checks.py` | Table 2 vs simple features, game-clustered bootstrap, per benchmark; Table 3a from the dataset (~4 min). Run: `python analysis/zero_compute_checks.py > results/zero_compute_checks/output.txt` |
 
 The Julia scripts (`analyze_mdp.jl`, `compute_gorp_bounds.jl`, `run_gorp.jl`, …) are part of the **authors'** repo, in `EffectiveHorizon.jl/src/`. We call them; we don't copy them.
