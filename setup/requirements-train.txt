@@ -1,0 +1,8 @@
+# Minimal pins for running scripts/train_logged.py (PPO/DQN on MiniGrid) on any OS.
+# Install the authors' package first (pip install -e path/to/effective-horizon), then: pip install -r setup/requirements-train.txt
+stable-baselines3==2.2.1
+gymnasium==0.29.1
+minigrid==2.2.1
+numpy==1.26.4
+pandas==2.3.3
+setuptools<70
