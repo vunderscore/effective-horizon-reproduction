@@ -75,7 +75,7 @@ def main():
         b, F = shaping_term(a.bridge, base, shaped)
         for c in SCALES:
             name = f"{base.replace('-v0', '')}-{shaped}_c{c:g}"
-            r = b["rewards"] + c * F
+            r = (b["rewards"] + c * F).astype(b["rewards"].dtype)  # Julia code expects float32
             out = os.path.join(a.out, name)
             os.makedirs(out, exist_ok=True)
             np.savez_compressed(os.path.join(out, "consolidated.npz"), transitions=b["transitions"], rewards=r)
