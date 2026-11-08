@@ -1,0 +1,199 @@
+"""Train PPO or DQN on a BRIDGE MiniGrid MDP and log everything needed to score
+every success rule (R1-R5 in notes/claims_and_controls.md) from one run.
+
+Differences from the authors' trainer (effective_horizon/sb3/train.py):
+  * no early stopping on the first success; the run continues until every online
+    rule has fired plus `--post` steps, or until `--cap` steps;
+  * one greedy (deterministic) evaluation episode every `--eval-every` steps
+    (authors: every 10,000 steps);
+  * every training episode, every evaluation and every PPO rollout boundary is logged;
+  * DQN's epsilon schedule is given in absolute steps (`--eps-decay-steps`), so a
+    shorter cap does not silently speed up exploration decay.
+Environment construction, network (MLP, ReLU), and all other hyperparameters are
+copied from the authors' trainer at commit 1a83eb7.
+
+Example:
+    python scripts/train_logged.py --algo PPO --env MiniGrid-DoorKey-8x8-v0 \
+        --seed 0 --n-steps 128 --out results/reruns
+"""
+import argparse
+import csv
+import json
+import os
+import platform
+import sys
+import time
+
+import gymnasium as gym
+import numpy as np
+import pandas as pd
+import stable_baselines3
+import torch
+import torch.nn as nn
+from stable_baselines3.common.callbacks import BaseCallback
+from stable_baselines3.common.env_util import make_vec_env
+from stable_baselines3.common.vec_env import DummyVecEnv
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TOL = 1e-6  # tolerance when comparing a return with the optimal return
+
+
+def parse_args(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--algo", choices=["PPO", "DQN"], required=True)
+    p.add_argument("--env", required=True, help="MDP name as in data/summary.csv, e.g. MiniGrid-DoorKey-8x8-v0")
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--n-steps", type=int, default=128, help="PPO rollout length per env (paper: 128 or 1280)")
+    p.add_argument("--eps-decay-steps", type=int, default=500_000,
+                   help="DQN: steps over which epsilon decays (paper: 500k or 5M)")
+    p.add_argument("--gamma", type=float, default=0.99, help="paper: 0.99 for PPO/DQN on MiniGrid")
+    p.add_argument("--cap", type=int, default=2_000_000, help="hard training budget (paper: 5M)")
+    p.add_argument("--post", type=int, default=200_000, help="steps to continue after all online rules fired")
+    p.add_argument("--eval-every", type=int, default=1_000)
+    p.add_argument("--optimal-return", type=float, default=None,
+                   help="default: reward_optimal from data/summary.csv")
+    p.add_argument("--out", default=os.path.join(REPO_ROOT, "results", "reruns"))
+    p.add_argument("--tag", default="", help="optional extra label for the run directory")
+    return p.parse_args(argv)
+
+
+def lookup_optimal_return(env_name):
+    d = pd.read_csv(os.path.join(REPO_ROOT, "data", "summary.csv"), index_col=0)
+    row = d[d.mdp_name == env_name]
+    if len(row) != 1:
+        raise ValueError(f"{env_name} not found in data/summary.csv; pass --optimal-return")
+    return float(row.reward_optimal.iloc[0])
+
+
+def setting_label(a):
+    return f"nsteps{a.n_steps}" if a.algo == "PPO" else f"epsdecay{a.eps_decay_steps}"
+
+
+class RuleLogger(BaseCallback):
+    """Logs training episodes, greedy evaluations and PPO rollouts; tracks online rules."""
+
+    def __init__(self, a, opt, eval_env, out_dir):
+        super().__init__()
+        self.a, self.opt, self.eval_env = a, opt, eval_env
+        self.next_eval = a.eval_every
+        self.fired = {"R1": None, "R2": None, "R3": None, "R4": None}
+        self.window = []          # last 100 training returns (R3)
+        self.consec = 0           # consecutive optimal evaluations (R4)
+        self.iter_eps = []        # returns of episodes finished in the current iteration (R2)
+        self.next_iter = a.eval_every  # DQN iteration boundary (no natural iteration)
+        self.n_episodes = 0
+        f = lambda n: open(os.path.join(out_dir, n), "w", newline="")  # noqa: E731
+        self.f_ep, self.f_ev, self.f_it = f("episodes.csv"), f("evals.csv"), f("iterations.csv")
+        self.w_ep, self.w_ev, self.w_it = csv.writer(self.f_ep), csv.writer(self.f_ev), csv.writer(self.f_it)
+        self.w_ep.writerow(["step", "env", "ret", "len"])
+        self.w_ev.writerow(["step", "ret", "len"])
+        self.w_it.writerow(["step", "n_episodes", "n_optimal"])
+
+    def optimal(self, r):
+        return r >= self.opt - TOL
+
+    def fire(self, rule):
+        if self.fired[rule] is None:
+            self.fired[rule] = self.num_timesteps
+
+    def end_iteration(self):
+        n_opt = sum(self.optimal(r) for r in self.iter_eps)
+        self.w_it.writerow([self.num_timesteps, len(self.iter_eps), n_opt])
+        if self.iter_eps and n_opt > len(self.iter_eps) / 2:
+            self.fire("R2")
+        self.iter_eps = []
+
+    def evaluate(self):
+        obs = self.eval_env.reset()
+        done, ret, length = False, 0.0, 0
+        while not done:
+            act, _ = self.model.predict(obs, deterministic=True)
+            obs, rew, dones, _ = self.eval_env.step(act)
+            ret += float(rew[0]); length += 1; done = bool(dones[0])
+        self.w_ev.writerow([self.num_timesteps, ret, length])
+        if self.optimal(ret):
+            self.fire("R1"); self.consec += 1
+            if self.consec >= 3:
+                self.fire("R4")
+        else:
+            self.consec = 0
+
+    def _on_step(self):
+        for i, info in enumerate(self.locals["infos"]):
+            ep = info.get("episode")
+            if ep is not None:
+                r = float(ep["r"])
+                self.n_episodes += 1
+                self.w_ep.writerow([self.num_timesteps, i, r, int(ep["l"])])
+                self.iter_eps.append(r)
+                self.window = (self.window + [r])[-100:]
+                if len(self.window) == 100 and np.median(self.window) >= self.opt - TOL:
+                    self.fire("R3")
+        if self.a.algo == "DQN" and self.num_timesteps >= self.next_iter:
+            self.end_iteration(); self.next_iter += self.a.eval_every
+        while self.num_timesteps >= self.next_eval:
+            self.evaluate(); self.next_eval += self.a.eval_every
+        if all(v is not None for v in self.fired.values()):
+            if self.num_timesteps >= max(self.fired.values()) + self.a.post:
+                return False
+        return True
+
+    def _on_rollout_end(self):
+        if self.a.algo == "PPO":
+            self.end_iteration()
+
+    def close(self):
+        for fh in (self.f_ep, self.f_ev, self.f_it):
+            fh.close()
+
+
+def main(argv=None):
+    a = parse_args(argv)
+    import effective_horizon  # noqa: F401  (registers BRIDGE envs)
+
+    env_id = f"BRIDGE/{a.env}"
+    opt = a.optimal_return if a.optimal_return is not None else lookup_optimal_return(a.env)
+    run_name = f"{a.algo}_{setting_label(a)}_seed{a.seed}" + (f"_{a.tag}" if a.tag else "")
+    out_dir = os.path.join(a.out, a.env, run_name)
+    os.makedirs(out_dir, exist_ok=True)
+    torch.set_num_threads(1)
+
+    def env_creator():
+        import effective_horizon  # noqa: F401
+        return gym.make(env_id)
+
+    n_envs = 8 if a.algo == "PPO" else 1
+    env = make_vec_env(env_creator, n_envs=n_envs, seed=a.seed, vec_env_cls=DummyVecEnv)
+    eval_env = make_vec_env(env_creator, n_envs=1, seed=a.seed, vec_env_cls=DummyVecEnv)
+    policy_kwargs = {"features_extractor_kwargs": {}, "activation_fn": nn.ReLU}
+    if a.algo == "PPO":
+        algo_args = dict(n_steps=a.n_steps, n_epochs=4, batch_size=256, gamma=a.gamma,
+                         learning_rate=2.5e-4, clip_range=0.1, vf_coef=0.5, ent_coef=0.01, seed=a.seed)
+    else:
+        algo_args = dict(buffer_size=100_000, learning_rate=1e-4, batch_size=32, gamma=a.gamma,
+                         learning_starts=0, target_update_interval=1000, train_freq=4, gradient_steps=1,
+                         exploration_fraction=a.eps_decay_steps / a.cap, exploration_final_eps=0.01,
+                         optimize_memory_usage=False, seed=a.seed)
+    model = getattr(stable_baselines3, a.algo)("MlpPolicy", env, policy_kwargs=policy_kwargs, **algo_args)
+
+    meta = dict(vars(a), env_id=env_id, optimal_return=opt, n_envs=n_envs, algo_args=algo_args,
+                python=sys.version.split()[0], sb3=stable_baselines3.__version__, torch=torch.__version__,
+                platform=platform.platform(), obs_space=str(env.observation_space))
+    cb = RuleLogger(a, opt, eval_env, out_dir)
+    t0 = time.time()
+    try:
+        model.learn(total_timesteps=a.cap, callback=cb)
+    finally:
+        cb.close()
+        meta.update(steps=int(model.num_timesteps), wall_seconds=round(time.time() - t0, 1),
+                    steps_per_second=round(model.num_timesteps / (time.time() - t0), 1),
+                    n_train_episodes=cb.n_episodes, online_rules_first_step=cb.fired,
+                    stopped_early=bool(model.num_timesteps < a.cap))
+        with open(os.path.join(out_dir, "meta.json"), "w") as fh:
+            json.dump(meta, fh, indent=2, default=str)
+    print(json.dumps({k: meta[k] for k in ["env", "algo", "seed", "steps", "wall_seconds",
+                                           "steps_per_second", "online_rules_first_step"]}))
+
+
+if __name__ == "__main__":
+    main()
