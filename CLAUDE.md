@@ -42,4 +42,10 @@ Details, success rules R1–R5, rerun MDP list and control variables: `notes/cla
 
 ## Status / next steps
 
-Done: setup and code check, paper-vs-dataset comparison, claims and control variables, zero-compute checks, proposal (Claude Doc). Next: logging trainer (no early stopping, greedy eval every 1k steps), pilot on DoorKey-8x8, reruns on the 12 MiniGrid MDPs, shaping dose-response, own H implementation. Compute estimate ~80–125 CPU-hours (RenkuLab CPU allocation to request).
+Full dated record: `notes/progress_log.md` (append an entry for every step).
+
+Done: setup and code check, paper-vs-dataset comparison, claims and control variables, zero-compute checks, proposal (Claude Doc), logging trainer (`scripts/train_logged.py`) + scorer (`scripts/score_runs.py`) + batch runner (`scripts/run_rerun_set.py`), DoorKey-8x8 pilot (`notes/pilot_doorkey8x8.md`: 60–100 CPU-h for the 240 reruns).
+
+Dataset subset (23 MiniGrid MDP folders: 14 base, 9 shaped) is outside the repo (85 MB of .npz). Shaped and base MDPs have identical states and dynamics up to state order (match by `states` bytes), so any shaping strength c = base + c × shaping can be built exactly.
+
+Next: 240 reruns (user's laptop or RenkuLab), shaping dose-response (build c-scaled MDPs, compute H and optimal return with the authors' Julia code, then train), own H implementation (Claim 4).

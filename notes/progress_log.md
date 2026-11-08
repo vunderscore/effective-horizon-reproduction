@@ -1,0 +1,53 @@
+# Progress log
+
+A dated record of what we did, what we found, and why. Newest entries at the bottom. Each entry links to the note with the details.
+
+## 31 Oct – 1 Nov 2026: setup and code check (step 1)
+
+- **What:** installed the authors' code (Python 3.10, Stable-Baselines3, Julia 1.9.4) in a cloud workspace and ran their test suite.
+- **Fixes needed:** a missing package (`setuptools`), Atari ROMs, and Julia installed from conda-forge. None of these are bugs in the authors' maths.
+- **Analysis check:** recomputed the effective horizon and the other bounds for 3 bundled MDPs (Freeway, Maze, KeyCorridor). **Exact match** with the authors' saved files.
+- **GORP check:** Freeway-10 solved in 8,700 steps, below its bound of 11,100.
+- **PPO/DQN check:**
+  - Empty-5x5: about 5,300 steps vs the paper's 1,020 / 232. Cause: the released code only declares success after 100 training episodes.
+  - KeyCorridor: 236k / 128k vs the paper's 331k / 172k, so the same order of magnitude.
+- **Repo:** created `vunderscore/effective-horizon-reproduction`; all work is on branch `claude/initial-code-check` (PR #1, deliberately not merged yet).
+- Details: `notes/code_check_step1.md`.
+
+## 2 Nov 2026: paper vs dataset
+
+- **What:** typed the paper's Table G.4 (all 155 MDPs) into `data/paper_table_G4.csv` and compared it with the dataset's `summary.csv`.
+- **Our metric code reproduces Tables 1 and 2 exactly** from the paper's own numbers, which validates our analysis.
+- **Theory side consistent:** GORP and the analysis are identical in paper and dataset.
+- **Deep RL side not:** the dataset's DQN numbers are about 6.7× higher, and 19 MDPs flip to unsolved.
+- **On the dataset's numbers,** H still beats the older bounds for PPO, but not for DQN.
+- **Corrected** an earlier mistake: our PDF is arXiv v3 (the final NeurIPS version), not the submission version.
+- Details: `notes/dataset_comparison.md`.
+
+## 2 Nov 2026: claims, control variables, zero-compute checks (done in a separate conversation)
+
+- **Chose 4 claims** (priority order) and listed every control variable: `notes/claims_and_controls.md`.
+- **Zero-compute stress tests:**
+  - "H beats EPW" survives resampling by game and dropping MDPs a random policy already solves, except DQN on the dataset's numbers.
+  - "1 / P(random episode optimal)" is a strong simple baseline the paper never reports.
+  - Table 3a (reward shaping) holds for PPO but not DQN.
+  - Details: `notes/zero_compute_checks.md`.
+- **Proposal drafted** (Claude Doc); RenkuLab compute requested.
+
+## 8 Nov 2026: logging trainer and pilot
+
+- **Built** `scripts/train_logged.py`: the authors' environments and settings, but it logs every episode, checks the greedy policy every 1,000 steps, and doesn't stop at the first success. `scripts/score_runs.py` then scores each run under all success rules (R1–R5).
+- **Validated:** our R3 score on Empty-5x5 matches the authors' code (5,632 vs 5,640 steps).
+- **Smoke test (Empty-5x5):** PPO is "solved" at 2k–6k steps by the training-episode rules, but its greedy policy never succeeds in 60k steps. The rules disagree hugely on easy MDPs.
+- **Pilot (DoorKey-8x8, 1 seed):**
+  - PPO never solves it within 2M steps.
+  - DQN solves it at about 375k (paper 723k; dataset says unsolved), and all rules agree within 10% there.
+  - Estimated compute for all 240 reruns: 60–100 CPU-hours (at most 150).
+  - Details: `notes/pilot_doorkey8x8.md`.
+- **Added** `scripts/run_rerun_set.py`: runs all 240 reruns in parallel on any OS (Windows, Linux, RenkuLab); restartable.
+
+## 8 Nov 2026: dataset subset received; Claim 3 unblocked
+
+- **Received** 23 MDP folders from the BRIDGE archive: 14 base MiniGrid MDPs and 9 reward-shaped versions. They're kept outside the repo (85 MB of `.npz` files).
+- **Checked:** shaped and unshaped versions contain exactly the same states with the same dynamics, just numbered differently. Matching them by stored game state gives the shaping reward as a separate table (values ±0.1, ±0.2). So **any shaping strength c can be built exactly** as base reward + c × shaping, and analysed with the authors' Julia code.
+- **Found:** the released shaping has no "potential reset" at the end of an episode, so the misleading strength (c = −1) can change which policy is optimal. Its true optimal return must be computed before training on it.

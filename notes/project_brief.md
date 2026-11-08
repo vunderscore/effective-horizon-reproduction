@@ -71,3 +71,10 @@ An extension (e.g., Figure 2 synthetic MDPs, reward-shaping stress test, new tab
   5. progression plan without dates;
   6. compute;
   7. risks.
+
+## Update, 8 Nov 2026
+
+- Logging trainer, scorer and cross-platform batch runner are built (`scripts/`).
+- DoorKey-8x8 pilot done: 240 reruns need 60–100 CPU-hours.
+- A 23-folder MiniGrid subset of the dataset is available for the shaping and own-H work.
+- Running dated record: `notes/progress_log.md` (project doc `claude/progress_log.md`).
