@@ -59,6 +59,9 @@ report/     proposal, report and poster
 | `scripts/optimal_return.py` | Exact optimal and random-policy return of a tabular MDP (backward induction) |
 | `scripts/run_rl_check.sh` | Runs the paper's PPO/DQN protocol (5 seeds × 2 hyperparameter settings) on one environment |
 | `scripts/summarize_rl.py` | Turns training logs into sample complexities (median over seeds, min over settings) |
+| `scripts/train_logged.py` | Logging trainer: authors' env and hyperparameters, no early stopping, greedy eval every 1k steps |
+| `scripts/score_runs.py` | Scores logged runs under success rules R1–R4 (+R5 flag) |
+| `scripts/run_rerun_set.sh` | Runs the full rerun set in parallel; restartable. `JOBS=8 scripts/run_rerun_set.sh` |
 | `analysis/compare_paper_dataset.py` | Paper vs. dataset comparison; recomputes Tables 1 and 2 with bootstrap CIs. Run: `python analysis/compare_paper_dataset.py` |
 | `analysis/zero_compute_checks.py` | Table 2 vs simple features, game-clustered bootstrap, per benchmark; Table 3a from the dataset (~4 min). Run: `python analysis/zero_compute_checks.py > results/zero_compute_checks/output.txt` |
 

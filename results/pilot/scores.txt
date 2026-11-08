@@ -1,0 +1,14 @@
+Per run (steps at which each rule first holds; inf = never within the run):
+                    env algo        setting  seed  steps_run  wall_seconds  steps_per_second  final_eval_ret       R1       R2       R3       R4  R5_random_solves
+MiniGrid-DoorKey-8x8-v0  DQN epsdecay500000     0     608000         943.3             644.6             1.0 375000.0 371000.0 377102.0 408000.0             False
+MiniGrid-DoorKey-8x8-v0  PPO      nsteps128     0    2000896        1380.3            1449.6             0.0      inf      inf      inf      inf             False
+
+Per setting (median over seeds):
+                    env algo        setting       R1       R2       R3       R4  n_seeds
+MiniGrid-DoorKey-8x8-v0  DQN epsdecay500000 375000.0 371000.0 377102.0 408000.0        1
+MiniGrid-DoorKey-8x8-v0  PPO      nsteps128      inf      inf      inf      inf        1
+
+Per MDP and algorithm (min over settings), with the dataset value for reference:
+                    env algo       R1       R2       R3       R4  R5_random_solves  dataset
+MiniGrid-DoorKey-8x8-v0  DQN 375000.0 371000.0 377102.0 408000.0             False      inf
+MiniGrid-DoorKey-8x8-v0  PPO      inf      inf      inf      inf             False      inf

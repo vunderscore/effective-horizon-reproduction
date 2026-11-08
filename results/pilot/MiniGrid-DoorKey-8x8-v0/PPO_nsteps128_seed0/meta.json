@@ -1,0 +1,43 @@
+{
+  "algo": "PPO",
+  "env": "MiniGrid-DoorKey-8x8-v0",
+  "seed": 0,
+  "n_steps": 128,
+  "eps_decay_steps": 500000,
+  "gamma": 0.99,
+  "cap": 2000000,
+  "post": 200000,
+  "eval_every": 1000,
+  "optimal_return": 1.0,
+  "out": "results/pilot",
+  "tag": "",
+  "env_id": "BRIDGE/MiniGrid-DoorKey-8x8-v0",
+  "n_envs": 8,
+  "algo_args": {
+    "n_steps": 128,
+    "n_epochs": 4,
+    "batch_size": 256,
+    "gamma": 0.99,
+    "learning_rate": 0.00025,
+    "clip_range": 0.1,
+    "vf_coef": 0.5,
+    "ent_coef": 0.01,
+    "seed": 0
+  },
+  "python": "3.10.20",
+  "sb3": "2.2.1",
+  "torch": "2.14.1+cu130",
+  "platform": "Linux-6.18.44-fc-v310-x86_64-with-glibc2.39",
+  "obs_space": "Box(0, 255, (2880,), uint8)",
+  "steps": 2000896,
+  "wall_seconds": 1380.3,
+  "steps_per_second": 1449.6,
+  "n_train_episodes": 20008,
+  "online_rules_first_step": {
+    "R1": null,
+    "R2": null,
+    "R3": null,
+    "R4": null
+  },
+  "stopped_early": false
+}
