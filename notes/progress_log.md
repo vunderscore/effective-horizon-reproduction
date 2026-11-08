@@ -51,3 +51,13 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
 - **Received** 23 MDP folders from the BRIDGE archive: 14 base MiniGrid MDPs and 9 reward-shaped versions. They're kept outside the repo (85 MB of `.npz` files).
 - **Checked:** shaped and unshaped versions contain exactly the same states with the same dynamics, just numbered differently. Matching them by stored game state gives the shaping reward as a separate table (values ±0.1, ±0.2). So **any shaping strength c can be built exactly** as base reward + c × shaping, and analysed with the authors' Julia code.
 - **Found:** the released shaping has no "potential reset" at the end of an episode, so the misleading strength (c = −1) can change which policy is optimal. Its true optimal return must be computed before training on it.
+
+## 8 Nov 2026: 240 reruns started; first shaping H values
+
+- **Reruns started** on Vishaak's laptop (`run_rerun_set.py --jobs 10`, 14:20 UTC). After 1.5 h: 32 of 240 runs done (easy MDPs first), no errors.
+- **Authors' Julia code on our rebuilt shaping MDPs (DoorKey-6x6, door/key shaping):**
+  - c = 0 gives exactly the dataset's base values (k_min 1, EPW 14, H = 4.98). This confirms the rebuild is exact.
+  - c = 1 is the dataset's own shaped MDP (H = 4.64), so we take it from `summary.csv` instead of recomputing.
+  - c = −1 (misleading shaping): k_min jumps from 1 to 16 and the k = 1 H bound becomes infinite. Theory says this version should be much harder.
+  - c = 0.5 and c = 2: still running.
+- **Compute note:** the H bound is slow (a 16-step search, about 6 min per step on DoorKey-6x6, roughly 1.7 h per MDP). DoorKey-8x8 has 7× more states, so we postponed it; LavaCrossing is tiny and quick.
