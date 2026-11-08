@@ -28,6 +28,7 @@ Details, success rules R1–R5, rerun MDP list and control variables: `notes/cla
 - 1/P(random episode optimal) is a strong simple baseline (Spearman 0.69 vs EH 0.81, paper PPO).
 - Table 3a from the dataset: PPO EH Spearman 0.60 (holds); DQN 0.20 (EPW 0.48 better). "No change" has the lowest median ratio for both.
 - Paper Tables G.3 and G.4 disagree on the H bound for 16 MDPs; we use the dataset value (= G.3).
+- Shaping strength (`notes/shaping_dose_response.md`): H goes to ∞ for DoorKey-6x6 at c = −1 and for LavaCrossingS9N1 at c = 2; middle strengths differ by under 1 unit of H. Lava c = −1 changes the optimal behaviour, so it is excluded. The H bound takes ~1.7 h per DoorKey-6x6 version, so DoorKey-8x8 is postponed.
 
 ## Working conventions
 
@@ -48,4 +49,6 @@ Done: setup and code check, paper-vs-dataset comparison, claims and control vari
 
 Dataset subset (23 MiniGrid MDP folders: 14 base, 9 shaped) is outside the repo (85 MB of .npz). Shaped and base MDPs have identical states and dynamics up to state order (match by `states` bytes), so any shaping strength c = base + c × shaping can be built exactly.
 
-Next: 240 reruns (user's laptop or RenkuLab), shaping dose-response (build c-scaled MDPs, compute H and optimal return with the authors' Julia code, then train), own H implementation (Claim 4).
+Running: 240 reruns on the user's Windows laptop (`results/reruns` in the connected folder; started 8 Nov, ~10 h at --jobs 10).
+
+Next: score the reruns and write up Claims 1/2a; shaping training runs (`python scripts/run_rerun_set.py --shaping --algos DQN`, 90 runs, after the reruns); own H implementation (Claim 4).
