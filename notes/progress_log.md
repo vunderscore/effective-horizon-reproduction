@@ -69,3 +69,12 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
 - **Caveat:** on LavaCrossing, c = −1 changes which behaviour is optimal (return 0.1, without reaching the goal), so it is left out of the training set.
 - **Built:** `train_logged.py --shaping-scale c` (it rescales the authors' shaping reward without touching their code; checked: exact match with base and shaped envs) and `run_rerun_set.py --shaping` (90 DQN runs).
 - Details: `notes/shaping_dose_response.md`.
+
+## 9 Nov 2026: 240 reruns done and scored; Table 2 under four success rules (Claims 1, 2a)
+
+- **All 240 runs finished** on the laptop (about 19 h, no errors). Results copied to `results/reruns/`.
+- **Claim 1:** with the released code's rule, our numbers match the paper's Table G.4 on median (1.00× PPO, 1.03× DQN). The dataset's DQN numbers are about 8× higher than ours, and 4 MDPs it lists as unsolved were solved in every one of our settings' medians.
+- **Claim 2a:** the effective-horizon bound is the best of the paper's five bounds under all four rules, for PPO and DQN. Its lead over EPW is +0.10 to +0.15 Spearman, but with 12 MDPs the CIs include 0. The simple 1/P(random optimal) baseline is just as good.
+- The dataset-only result "H does not beat EPW for DQN" does not reappear in our runs.
+- **Started:** 90 DQN shaping runs on the laptop (Claim 3).
+- Details: `notes/reruns_table2.md`. Deviations D9–D11 added to `notes/code_check_step1.md`.

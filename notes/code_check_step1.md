@@ -80,6 +80,9 @@ Each run took 3–7 minutes here with one thread.
 | D6 | PPO/DQN training budget capped at 500k (Empty-5x5) / 1M (KeyCorridor) instead of 5M | Compute | Only matters for runs that don't converge before the cap |
 | D7 | KeyCorridor: 3 seeds, one setting per algorithm (paper: 5 seeds × 2) | Kept the first check small (runs turned out to take 3–7 min each) | Weaker estimate; reported as such |
 | D8 | Behaviour-cloning test fails (PyTorch ≥2.6 `weights_only` default) | Library change | Affects only claim C4 (exploration policies), which we dropped |
+| D9 | 240 reruns (`scripts/train_logged.py`): no early stopping, greedy eval every 1k steps (authors: 10k), all four success rules logged, run until all rules fire + 200k steps or 2M steps | Needed to score R1–R4 from one run; compute | None on R3 (same rule as released code). The 2M cap does not change any aggregated value (checked in `analysis/table2_reruns.py`) |
+| D10 | Reruns on a Windows laptop (Anaconda, same pinned training packages, `setup/requirements-train.txt`) | Compute | A 1-minute test gave identical results to the cloud workspace |
+| D11 | Shaping strengths c ≠ 1 (`--shaping-scale`): reward = base + c × (authors' shaping) | Claim 3 dose-response (our extension) | Not a reproduction of a paper number; c = 0 / 1 equal the authors' MDPs exactly |
 
 ## Paper inconsistencies noticed
 
