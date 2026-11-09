@@ -22,7 +22,7 @@ Details, success rules R1–R5, rerun MDP list and control variables: `notes/cla
 ## Key findings so far (don't rediscover these)
 
 - Authors' Julia analysis reproduces their saved outputs exactly; our Table 1/2 code reproduces the paper's tables exactly from Table G.4.
-- **Three sources of PPO/DQN numbers disagree** (paper G.4, dataset, our rerun of the released code). Dataset DQN is ~6.7× higher than the paper. Cause: different success-detection rules.
+- **Three sources of PPO/DQN numbers disagree** (paper G.4, dataset, our rerun of the released code). Dataset DQN is ~6.7× higher than the paper. Our reruns match the paper, and none of our four success rules reproduces the dataset's DQN numbers (all give ~0.1× the dataset), so the dataset's DQN cause is still unknown.
 - Released code (`sb3/train.py`, `LogMedianRewardCallback`) stops when the median of the last 100 *training* episodes is optimal, checked only after 100 episodes; greedy eval every 10k steps. On easy MDPs this measures "steps to collect 100 episodes". Appendix F describes a different rule.
 - On dataset numbers, H beats EPW for PPO but not DQN (Spearman diff CI [−0.09, 0.12]). Robust to game-clustered bootstrap and to dropping random-solvable MDPs (`notes/zero_compute_checks.md`).
 - 1/P(random episode optimal) is a strong simple baseline (Spearman 0.69 vs EH 0.81, paper PPO).

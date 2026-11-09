@@ -73,7 +73,7 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
 ## 9 Nov 2026: 240 reruns done and scored; Table 2 under four success rules (Claims 1, 2a)
 
 - **All 240 runs finished** on the laptop (about 19 h, no errors). Results copied to `results/reruns/`.
-- **Claim 1:** with the released code's rule, our numbers match the paper's Table G.4 on median (1.00× PPO, 1.03× DQN). The dataset's DQN numbers are about 8× higher than ours, and 4 MDPs it lists as unsolved were solved in every one of our settings' medians.
+- **Claim 1:** with the released code's rule, our numbers match the paper's Table G.4 on median (1.00× PPO, 1.03× DQN). The dataset's DQN numbers are about 8× higher than ours, and we solved all 4 MDPs it lists as unsolved for DQN. None of our four rules reproduces the dataset's DQN numbers.
 - **Claim 2a:** the effective-horizon bound is the best of the paper's five bounds under all four rules, for PPO and DQN. Its lead over EPW is +0.10 to +0.15 Spearman, but with 12 MDPs the CIs include 0. The simple 1/P(random optimal) baseline is just as good.
 - The dataset-only result "H does not beat EPW for DQN" does not reappear in our runs.
 - **Started:** 90 DQN shaping runs on the laptop (Claim 3).
