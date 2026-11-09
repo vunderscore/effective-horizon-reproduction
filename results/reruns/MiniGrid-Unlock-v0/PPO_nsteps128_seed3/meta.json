@@ -1,0 +1,43 @@
+{
+  "algo": "PPO",
+  "env": "MiniGrid-Unlock-v0",
+  "seed": 3,
+  "n_steps": 128,
+  "eps_decay_steps": 500000,
+  "gamma": 0.99,
+  "cap": 2000000,
+  "post": 200000,
+  "eval_every": 1000,
+  "optimal_return": 1.0,
+  "out": "C:\\UZH\\Courses\\RL\\effective-horizon-runs\\effective-horizon-reproduction\\results\\reruns",
+  "tag": "",
+  "env_id": "BRIDGE/MiniGrid-Unlock-v0",
+  "n_envs": 8,
+  "algo_args": {
+    "n_steps": 128,
+    "n_epochs": 4,
+    "batch_size": 256,
+    "gamma": 0.99,
+    "learning_rate": 0.00025,
+    "clip_range": 0.1,
+    "vf_coef": 0.5,
+    "ent_coef": 0.01,
+    "seed": 3
+  },
+  "python": "3.10.21",
+  "sb3": "2.2.1",
+  "torch": "2.12.1+cpu",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "obs_space": "Box(0, 255, (2886,), uint8)",
+  "steps": 508000,
+  "wall_seconds": 855.6,
+  "steps_per_second": 593.7,
+  "n_train_episodes": 10271,
+  "online_rules_first_step": {
+    "R1": 306000,
+    "R2": 106496,
+    "R3": 137752,
+    "R4": 308000
+  },
+  "stopped_early": true
+}

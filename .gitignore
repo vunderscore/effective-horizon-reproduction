@@ -226,3 +226,6 @@ results/**/logs/
 *.pt
 *.npz
 __pycache__/
+results/reruns/**/episodes.csv
+results/reruns/**/evals.csv
+results/reruns/**/iterations.csv
