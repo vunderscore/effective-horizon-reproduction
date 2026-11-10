@@ -1,0 +1,2 @@
+mdp,states,A,k_min_ours,k_min_auth,epw_ours,epw_auth,H1_exact_ours,H1_bound_auth,H_dataset,H1_thm54_ours,gorp_empirical_k1,gorp_predicted_exact,seconds
+DoorKey-5x5,264,6,1,1,11,11,2.3382908331057726,3.5974247269710773,3.5974247269710777,16.23452513080867,855195.0,660000,8.7
