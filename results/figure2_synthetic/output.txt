@@ -1,43 +1,45 @@
-{'mdp': 'fig2_sparse_T5_A2', 'kind': 'sparse', 'T': 5, 'A': 2, 'states': 6, 'k_min': 1, 'EPW': 5, 'H1': 3.81, 'H1_method': 'exact', 'thm54_bound': 9.17}
-{'mdp': 'fig2_dense_T5_A2', 'kind': 'dense', 'T': 5, 'A': 2, 'states': 6, 'k_min': 1, 'EPW': 1, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 6.54}
-{'mdp': 'fig2_delayed_T5_A2', 'kind': 'delayed', 'T': 5, 'A': 2, 'states': 15, 'k_min': 1, 'EPW': 5, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 9.81}
-{'mdp': 'fig2_sparse_T10_A2', 'kind': 'sparse', 'T': 10, 'A': 2, 'states': 11, 'k_min': 1, 'EPW': 10, 'H1': 8.89, 'H1_method': 'exact', 'thm54_bound': 14.47}
-{'mdp': 'fig2_dense_T10_A2', 'kind': 'dense', 'T': 10, 'A': 2, 'states': 11, 'k_min': 1, 'EPW': 1, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 7.79}
-{'mdp': 'fig2_delayed_T10_A2', 'kind': 'delayed', 'T': 10, 'A': 2, 'states': 55, 'k_min': 1, 'EPW': 10, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 12.11}
-{'mdp': 'fig2_sparse_T15_A2', 'kind': 'sparse', 'T': 15, 'A': 2, 'states': 16, 'k_min': 1, 'EPW': 15, 'H1': 13.89, 'H1_method': 'exact', 'thm54_bound': 19.62}
-{'mdp': 'fig2_dense_T15_A2', 'kind': 'dense', 'T': 15, 'A': 2, 'states': 16, 'k_min': 1, 'EPW': 1, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 8.53}
-{'mdp': 'fig2_delayed_T15_A2', 'kind': 'delayed', 'T': 15, 'A': 2, 'states': 120, 'k_min': 1, 'EPW': 15, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 13.43}
-{'mdp': 'fig2_sparse_T20_A2', 'kind': 'sparse', 'T': 20, 'A': 2, 'states': 21, 'k_min': 1, 'EPW': 20, 'H1': 18.89, 'H1_method': 'exact', 'thm54_bound': 24.72}
-{'mdp': 'fig2_dense_T20_A2', 'kind': 'dense', 'T': 20, 'A': 2, 'states': 21, 'k_min': 1, 'EPW': 1, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 9.04}
-{'mdp': 'fig2_delayed_T20_A2', 'kind': 'delayed', 'T': 20, 'A': 2, 'states': 210, 'k_min': 1, 'EPW': 20, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 14.36}
-{'mdp': 'fig2_sparse_T5_A4', 'kind': 'sparse', 'T': 5, 'A': 4, 'states': 6, 'k_min': 1, 'EPW': 5, 'H1': 4.52, 'H1_method': 'exact', 'thm54_bound': 7.23}
-{'mdp': 'fig2_dense_T5_A4', 'kind': 'dense', 'T': 5, 'A': 4, 'states': 6, 'k_min': 1, 'EPW': 1, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 4.19}
-{'mdp': 'fig2_delayed_T5_A4', 'kind': 'delayed', 'T': 5, 'A': 4, 'states': 15, 'k_min': 1, 'EPW': 5, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 5.56}
-{'mdp': 'fig2_sparse_T10_A4', 'kind': 'sparse', 'T': 10, 'A': 4, 'states': 11, 'k_min': 1, 'EPW': 10, 'H1': 9.52, 'H1_method': 'exact', 'thm54_bound': 12.36}
-{'mdp': 'fig2_dense_T10_A4', 'kind': 'dense', 'T': 10, 'A': 4, 'states': 11, 'k_min': 1, 'EPW': 1, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 4.81}
-{'mdp': 'fig2_delayed_T10_A4', 'kind': 'delayed', 'T': 10, 'A': 4, 'states': 55, 'k_min': 1, 'EPW': 10, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 6.68}
-{'mdp': 'fig2_sparse_T15_A4', 'kind': 'sparse', 'T': 15, 'A': 4, 'states': 16, 'k_min': 1, 'EPW': 15, 'H1': 14.52, 'H1_method': 'exact', 'thm54_bound': 17.42}
-{'mdp': 'fig2_dense_T15_A4', 'kind': 'dense', 'T': 15, 'A': 4, 'states': 16, 'k_min': 1, 'EPW': 1, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 5.17}
-{'mdp': 'fig2_delayed_T15_A4', 'kind': 'delayed', 'T': 15, 'A': 4, 'states': 120, 'k_min': 1, 'EPW': 15, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 7.33}
-{'mdp': 'fig2_sparse_T20_A4', 'kind': 'sparse', 'T': 20, 'A': 4, 'states': 21, 'k_min': 1, 'EPW': 20, 'H1': 19.52, 'H1_method': 'exact', 'thm54_bound': 22.46}
-{'mdp': 'fig2_dense_T20_A4', 'kind': 'dense', 'T': 20, 'A': 4, 'states': 21, 'k_min': 1, 'EPW': 1, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 5.42}
-{'mdp': 'fig2_delayed_T20_A4', 'kind': 'delayed', 'T': 20, 'A': 4, 'states': 210, 'k_min': 1, 'EPW': 20, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 7.79}
+{'mdp': 'fig2_sparse_T5_A2', 'kind': 'sparse', 'T': 5, 'A': 2, 'states': 6, 'k_min': 1, 'EPW': 5, 'H1': 3.81, 'H1_method': 'exact', 'thm54_bound': 9.17, 'k_min_auth': 1, 'EPW_auth': 5, 'H1_bound_auth': 4.91}
+{'mdp': 'fig2_dense_T5_A2', 'kind': 'dense', 'T': 5, 'A': 2, 'states': 6, 'k_min': 1, 'EPW': 1, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 6.54, 'k_min_auth': 1, 'EPW_auth': 1, 'H1_bound_auth': 3.0}
+{'mdp': 'fig2_delayed_T5_A2', 'kind': 'delayed', 'T': 5, 'A': 2, 'states': 15, 'k_min': 1, 'EPW': 5, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 9.81, 'k_min_auth': 1, 'EPW_auth': 5, 'H1_bound_auth': 3.0}
+{'mdp': 'fig2_sparse_T10_A2', 'kind': 'sparse', 'T': 10, 'A': 2, 'states': 11, 'k_min': 1, 'EPW': 10, 'H1': 8.89, 'H1_method': 'exact', 'thm54_bound': 14.47, 'k_min_auth': 1, 'EPW_auth': 10, 'H1_bound_auth': 9.9}
+{'mdp': 'fig2_dense_T10_A2', 'kind': 'dense', 'T': 10, 'A': 2, 'states': 11, 'k_min': 1, 'EPW': 1, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 7.79, 'k_min_auth': 1, 'EPW_auth': 1, 'H1_bound_auth': 4.58}
+{'mdp': 'fig2_delayed_T10_A2', 'kind': 'delayed', 'T': 10, 'A': 2, 'states': 55, 'k_min': 1, 'EPW': 10, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 12.11, 'k_min_auth': 1, 'EPW_auth': 10, 'H1_bound_auth': 4.58}
+{'mdp': 'fig2_sparse_T15_A2', 'kind': 'sparse', 'T': 15, 'A': 2, 'states': 16, 'k_min': 1, 'EPW': 15, 'H1': 13.89, 'H1_method': 'exact', 'thm54_bound': 19.62, 'k_min_auth': 1, 'EPW_auth': 15, 'H1_bound_auth': 14.91}
+{'mdp': 'fig2_dense_T15_A2', 'kind': 'dense', 'T': 15, 'A': 2, 'states': 16, 'k_min': 1, 'EPW': 1, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 8.53, 'k_min_auth': 1, 'EPW_auth': 1, 'H1_bound_auth': 5.46}
+{'mdp': 'fig2_delayed_T15_A2', 'kind': 'delayed', 'T': 15, 'A': 2, 'states': 120, 'k_min': 1, 'EPW': 15, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 13.43, 'k_min_auth': 1, 'EPW_auth': 15, 'H1_bound_auth': 5.46}
+{'mdp': 'fig2_sparse_T20_A2', 'kind': 'sparse', 'T': 20, 'A': 2, 'states': 21, 'k_min': 1, 'EPW': 20, 'H1': 18.89, 'H1_method': 'exact', 'thm54_bound': 24.72, 'k_min_auth': 1, 'EPW_auth': 20, 'H1_bound_auth': 19.91}
+{'mdp': 'fig2_dense_T20_A2', 'kind': 'dense', 'T': 20, 'A': 2, 'states': 21, 'k_min': 1, 'EPW': 1, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 9.04, 'k_min_auth': 1, 'EPW_auth': 1, 'H1_bound_auth': 6.04}
+{'mdp': 'fig2_delayed_T20_A2', 'kind': 'delayed', 'T': 20, 'A': 2, 'states': 210, 'k_min': 1, 'EPW': 20, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 14.36, 'k_min_auth': 1, 'EPW_auth': 20, 'H1_bound_auth': 6.04}
+{'mdp': 'fig2_sparse_T5_A4', 'kind': 'sparse', 'T': 5, 'A': 4, 'states': 6, 'k_min': 1, 'EPW': 5, 'H1': 4.52, 'H1_method': 'exact', 'thm54_bound': 7.23, 'k_min_auth': 1, 'EPW_auth': 5, 'H1_bound_auth': 4.79}
+{'mdp': 'fig2_dense_T5_A4', 'kind': 'dense', 'T': 5, 'A': 4, 'states': 6, 'k_min': 1, 'EPW': 1, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 4.19, 'k_min_auth': 1, 'EPW_auth': 1, 'H1_bound_auth': 2.16}
+{'mdp': 'fig2_delayed_T5_A4', 'kind': 'delayed', 'T': 5, 'A': 4, 'states': 15, 'k_min': 1, 'EPW': 5, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 5.56, 'k_min_auth': 1, 'EPW_auth': 5, 'H1_bound_auth': 2.16}
+{'mdp': 'fig2_sparse_T10_A4', 'kind': 'sparse', 'T': 10, 'A': 4, 'states': 11, 'k_min': 1, 'EPW': 10, 'H1': 9.52, 'H1_method': 'exact', 'thm54_bound': 12.36, 'k_min_auth': 1, 'EPW_auth': 10, 'H1_bound_auth': 9.79}
+{'mdp': 'fig2_dense_T10_A4', 'kind': 'dense', 'T': 10, 'A': 4, 'states': 11, 'k_min': 1, 'EPW': 1, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 4.81, 'k_min_auth': 1, 'EPW_auth': 1, 'H1_bound_auth': 2.85}
+{'mdp': 'fig2_delayed_T10_A4', 'kind': 'delayed', 'T': 10, 'A': 4, 'states': 55, 'k_min': 1, 'EPW': 10, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 6.68, 'k_min_auth': 1, 'EPW_auth': 10, 'H1_bound_auth': 2.85}
+{'mdp': 'fig2_sparse_T15_A4', 'kind': 'sparse', 'T': 15, 'A': 4, 'states': 16, 'k_min': 1, 'EPW': 15, 'H1': 14.52, 'H1_method': 'exact', 'thm54_bound': 17.42, 'k_min_auth': 1, 'EPW_auth': 15, 'H1_bound_auth': 15.51}
+{'mdp': 'fig2_dense_T15_A4', 'kind': 'dense', 'T': 15, 'A': 4, 'states': 16, 'k_min': 1, 'EPW': 1, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 5.17, 'k_min_auth': 1, 'EPW_auth': 1, 'H1_bound_auth': 3.29}
+{'mdp': 'fig2_delayed_T15_A4', 'kind': 'delayed', 'T': 15, 'A': 4, 'states': 120, 'k_min': 1, 'EPW': 15, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 7.33, 'k_min_auth': 1, 'EPW_auth': 15, 'H1_bound_auth': 3.29}
+{'mdp': 'fig2_sparse_T20_A4', 'kind': 'sparse', 'T': 20, 'A': 4, 'states': 21, 'k_min': 1, 'EPW': 20, 'H1': 19.52, 'H1_method': 'exact', 'thm54_bound': 22.46, 'k_min_auth': 1, 'EPW_auth': 20, 'H1_bound_auth': 20.5}
+{'mdp': 'fig2_dense_T20_A4', 'kind': 'dense', 'T': 20, 'A': 4, 'states': 21, 'k_min': 1, 'EPW': 1, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 5.42, 'k_min_auth': 1, 'EPW_auth': 1, 'H1_bound_auth': 3.6}
+{'mdp': 'fig2_delayed_T20_A4', 'kind': 'delayed', 'T': 20, 'A': 4, 'states': 210, 'k_min': 1, 'EPW': 20, 'H1': 1.0, 'H1_method': 'sampled', 'thm54_bound': 7.79, 'k_min_auth': 1, 'EPW_auth': 20, 'H1_bound_auth': 3.6}
 
 A = 2:  H_1 (EPW) per horizon T
-          H1                  EPW              thm54_bound             
-kind delayed dense sparse delayed dense sparse     delayed dense sparse
-T                                                                      
-5        1.0   1.0   3.81     5.0   1.0    5.0        9.81  6.54   9.17
-10       1.0   1.0   8.89    10.0   1.0   10.0       12.11  7.79  14.47
-15       1.0   1.0  13.89    15.0   1.0   15.0       13.43  8.53  19.62
-20       1.0   1.0  18.89    20.0   1.0   20.0       14.36  9.04  24.72
+          H1                  EPW              thm54_bound              H1_bound_auth              EPW_auth             
+kind delayed dense sparse delayed dense sparse     delayed dense sparse       delayed dense sparse  delayed dense sparse
+T                                                                                                                       
+5        1.0   1.0   3.81     5.0   1.0    5.0        9.81  6.54   9.17          3.00  3.00   4.91      5.0   1.0    5.0
+10       1.0   1.0   8.89    10.0   1.0   10.0       12.11  7.79  14.47          4.58  4.58   9.90     10.0   1.0   10.0
+15       1.0   1.0  13.89    15.0   1.0   15.0       13.43  8.53  19.62          5.46  5.46  14.91     15.0   1.0   15.0
+20       1.0   1.0  18.89    20.0   1.0   20.0       14.36  9.04  24.72          6.04  6.04  19.91     20.0   1.0   20.0
 
 A = 4:  H_1 (EPW) per horizon T
-          H1                  EPW              thm54_bound             
-kind delayed dense sparse delayed dense sparse     delayed dense sparse
-T                                                                      
-5        1.0   1.0   4.52     5.0   1.0    5.0        5.56  4.19   7.23
-10       1.0   1.0   9.52    10.0   1.0   10.0        6.68  4.81  12.36
-15       1.0   1.0  14.52    15.0   1.0   15.0        7.33  5.17  17.42
-20       1.0   1.0  19.52    20.0   1.0   20.0        7.79  5.42  22.46
+          H1                  EPW              thm54_bound              H1_bound_auth              EPW_auth             
+kind delayed dense sparse delayed dense sparse     delayed dense sparse       delayed dense sparse  delayed dense sparse
+T                                                                                                                       
+5        1.0   1.0   4.52     5.0   1.0    5.0        5.56  4.19   7.23          2.16  2.16   4.79      5.0   1.0    5.0
+10       1.0   1.0   9.52    10.0   1.0   10.0        6.68  4.81  12.36          2.85  2.85   9.79     10.0   1.0   10.0
+15       1.0   1.0  14.52    15.0   1.0   15.0        7.33  5.17  17.42          3.29  3.29  15.51     15.0   1.0   15.0
+20       1.0   1.0  19.52    20.0   1.0   20.0        7.79  5.42  22.46          3.60  3.60  20.50     20.0   1.0   20.0
 
+Our k_min equals the authors' in 24 of 24 ; our EPW equals theirs in 24 of 24
+Our exact/sampled H_1 <= authors' bound in 24 of 24
