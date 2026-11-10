@@ -22,6 +22,7 @@ Usage (from the repo root):
     python analysis/figure2_synthetic.py [--out ~/data/figure2] > results/figure2_synthetic/output.txt
 """
 import argparse
+import json
 import os
 import sys
 
@@ -149,16 +150,29 @@ def main():
                 os.makedirs(os.path.join(a.out, name), exist_ok=True)
                 np.savez_compressed(os.path.join(a.out, name, "consolidated.npz"),
                                     transitions=tr.astype(np.int64), rewards=R.astype(np.float32))
+                auth = {}
+                fa, fb = (os.path.join(a.out, name, f) for f in ("consolidated_analyzed.json", "consolidated_gorp_bounds.json"))
+                if os.path.exists(fa) and os.path.exists(fb):
+                    an, bo = json.load(open(fa)), json.load(open(fb))
+                    hb = bo["k_results"].get("1", {}).get("effective_horizon")
+                    auth = dict(k_min_auth=an["min_k"], EPW_auth=an["epw"],
+                                H1_bound_auth=np.inf if hb is None else round(hb, 2))
                 rows.append(dict(mdp=name, kind=kind, T=T, A=A, states=tr.shape[0], k_min=k, EPW=epw,
-                                 H1=round(h1, 2), H1_method=how, thm54_bound=round(th, 2)))
+                                 H1=round(h1, 2), H1_method=how, thm54_bound=round(th, 2), **auth))
                 print(rows[-1], flush=True)
     df = pd.DataFrame(rows)
+    df.to_csv(os.path.join(os.path.dirname(__file__), "..", "results", "figure2_synthetic", "rows.csv"), index=False)
     print()
     pd.set_option("display.width", 200)
     for A in [2, 4]:
         print(f"A = {A}:  H_1 (EPW) per horizon T")
-        print(df[df.A == A].pivot(index="T", columns="kind", values=["H1", "EPW", "thm54_bound"]).to_string())
+        cols = ["H1", "EPW", "thm54_bound"] + (["H1_bound_auth", "EPW_auth"] if "EPW_auth" in df else [])
+        print(df[df.A == A].pivot(index="T", columns="kind", values=cols).to_string())
         print()
+    if "EPW_auth" in df:
+        print("Our k_min equals the authors' in", int((df.k_min == df.k_min_auth).sum()), "of", len(df),
+              "; our EPW equals theirs in", int((df.EPW == df.EPW_auth).sum()), "of", len(df))
+        print("Our exact/sampled H_1 <= authors' bound in", int((df.H1 <= df.H1_bound_auth + 1e-9).sum()), "of", len(df))
 
 
 if __name__ == "__main__":
