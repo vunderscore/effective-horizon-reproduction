@@ -1,0 +1,2 @@
+done MiniGrid-DoorKey-5x5-v0 in 5.6s
+done MiniGrid-DoorKey-6x6-v0 in 56.3s
