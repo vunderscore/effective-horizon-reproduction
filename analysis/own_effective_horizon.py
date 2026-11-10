@@ -3,7 +3,8 @@
 Independent of the authors' Julia code (only the input MDP files are shared). For each tabular MDP:
   - k_min (Definition 5.1, k-QVI-solvability) and the effective planning window EPW (Definition D.5);
   - the closed-form Theorem 5.4 bound on H_1;
-  - the EXACT H_1 (Definition 5.2 with k = 1) for MDPs whose random-rollout returns are 0 or 1
+  - the EXACT H_1 (Definition 5.2 with k = 1), under uniform random tie-breaking and under "lowest action
+    index wins" ties (what the authors' GORP code does), for MDPs whose random-rollout returns are 0 or 1
     (all base MiniGrid MDPs): with 0/1 returns, GORP's estimate of each action is Binomial(m, q)/m,
     so the probability that GORP picks each action, and hence its failure probability P_m(E), can be
     computed exactly. We then search for the smallest m with P_m(E) < 1/2, like Appendix C.
@@ -119,7 +120,7 @@ def _logpmf(x, m, q):
 
 
 @njit(cache=True)
-def _choice_probs(q, m):
+def _choice_probs(q, m, first_wins):
     """P(GORP picks each action) when action a's estimate is Binomial(m, q_a)/m, ties broken uniformly.
     Each Binomial is evaluated on mean +- 12 sd (outside mass < 1e-30)."""
     A = len(q)
@@ -154,6 +155,11 @@ def _choice_probs(q, m):
                     lt, eq = 1.0, 0.0
                 else:
                     lt, eq = cum[b, x - lo[b]], pmf[b, x - lo[b]]
+                if first_wins:  # ties go to the lowest action index (Julia's findmax, used in the authors' GORP)
+                    if b > a:
+                        lt, eq = lt + eq, 0.0
+                    else:
+                        eq = 0.0
                 for j in range(A - 1, 0, -1):
                     poly[j] = poly[j] * lt + poly[j - 1] * eq
                 poly[0] = poly[0] * lt
@@ -166,12 +172,17 @@ def _choice_probs(q, m):
 
 
 _cache = {}
+TIE_BREAK = {"first_wins": False}  # False: uniform random ties (our reading of Algorithm 1)
 
 
 def choice_probs(q, m):
-    key = (m, tuple(np.round(q, 15)))
+    first = TIE_BREAK["first_wins"]
+    key = (m, first, tuple(np.round(q, 15)))
     if key not in _cache:
-        _cache[key] = np.full(len(q), 1.0 / len(q)) if np.all(q == q[0]) else _choice_probs(np.asarray(q, float), int(m))
+        if np.all(q == q[0]) and not first:
+            _cache[key] = np.full(len(q), 1.0 / len(q))
+        else:
+            _cache[key] = _choice_probs(np.asarray(q, float), int(m), first)
     return _cache[key]
 
 
@@ -239,21 +250,27 @@ def main():
         sopt = optimal_reachable(Qs, tr, T)
         zero_one = set(np.unique(R)) <= {0.0, 1.0} and not ((R != 0) & (tr >= 0)).any()
         th = theorem_5_4(Qr, Qs, sopt, A, T) if (k == 1 and (R >= 0).all()) else np.nan
+        TIE_BREAK["first_wins"] = False
         h1, m1 = exact_h1(Qr, Qs, tr, sopt, A, T) if zero_one else (np.nan, None)
+        TIE_BREAK["first_wins"] = True  # as in the authors' run_gorp.jl (Julia findmax)
+        h1f, _ = exact_h1(Qr, Qs, tr, sopt, A, T) if zero_one else (np.nan, None)
+        TIE_BREAK["first_wins"] = False
         an = json.load(open(os.path.join(d, "consolidated_analyzed.json")))
         gb = json.load(open(os.path.join(d, "consolidated_gorp_bounds.json")))
         h1_auth = gb["k_results"].get("1", {}).get("effective_horizon")
         rows.append(dict(
             mdp=name.replace("MiniGrid-", "").replace("-v0", ""), states=tr.shape[0], A=A,
             k_min_ours=k, k_min_auth=an["min_k"], epw_ours=epw, epw_auth=an["epw"],
-            H1_exact_ours=h1, H1_bound_auth=np.nan if h1_auth is None else h1_auth,
+            H1_exact_ours=h1, H1_exact_first_ties=h1f, H1_bound_auth=np.nan if h1_auth is None else h1_auth,
             H_dataset=ds.loc[name, "effective_horizon"], H1_thm54_ours=th,
-            gorp_empirical_k1=ds.loc[name, "sample_complexity_gorp_k_1"],
             gorp_predicted_exact=T**2 * A * m1 if m1 else np.nan, seconds=round(time.time() - t0, 1)))
         print(f"done {name} in {rows[-1]['seconds']}s", flush=True)
         if a.resume:
             pd.DataFrame(rows).to_csv(a.resume, index=False)
-    df = pd.DataFrame(rows)
+    df = pd.DataFrame(rows).drop(columns=["gorp_empirical_k1"], errors="ignore")
+    # empirical GORP (dataset = paper Table G.4): steps GORP actually used, best k; it counts only the
+    # iterations until the episode ends, so it can be below T^2 A^k m
+    df["gorp_empirical"] = [ds.loc[f"MiniGrid-{n}-v0", "sample_complexity_gorp"] for n in df.mdp]
     pd.set_option("display.width", 250)
     print()
     print(df.to_string(index=False, float_format=lambda v: f"{v:.3f}" if abs(v) < 1e4 else f"{v:.3g}"))
@@ -265,10 +282,19 @@ def main():
     gap = e.H1_bound_auth - e.H1_exact_ours
     print(f"Exact H_1 vs authors' bound (n={len(e)}): bound - exact median {gap.median():.3f}, "
           f"min {gap.min():.3f}, max {gap.max():.3f}; exact <= bound in {(gap >= -1e-9).sum()} of {len(e)}")
-    g = df.dropna(subset=["gorp_predicted_exact", "gorp_empirical_k1"])
-    g = g[np.isfinite(g.gorp_empirical_k1)]
-    print(f"GORP k=1: empirical / exact-predicted sample complexity, median {np.median(g.gorp_empirical_k1 / g.gorp_predicted_exact):.2f} "
-          f"(n={len(g)})")
+    f = df.dropna(subset=["H1_exact_first_ties", "H1_bound_auth"])
+    f = f[np.isfinite(f.H1_exact_first_ties) & np.isfinite(f.H1_bound_auth)]
+    print(f"With lowest-index tie-breaking (authors' GORP code): exact <= bound in "
+          f"{(f.H1_bound_auth - f.H1_exact_first_ties >= -1e-9).sum()} of {len(f)}; bound - exact median "
+          f"{(f.H1_bound_auth - f.H1_exact_first_ties).median():.3f}; tie rule changes H_1 by more than 0.1 in "
+          f"{((f.H1_exact_first_ties - f.H1_exact_ours).abs() > 0.1).sum()} of {len(f)}")
+    print("Authors' bound / exact, in rollouts m: median", round(float(np.median(e.A.astype(float) ** gap)), 1),
+          "x, range", round(float((e.A.astype(float) ** gap).min()), 1), "-", round(float((e.A.astype(float) ** gap).max()), 1), "x")
+    g = df.dropna(subset=["gorp_predicted_exact"])
+    g = g[np.isfinite(g.gorp_empirical)]
+    r = g.gorp_empirical / g.gorp_predicted_exact
+    print(f"Empirical GORP / our exact prediction T^2 A m_1: median {np.median(r):.2f}, range {r.min():.2f}-{r.max():.2f} "
+          f"(n={len(g)}; DoorKey-8x8 excluded: GORP was not solved within its 1e8-step budget, and we predict 2.05e8)")
 
 
 if __name__ == "__main__":
