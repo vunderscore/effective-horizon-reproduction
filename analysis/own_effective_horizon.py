@@ -177,6 +177,7 @@ def choice_probs(q, m):
 
 def failure_prob(m, Qr, Qs, tr, sopt, T):
     """Exact P_m(E) for k = 1 GORP (0/1 returns), by the recursion over optimal-reachable states."""
+    _cache.clear()  # the cache is per m; keeping it across m grows without bound on large MDPs
     pe = {}  # pe[(h, s)] = P(some later action is suboptimal | at s with h steps to go, all optimal so far)
     for h in sorted(sopt):
         for s in sopt[h]:
@@ -214,10 +215,17 @@ def exact_h1(Qr, Qs, tr, sopt, A, T, m_cap=1e13):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bridge", default=os.path.expanduser("~/data/bridge"))
+    ap.add_argument("--resume", default=None, help="CSV of finished rows; skip those and append new ones")
     a = ap.parse_args()
     ds = pd.read_csv("data/summary.csv").set_index("mdp_name")
     rows = []
+    done = set()
+    if a.resume and os.path.exists(a.resume):
+        prev = pd.read_csv(a.resume)
+        rows, done = prev.to_dict("records"), set(prev.mdp)
     for d in sorted(glob.glob(os.path.join(a.bridge, "mdps*", "*"))):
+        if os.path.basename(d).replace("MiniGrid-", "").replace("-v0", "") in done:
+            continue
         name = os.path.basename(d)
         z = np.load(os.path.join(d, "consolidated.npz"))
         tr, R = z["transitions"].astype(np.int64), z["rewards"].astype(np.float64)
@@ -243,6 +251,8 @@ def main():
             gorp_empirical_k1=ds.loc[name, "sample_complexity_gorp_k_1"],
             gorp_predicted_exact=T**2 * A * m1 if m1 else np.nan, seconds=round(time.time() - t0, 1)))
         print(f"done {name} in {rows[-1]['seconds']}s", flush=True)
+        if a.resume:
+            pd.DataFrame(rows).to_csv(a.resume, index=False)
     df = pd.DataFrame(rows)
     pd.set_option("display.width", 250)
     print()
