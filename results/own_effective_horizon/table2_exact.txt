@@ -1,0 +1,11 @@
+MDPs: 12
+
+H version                             paper PPO      paper DQN   rerun PPO R3   rerun DQN R3     paper GORP
+authors' bound (dataset)                   0.93           0.92           0.87           0.94           0.97
+exact H_1, uniform ties                    0.91           0.93           0.81           0.91           1.00
+exact H_1, lowest-index ties               0.91           0.92           0.81           0.91           1.00
+
+Median ratio max(bound/steps, steps/bound) vs paper GORP (solved MDPs):
+  authors' bound (dataset)           7.02x
+  exact H_1, uniform ties            1.53x
+  exact H_1, lowest-index ties       1.20x

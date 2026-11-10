@@ -87,3 +87,13 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
   - LavaCrossing: shaping helps DQN (not solved by 2M without it; 0.9–1.2M with it). H says shaping makes it steadily harder, and c = 2 "impossible", but DQN solves c = 2 in 1.45M. EPW points in DQN's direction.
 - This matches the dataset-only Table 3a check (for DQN, EPW beats EH).
 - **Next:** the same set with PPO (the laptop is free).
+
+## 10 Nov 2026: Claim 4, our own effective horizon (done)
+
+- **Built** an independent implementation from the paper's definitions (`analysis/own_effective_horizon.py`). It needs `numba` (added to `setup/requirements-analysis.txt`).
+- **k_min and EPW** match the authors' code exactly: 23/23 MiniGrid MDPs and 24/24 toy MDPs.
+- **Exact H_1** (possible because base MiniGrid returns are 0 or 1): on all 14 base MDPs it is below the authors' value, by 0.6–2.0. So their numbers are safe but loose upper bounds, needing 2–13× more rollouts than necessary.
+- **Check against the authors' real GORP runs:** our computed success probability matches the observed success rate in 12/14 MDPs (mean difference 0.04). This holds only once we copy their tie-breaking (lowest action index wins), which the paper does not mention. The tie rule changes H_1 in 9/14 MDPs.
+- **Exact H vs the bound:** exact H predicts GORP almost perfectly (Spearman 1.00, within 1.2×), but PPO/DQN no better than the bound.
+- **Figure 2 toy MDPs:** as the paper says. Sparse: H ≈ T. Dense and delayed: H = 1. Delayed: EPW = T.
+- Details: `notes/own_effective_horizon.md`.

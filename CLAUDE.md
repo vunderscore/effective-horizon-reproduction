@@ -31,6 +31,7 @@ Details, success rules R1–R5, rerun MDP list and control variables: `notes/cla
 - 240 reruns (`notes/reruns_table2.md`): with the released code's rule (R3), our numbers match paper G.4 on median (1.00× PPO, 1.03× DQN). The dataset's DQN is ~8× higher than ours, so the dataset is the odd source out. EH is the best of the paper's 5 bounds under all rules R1–R4 (lead over EPW +0.10–0.15, CIs include 0 with 12 MDPs). 1/P(random optimal) ties with EH.
 - Shaping strength (`notes/shaping_dose_response.md`): H goes to ∞ for DoorKey-6x6 at c = −1 and for LavaCrossingS9N1 at c = 2; middle strengths differ by under 1 unit of H. Lava c = −1 changes the optimal behaviour, so it is excluded. The H bound takes ~1.7 h per DoorKey-6x6 version, so DoorKey-8x8 is postponed.
 - DQN shaping runs (90): H does not predict DQN's response. DoorKey-6x6 is solved at c = 0 (240k) but fails at every c > 0 (stuck collecting one bonus). On LavaCrossing, shaping helps DQN, opposite to H; the c = 2 'H = ∞' version is solved in 1.45M. EPW points in DQN's direction.
+- Own H (Claim 4, `notes/own_effective_horizon.md`): k_min/EPW match the authors 23/23 + 24/24 toy MDPs. Exact H_1 (0/1 returns) is 0.6–2.0 below the authors' bound on all 14 base MDPs. It matches the authors' GORP runs (12/14) only with lowest-index tie-breaking, which the paper never specifies. Exact H predicts GORP (rho 1.00) but not PPO/DQN better than the bound. Figure 2: sparse H≈T, dense/delayed H=1, delayed EPW=T.
 
 ## Working conventions
 
@@ -55,4 +56,6 @@ Done also: 240 reruns, scored (`results/reruns/`, `analysis/table2_reruns.py`).
 
 Done also: 90 DQN shaping runs (`results/shaping/`, `analysis/shaping_runs.py`).
 
-Next: 90 PPO shaping runs on the user's laptop (`run_rerun_set.py --shaping --algos PPO`, writes to the same `results/shaping`); own H implementation (Claim 4); report and poster.
+Done also: own H implementation + Figure 2 toy MDPs (Claim 4).
+
+Next: 90 PPO shaping runs on the user's laptop (`run_rerun_set.py --shaping --algos PPO`, writes to the same `results/shaping`); report and poster.

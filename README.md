@@ -68,6 +68,9 @@ report/     proposal, report and poster
 | `analysis/build_scaled_shaping.py` | Builds shaping strength c MDPs (base + c × shaping) from the dataset subset |
 | `analysis/run_scaled_shaping_julia.sh` | Runs the authors' Julia analysis (k_min, EPW, H) on them |
 | `analysis/scaled_shaping_summary.py` | Table of H, optimal return etc. per c: `results/scaled_shaping/output.txt` |
+| `analysis/own_effective_horizon.py` | Claim 4: our own k_min, EPW, Theorem 5.4 and exact H_1 (needs `setup/requirements-analysis.txt`) |
+| `analysis/own_eh_vs_gorp_runs.py`, `analysis/own_eh_table2.py` | Exact GORP success vs the authors' GORP runs; exact H vs bound as predictor |
+| `analysis/figure2_synthetic.py`, `analysis/run_figure2_julia.sh` | Figure 2 toy MDPs, ours vs authors' code |
 | `analysis/zero_compute_checks.py` | Table 2 vs simple features, game-clustered bootstrap, per benchmark; Table 3a from the dataset (~4 min). Run: `python analysis/zero_compute_checks.py > results/zero_compute_checks/output.txt` |
 
 The Julia scripts (`analyze_mdp.jl`, `compute_gorp_bounds.jl`, `run_gorp.jl`, …) are part of the **authors'** repo, in `EffectiveHorizon.jl/src/`. We call them; we don't copy them.
