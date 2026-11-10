@@ -22,18 +22,17 @@ from build_scaled_shaping import EXPERIMENTS, HORIZON, SCALES, returns  # noqa: 
 A = 6  # MiniGrid action count
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--bridge", default=os.path.expanduser("~/data/bridge"))
-    ap.add_argument("--scaled", default=os.path.expanduser("~/data/scaled"))
-    a = ap.parse_args()
+def theory_table(scaled=os.path.expanduser("~/data/scaled"), verbose=False):
+    """One row per (experiment, c, source) with k_min, EPW, H, bound, optimal return, P(random optimal)."""
     ds = pd.read_csv("data/summary.csv").set_index("mdp_name")
-    print(f"{'MDP':44s} {'c':>4s} {'src':>7s} {'k_min':>5s} {'EPW':>4s} {'H':>7s} {'T^2A^H':>10s} "
-          f"{'opt':>6s} {'P(rand opt)':>11s}  dataset PPO / DQN")
+    table = []
+    if verbose:
+        print(f"{'MDP':44s} {'c':>4s} {'src':>7s} {'k_min':>5s} {'EPW':>4s} {'H':>7s} {'T^2A^H':>10s} "
+              f"{'opt':>6s} {'P(rand opt)':>11s}  dataset PPO / DQN")
     for base, shaped in EXPERIMENTS:
         for c in sorted(SCALES):
             name = f"{base.replace('-v0', '')}-{shaped}_c{c:g}"
-            d = os.path.join(a.scaled, name)
+            d = os.path.join(scaled, name)
             if not os.path.exists(os.path.join(d, "consolidated.npz")):
                 continue
             z = np.load(os.path.join(d, "consolidated.npz"))
@@ -53,8 +52,19 @@ def main():
                 rows.append(("missing", np.nan, np.nan, np.nan, ""))
             for src, k, epw, h, rl in rows:
                 bound = HORIZON ** 2 * A ** h if np.isfinite(h) else np.inf
-                print(f"{base.replace('MiniGrid-', '').replace('-v0', ''):44s} {c:4g} {src:>7s} {k:5.0f} {epw:4.0f} "
+                table.append(dict(env=f"{base.replace('-v0', '')}-{shaped}-v0", c=c, src=src, k_min=k, epw=epw,
+                                  H=h, bound=bound, optimal=opt, p_rand=p))
+                if verbose:
+                    print(f"{base.replace('MiniGrid-', '').replace('-v0', ''):44s} {c:4g} {src:>7s} {k:5.0f} {epw:4.0f} "
                       f"{h:7.3f} {bound:10.3g} {opt:6.2f} {p:11.3g}  {rl}")
+    return pd.DataFrame(table)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--scaled", default=os.path.expanduser("~/data/scaled"))
+    a = ap.parse_args()
+    theory_table(a.scaled, verbose=True)
 
 
 if __name__ == "__main__":

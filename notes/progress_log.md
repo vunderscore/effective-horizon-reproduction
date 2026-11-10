@@ -78,3 +78,12 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
 - The dataset-only result "H does not beat EPW for DQN" does not reappear in our runs.
 - **Started:** 90 DQN shaping runs on the laptop (Claim 3).
 - Details: `notes/reruns_table2.md`. Deviations D9–D11 added to `notes/code_check_step1.md`.
+
+## 10 Nov 2026: shaping dose-response, DQN runs done (Claim 3)
+
+- **90 DQN runs finished** on the laptop, no errors. Results in `results/shaping/`, table in `results/shaping_runs/output.txt`.
+- **Result:** the effective horizon does not predict DQN's response to shaping strength.
+  - DoorKey-6x6: DQN solves the unshaped game (240k) but fails at every positive strength. It keeps collecting one bonus and never reaches the goal. H says these should be as easy or easier.
+  - LavaCrossing: shaping helps DQN (not solved by 2M without it; 0.9–1.2M with it). H says shaping makes it steadily harder, and c = 2 "impossible", but DQN solves c = 2 in 1.45M. EPW points in DQN's direction.
+- This matches the dataset-only Table 3a check (for DQN, EPW beats EH).
+- **Next:** the same set with PPO (the laptop is free).

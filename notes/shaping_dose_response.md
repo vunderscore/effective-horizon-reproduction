@@ -1,8 +1,39 @@
-# Claim 3: reward-shaping dose-response (theory side)
+# Claim 3: reward-shaping dose-response
 
-*8 Nov 2026. Numbers: `results/scaled_shaping/output.txt` (`analysis/scaled_shaping_summary.py`).*
+*Theory side 8 Nov 2026, DQN runs 10 Nov 2026. Numbers: `results/scaled_shaping/output.txt` (`analysis/scaled_shaping_summary.py`) and `results/shaping_runs/output.txt` (`analysis/shaping_runs.py`). Runs: `results/shaping/` (90 DQN runs; raw logs in `results/shaping_raw_logs.tar.gz`).*
 
-## Result first
+## DQN results first (10 Nov)
+
+**The effective horizon does not predict how DQN reacts to shaping strength in either game.** The two "∞" predictions also do not come out as the theory says.
+
+| Game | c = −1 | c = 0 | c = 0.5 | c = 1 | c = 2 |
+|---|---|---|---|---|---|
+| DoorKey-6x6, H | ∞ | 4.98 | 5.19 | 4.64 | 4.24 |
+| DoorKey-6x6, DQN steps (R3) | not by 2M | **240k** | not by 2M | not by 2M | not by 2M |
+| LavaCrossingS9N1, H | – | 3.72 | 4.07 | 4.57 | ∞ |
+| LavaCrossingS9N1, DQN steps (R3) | – | not by 2M | 1.22M | **871k** | 1.45M |
+
+"Not by 2M" = at least 3 of 5 seeds were not solved within 2M steps in both settings. (The paper's cap is 5M, so these may be solvable later.)
+
+- **DoorKey:**
+  - Theory says any positive shaping (c = 0.5, 1, 2) should be about as easy as none, or easier.
+  - DQN solves the unshaped game in 240k steps, but **fails at every positive strength** (28 of 30 runs unsolved by 2M).
+  - Late in training, DQN's most common return is exactly one bonus (0.2 × c; 69–88% of late episodes). It keeps collecting a bonus but never reaches the goal.
+  - At c = 1 this matches the dataset (DQN unsolved; PPO is 6× faster than without shaping), so the failure is not caused by our scaling code.
+  - c = −1 also fails, as predicted. But it cannot be told apart from the other strengths.
+- **LavaCrossing:**
+  - Theory says shaping makes it steadily harder (H 3.72 → 4.07 → 4.57 → ∞).
+  - DQN shows the opposite for c = 0 to 1. Without shaping it is not solved by 2M (dataset: 2.7M). With shaping it is solved in 0.9–1.2M.
+  - c = 2, predicted "∞", is solved (1.45M), close to c = 0.5.
+  - EPW drops from 14 to 10 with any shaping. That predicts "shaping helps", which is the direction DQN shows.
+- This agrees with the dataset-only check of Table 3a: for DQN, EH Spearman was 0.20, and EPW was better at 0.48.
+- **A side effect of the success rule:** on LavaCrossing c = 0.5, the *greedy* policy is optimal after 59k steps (R1), but the *training* episodes only become mostly optimal after 1.2M (R2/R3). The exploring policy keeps walking into lava. Training-episode rules therefore measure "safe exploration", not "has learned the task".
+
+**Limits:**
+- One game per kind of shaping, DQN only, 2M cap, 5 seeds × 2 settings.
+- These results say H misses DQN's response here. They do not say whether H predicts PPO's response (PPO runs: next).
+
+## Theory side (8 Nov)
 
 The authors' own Julia code predicts **very different difficulty at different shaping strengths**, sometimes in opposite directions for the two games:
 
@@ -33,4 +64,4 @@ The middle strengths (DoorKey 0.5 / 1 / 2) differ by less than 1 unit of H, so t
 
 ## Next
 
-DQN (and PPO if time allows) on DoorKey-6x6 at c ∈ {−1, 0, 0.5, 1, 2} and LavaCrossingS9N1 at c ∈ {0, 0.5, 1, 2}, 5 seeds each, scored with the same rules R1–R5 as the main reruns. Each run uses `--optimal-return` from the table above.
+- The same 90-run set for PPO (`python scripts/run_rerun_set.py --shaping --algos PPO`). In the dataset at c = 1, PPO's response follows H's direction in both games, so PPO is the fair test of the claim.

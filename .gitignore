@@ -229,3 +229,6 @@ __pycache__/
 results/reruns/**/episodes.csv
 results/reruns/**/evals.csv
 results/reruns/**/iterations.csv
+results/shaping/**/episodes.csv
+results/shaping/**/evals.csv
+results/shaping/**/iterations.csv

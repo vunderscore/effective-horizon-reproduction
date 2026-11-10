@@ -30,6 +30,7 @@ Details, success rules R1–R5, rerun MDP list and control variables: `notes/cla
 - Paper Tables G.3 and G.4 disagree on the H bound for 16 MDPs; we use the dataset value (= G.3).
 - 240 reruns (`notes/reruns_table2.md`): with the released code's rule (R3), our numbers match paper G.4 on median (1.00× PPO, 1.03× DQN). The dataset's DQN is ~8× higher than ours, so the dataset is the odd source out. EH is the best of the paper's 5 bounds under all rules R1–R4 (lead over EPW +0.10–0.15, CIs include 0 with 12 MDPs). 1/P(random optimal) ties with EH.
 - Shaping strength (`notes/shaping_dose_response.md`): H goes to ∞ for DoorKey-6x6 at c = −1 and for LavaCrossingS9N1 at c = 2; middle strengths differ by under 1 unit of H. Lava c = −1 changes the optimal behaviour, so it is excluded. The H bound takes ~1.7 h per DoorKey-6x6 version, so DoorKey-8x8 is postponed.
+- DQN shaping runs (90): H does not predict DQN's response. DoorKey-6x6 is solved at c = 0 (240k) but fails at every c > 0 (stuck collecting one bonus). On LavaCrossing, shaping helps DQN, opposite to H; the c = 2 'H = ∞' version is solved in 1.45M. EPW points in DQN's direction.
 
 ## Working conventions
 
@@ -52,6 +53,6 @@ Dataset subset (23 MiniGrid MDP folders: 14 base, 9 shaped) is outside the repo 
 
 Done also: 240 reruns, scored (`results/reruns/`, `analysis/table2_reruns.py`).
 
-Running: 90 DQN shaping runs on the user's Windows laptop (`results/shaping` in the connected folder `effective-horizon-runs/effective-horizon-reproduction`; started 9 Nov).
+Done also: 90 DQN shaping runs (`results/shaping/`, `analysis/shaping_runs.py`).
 
-Next: score the shaping runs and write up Claim 3; own H implementation (Claim 4); report and poster.
+Next: 90 PPO shaping runs on the user's laptop (`run_rerun_set.py --shaping --algos PPO`, writes to the same `results/shaping`); own H implementation (Claim 4); report and poster.
