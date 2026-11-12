@@ -10,3 +10,14 @@ See the migration guide at https://gymnasium.farama.org/introduction/migration_g
   logger.deprecation(
 /root/eh-venv/lib/python3.10/site-packages/gymnasium/envs/registration.py:513: DeprecationWarning: [33mWARN: The environment MiniGrid-ObstructedMaze-Full-v0 is out of date. You should consider upgrading to version `v1`.[0m
   logger.deprecation(
+c = 0.0, seed = 0, trained 600000 steps, final epsilon 0.010
+
+greedy: totals over 10 episodes: {'key picked up': 10, 'door opened': 10, 'goal': 10}
+   {"episode": 0, "steps": 14, "ret": 1.0, "events": {"key picked up": 1, "door opened": 1, "goal": 1}, "actions": {"left": 2, "pickup": 1, "forward": 8, "right": 2, "toggle": 1}}
+   {"episode": 1, "steps": 14, "ret": 1.0, "events": {"key picked up": 1, "door opened": 1, "goal": 1}, "actions": {"left": 2, "pickup": 1, "forward": 8, "right": 2, "toggle": 1}}
+   {"episode": 2, "steps": 14, "ret": 1.0, "events": {"key picked up": 1, "door opened": 1, "goal": 1}, "actions": {"left": 2, "pickup": 1, "forward": 8, "right": 2, "toggle": 1}}
+
+epsilon 0.05: totals over 10 episodes: {'key picked up': 11, 'door opened': 10, 'goal': 10, 'key dropped': 1}
+   {"episode": 0, "steps": 17, "ret": 1.0, "events": {"key picked up": 1, "door opened": 1, "goal": 1}, "actions": {"left": 3, "pickup": 1, "forward": 8, "right": 3, "toggle": 1, "drop": 1}}
+   {"episode": 1, "steps": 15, "ret": 1.0, "events": {"key picked up": 1, "door opened": 1, "goal": 1}, "actions": {"left": 2, "drop": 1, "pickup": 1, "forward": 8, "right": 2, "toggle": 1}}
+   {"episode": 2, "steps": 14, "ret": 1.0, "events": {"key picked up": 1, "door opened": 1, "goal": 1}, "actions": {"left": 2, "pickup": 1, "forward": 8, "right": 2, "toggle": 1}}

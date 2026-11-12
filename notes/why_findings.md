@@ -48,4 +48,21 @@ So far:
 - On LavaCrossing the authors' shaping also helps tabular Q-learning (19k vs 52k steps), the same direction as DQN.
 - **Remaining explanation: something DQN-specific.** Tabular Q-learning sees exactly which state it is in, including the hidden "key has already been picked up" flag. DQN sees only the grid picture, which does not show that flag.
   - Hypothesis: after dropping the key, the scene looks like a fresh key, so DQN keeps expecting a pickup bonus that never comes. It may then learn to fiddle with the key instead of going on.
-  - Test running now: train DQN for 600k steps and record its actions (`analysis/dqn_shaping_trace.py`).
+  - Test: train DQN for 600k steps with the 500k ε schedule, then record its actions (`analysis/dqn_shaping_trace.py` → `results/shaping_why/trace_*.txt`).
+
+**What the trace shows (13 Nov):**
+
+| Run | Greedy behaviour (10 episodes) |
+|---|---|
+| No shaping (c = 0), seed 0 | picks up key, opens door, reaches goal in 14 steps, every episode |
+| c = 1, seed 0 | picks up the key (+0.2), then presses "toggle" 96 times in place; never opens the door |
+| c = 1, seed 1 | presses "pickup" 100 times from the start, without walking to the key; return 0 |
+
+- With ε = 0.05 noise, the shaped agents also drop and re-pick the key now and then (12 drops in 10 episodes). That is some support for the "hidden flag" idea, but it is not the main pattern.
+- **The main pattern is a collapse onto the bonus-paying actions:** "pickup" and "toggle" are the two actions that sometimes pay +0.2. The network learns that these actions are worth something and over-applies them in states where they do nothing.
+  - In those states, pressing them is a no-op: the agent stays where it is, sees the same picture, and keeps choosing the same action.
+  - Its ε of 0.01 is then too small to escape, so it never reaches the door or the goal again.
+  - Tabular Q-learning cannot do this, because it has no generalisation between states.
+- **Working explanation:** the bonuses give DQN an easy, generalisable signal ("pickup/toggle are good"). Function approximation spreads it to every state, and the no-op self-loop locks it in. The goal reward (+1) is further away and rarer, so it never wins.
+  - This is a property of DQN with function approximation and ε-greedy exploration, not of the shaped MDP. A random-rollout measure like H cannot see it by construction.
+- **Check running now:** print DQN's Q-values along the trace. If the explanation is right, Q(s, toggle) and Q(s, pickup) should be far above the return the agent actually gets.

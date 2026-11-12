@@ -6,7 +6,9 @@ so DQN may learn to drop and re-pick the key forever, expecting a bonus that nev
 the door and the goal. Tabular Q-learning sees the flag (it is part of the tabular state) and does not get stuck.
 
 Trains DQN exactly as scripts/train_logged.py (same hyperparameters, epsilon decay over 500k steps) for --steps
-steps, then runs greedy episodes and counts key pickups, key drops, door openings/closings and goals.
+steps, then runs greedy episodes and counts key pickups, key drops, door openings/closings and goals. For the
+first episode it also prints the network's Q-values (actions: left, right, forward, pickup, drop, toggle) at the
+first 5 steps next to the discounted return the agent actually gets from there, to show over-estimation.
 
 Usage (from the repo root):
     python analysis/dqn_shaping_trace.py --c 1 --seed 0 --steps 600000 > results/shaping_why/trace_c1_seed0.txt
@@ -45,6 +47,7 @@ def trace(model, c, n_episodes=10, eps=0.0, seed=0):
         obs, _ = env.reset(seed=seed + i)
         u = env.unwrapped
         ev, acts, ret = Counter(), Counter(), 0.0
+        qlog, rewards = [], []
         for t in range(100):
             carry_before, doors_before = u.carrying, doors_open(u)
             if rng.random() < eps:
@@ -52,7 +55,12 @@ def trace(model, c, n_episodes=10, eps=0.0, seed=0):
             else:
                 a = int(model.predict(obs, deterministic=True)[0])
             acts[u.actions(a).name] += 1
+            if t < 5 and i == 0:
+                with torch.no_grad():
+                    q = model.q_net(torch.as_tensor(obs[None]).float()).numpy()[0]
+                qlog.append((t, u.actions(a).name, np.round(q, 3).tolist()))
             obs, r, term, trunc, _ = env.step(a)
+            rewards.append(r)
             ret += r
             if carry_before is None and u.carrying is not None:
                 ev["key picked up"] += 1
@@ -66,7 +74,9 @@ def trace(model, c, n_episodes=10, eps=0.0, seed=0):
             if term:
                 ev["goal"] += 1
                 break
-        out.append(dict(episode=i, steps=t + 1, ret=round(ret, 3), events=dict(ev), actions=dict(acts)))
+        disc = [sum(0.99 ** k * x for k, x in enumerate(rewards[j:])) for j in range(min(5, len(rewards)))]
+        out.append(dict(episode=i, steps=t + 1, ret=round(ret, 3), events=dict(ev), actions=dict(acts),
+                        q_first_steps=qlog, actual_discounted_return_first_steps=np.round(disc, 3).tolist()))
     return out
 
 
