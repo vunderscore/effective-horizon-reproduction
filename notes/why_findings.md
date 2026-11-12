@@ -43,7 +43,7 @@ So far:
 | DQN: training rule R3 (median) | not by 2M | 240k | not by 2M | not by 2M | not by 2M |
 
 - So **the bonus itself is not misleading**. With exact state information, it speeds learning up about 6×.
-- Reversed shaping (c = −1) is much harder for tabular Q-learning too: never solved with fast ε decay; with slow decay it takes 509k steps against 527k unshaped. This matches H = ∞.
+- Reversed shaping (c = −1) is harder for tabular Q-learning only with fast ε decay, where it is never solved. With slow decay it takes about as long as no shaping (509k vs 527k steps). This only partly matches H = ∞.
 - **A properly potential-based version** (γ = 0.99, Φ = 0 at the end) changes almost nothing for tabular Q-learning on DoorKey (68k vs 60k). So the γ = 1 vs γ = 0.99 mismatch and the missing end-of-episode reset are **not** the cause either.
 - On LavaCrossing the authors' shaping also helps tabular Q-learning (19k vs 52k steps), the same direction as DQN.
 - **Remaining explanation: something DQN-specific.** Tabular Q-learning sees exactly which state it is in, including the hidden "key has already been picked up" flag. DQN sees only the grid picture, which does not show that flag.
