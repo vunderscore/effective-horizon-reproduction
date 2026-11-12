@@ -35,6 +35,17 @@ So far:
 
 **The authors' door/key shaping is exactly potential-based for γ = 1**: we recovered a potential Φ with zero inconsistencies (`analysis/tabular_q_shaping.py`). It is not potential-based for γ = 0.99, and it is not reset to 0 at the end of an episode.
 
-**Open (running now):**
-- Does plain tabular Q-learning, with no neural network, get stuck the same way?
-- Does a properly potential-based version (γ = 0.99, Φ = 0 at the end) fix it?
+**Tabular Q-learning does *not* get stuck. Shaping helps it, as intended** (`analysis/tabular_q_shaping.py` → `results/shaping_why/tabular_q.txt`). Setup: same ε schedules as DQN, γ = 0.99, exact tabular MDPs, 2M steps, 5 seeds.
+
+| DoorKey-6x6, ε decay 500k | c = −1 | c = 0 | c = 0.5 | c = 1 | c = 2 |
+|---|---|---|---|---|---|
+| Tabular Q: steps until the greedy policy reaches the goal (median) | never (0/5) | 373k | 60k | 60k | 60k |
+| DQN: training rule R3 (median) | not by 2M | 240k | not by 2M | not by 2M | not by 2M |
+
+- So **the bonus itself is not misleading**. With exact state information, it speeds learning up about 6×.
+- Reversed shaping (c = −1) is much harder for tabular Q-learning too: never solved with fast ε decay; with slow decay it takes 509k steps against 527k unshaped. This matches H = ∞.
+- **A properly potential-based version** (γ = 0.99, Φ = 0 at the end) changes almost nothing for tabular Q-learning on DoorKey (68k vs 60k). So the γ = 1 vs γ = 0.99 mismatch and the missing end-of-episode reset are **not** the cause either.
+- On LavaCrossing the authors' shaping also helps tabular Q-learning (19k vs 52k steps), the same direction as DQN.
+- **Remaining explanation: something DQN-specific.** Tabular Q-learning sees exactly which state it is in, including the hidden "key has already been picked up" flag. DQN sees only the grid picture, which does not show that flag.
+  - Hypothesis: after dropping the key, the scene looks like a fresh key, so DQN keeps expecting a pickup bonus that never comes. It may then learn to fiddle with the key instead of going on.
+  - Test running now: train DQN for 600k steps and record its actions (`analysis/dqn_shaping_trace.py`).
