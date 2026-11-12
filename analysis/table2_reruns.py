@@ -1,8 +1,8 @@
-"""Claims 1 and 2a: Table 2 on our 12 MiniGrid reruns, under each success rule R1-R4.
+"""Claims 1 and 2a: Table 2 on our 12 MiniGrid reruns, under each success rule (R1-R4, R6-R8; see scripts/score_runs.py).
 
 Compares, on the same 12 MDPs, the sample complexities from
   - the paper (Table G.4), the dataset (summary.csv), and
-  - our reruns (results/reruns/aggregated.csv: median over 5 seeds, min over 2 settings) under R1-R4,
+  - our reruns (results/reruns/aggregated.csv: median over 5 seeds, min over 2 settings) under each rule,
 and asks whether the effective-horizon bound still predicts them better than the other bounds.
 
 Every rerun solved every MDP, so AUROC / accuracy (which predict "solved") are not defined here;
@@ -25,9 +25,12 @@ from table2 import bounds  # noqa: E402
 
 B = 2000
 rng = np.random.default_rng(0)
-RULES = ["R1", "R2", "R3", "R4"]
+RULES = ["R1", "R2", "R3", "R4", "R6", "R7", "R8"]
 RULE_NAMES = {"R1": "first optimal greedy eval", "R2": ">50% of an iteration's episodes optimal",
-              "R3": "released code (median of last 100)", "R4": "3 optimal greedy evals in a row"}
+              "R3": "released code (median of last 100)", "R4": "3 optimal greedy evals in a row",
+              "R6": "paper's text: R1 or R2, whichever first",
+              "R7": "greedy eval on the 10k-step grid only",
+              "R8": "released code: R3 or R7, whichever first"}
 pd.set_option("display.width", 200)
 
 

@@ -1,104 +1,113 @@
 MDPs: 12; games (bootstrap clusters): 9
 
 == Sample complexities (steps; inf = unsolved) ==
-                   paper PPO dataset PPO    R1 PPO    R2 PPO    R3 PPO    R4 PPO paper DQN dataset DQN    R1 DQN    R2 DQN    R3 DQN    R4 DQN
-DoorKey-5x5         7.01e+04    9.04e+04  1.51e+05   4.3e+04  5.64e+04  1.53e+05  1.45e+05     7.9e+05   1.8e+05  1.21e+05   1.4e+05  1.89e+05
-DoorKey-8x8         8.35e+05         inf  8.68e+05  5.96e+05  6.06e+05  8.94e+05  7.23e+05         inf  5.04e+05  5.06e+05   5.1e+05  5.51e+05
-Empty-16x16         1.78e+05     9.4e+05  3.06e+05  1.03e+05  1.43e+05  3.57e+05  3.81e+05         inf  5.22e+05  4.15e+05  4.18e+05  5.71e+05
-Empty-5x5           1.02e+03       1e+03   8.4e+04  1.02e+03  5.26e+03   8.6e+04       232    1.05e+04   3.9e+04     1e+03  5.66e+03   4.2e+04
-Empty-8x8           1.57e+04       1e+03  1.23e+05  1.13e+04  1.57e+04  1.32e+05   7.9e+04    2.08e+05   8.7e+04   3.4e+04   8.9e+04     1e+05
-FourRooms                inf     7.3e+05  1.39e+06   1.2e+06  1.22e+06  1.42e+06  3.26e+05         inf  4.37e+05  4.34e+05  4.38e+05  5.12e+05
-KeyCorridorS3R1     3.31e+05     1.1e+06   4.9e+05  2.85e+05  3.01e+05  5.49e+05  1.72e+05    1.79e+06  1.95e+05  1.59e+05  1.76e+05  2.46e+05
-LavaGapS6           1.49e+05     1.1e+05   3.5e+05  2.15e+05  1.91e+05  3.52e+05  2.35e+05    1.45e+06  2.27e+05     2e+05  2.09e+05  3.53e+05
-MultiRoom-N2-S4     3.63e+04       1e+03  2.76e+05  2.15e+04  3.71e+04  3.85e+05  1.23e+05    1.52e+06  1.51e+05   7.2e+04  1.28e+05  1.71e+05
-ObstructedMaze-1Dl  4.31e+05     2.4e+06  8.71e+05  6.45e+05  6.38e+05  8.73e+05  4.05e+05         inf  7.05e+05  6.85e+05     7e+05  7.63e+05
-SimpleCrossingS9N1  7.65e+04     1.6e+05  4.41e+05  5.84e+04  8.32e+04  4.43e+05  2.34e+05    2.81e+06   2.4e+05  1.94e+05  2.32e+05  2.61e+05
-Unlock              1.79e+05     6.2e+05  3.06e+05  1.22e+05  1.38e+05  3.08e+05   2.7e+05    3.33e+06  2.96e+05  2.36e+05  2.41e+05  3.38e+05
+                   paper PPO dataset PPO    R1 PPO    R2 PPO    R3 PPO    R4 PPO    R6 PPO    R7 PPO    R8 PPO paper DQN dataset DQN    R1 DQN    R2 DQN    R3 DQN    R4 DQN    R6 DQN   R7 DQN    R8 DQN
+DoorKey-5x5         7.01e+04    9.04e+04  1.51e+05   4.3e+04  5.64e+04  1.53e+05   4.3e+04   1.6e+05  5.64e+04  1.45e+05     7.9e+05   1.8e+05  1.21e+05   1.4e+05  1.89e+05  1.21e+05  1.8e+05   1.4e+05
+DoorKey-8x8         8.35e+05         inf  8.68e+05  5.96e+05  6.06e+05  8.94e+05  5.96e+05   9.1e+05  6.06e+05  7.23e+05         inf  5.04e+05  5.06e+05   5.1e+05  5.51e+05  5.04e+05  5.5e+05   5.1e+05
+Empty-16x16         1.78e+05     9.4e+05  3.06e+05  1.03e+05  1.43e+05  3.57e+05  1.03e+05   3.6e+05  1.43e+05  3.81e+05         inf  5.22e+05  4.15e+05  4.18e+05  5.71e+05  4.13e+05  5.5e+05  4.18e+05
+Empty-5x5           1.02e+03       1e+03   8.4e+04  1.02e+03  5.26e+03   8.6e+04  1.02e+03     9e+04  5.26e+03       232    1.05e+04   3.9e+04     1e+03  5.66e+03   4.2e+04     1e+03    5e+04  5.66e+03
+Empty-8x8           1.57e+04       1e+03  1.23e+05  1.13e+04  1.57e+04  1.32e+05  1.13e+04   1.4e+05  1.57e+04   7.9e+04    2.08e+05   8.7e+04   3.4e+04   8.9e+04     1e+05   3.4e+04    1e+05   8.9e+04
+FourRooms                inf     7.3e+05  1.39e+06   1.2e+06  1.22e+06  1.42e+06   1.2e+06  1.42e+06  1.22e+06  3.26e+05         inf  4.37e+05  4.34e+05  4.38e+05  5.12e+05  4.34e+05  4.4e+05  4.38e+05
+KeyCorridorS3R1     3.31e+05     1.1e+06   4.9e+05  2.85e+05  3.01e+05  5.49e+05  2.85e+05   4.9e+05  3.01e+05  1.72e+05    1.79e+06  1.95e+05  1.59e+05  1.76e+05  2.46e+05  1.59e+05  2.5e+05  1.76e+05
+LavaGapS6           1.49e+05     1.1e+05   3.5e+05  2.15e+05  1.91e+05  3.52e+05  2.15e+05   3.5e+05  1.91e+05  2.35e+05    1.45e+06  2.27e+05     2e+05  2.09e+05  3.53e+05     2e+05  3.3e+05  2.09e+05
+MultiRoom-N2-S4     3.63e+04       1e+03  2.76e+05  2.15e+04  3.71e+04  3.85e+05  2.15e+04   3.4e+05  3.71e+04  1.23e+05    1.52e+06  1.51e+05   7.2e+04  1.28e+05  1.71e+05   7.2e+04  1.7e+05  1.28e+05
+ObstructedMaze-1Dl  4.31e+05     2.4e+06  8.71e+05  6.45e+05  6.38e+05  8.73e+05  6.45e+05   8.8e+05  6.38e+05  4.05e+05         inf  7.05e+05  6.85e+05     7e+05  7.63e+05  6.85e+05  7.7e+05     7e+05
+SimpleCrossingS9N1  7.65e+04     1.6e+05  4.41e+05  5.84e+04  8.32e+04  4.43e+05  5.84e+04   4.5e+05  8.32e+04  2.34e+05    2.81e+06   2.4e+05  1.94e+05  2.32e+05  2.61e+05  1.94e+05  2.4e+05  2.32e+05
+Unlock              1.79e+05     6.2e+05  3.06e+05  1.22e+05  1.38e+05  3.08e+05  1.22e+05   3.1e+05  1.38e+05   2.7e+05    3.33e+06  2.96e+05  2.36e+05  2.41e+05  3.38e+05  2.36e+05  3.4e+05  2.41e+05
 
   R1: first optimal greedy eval
   R2: >50% of an iteration's episodes optimal
   R3: released code (median of last 100)
   R4: 3 optimal greedy evals in a row
+  R6: paper's text: R1 or R2, whichever first
+  R7: greedy eval on the 10k-step grid only
+  R8: released code: R3 or R7, whichever first
   Our runs: cap 2M steps (paper 5M); median over 5 seeds, min over 2 settings.
-  Single runs not solved within 2M (of 240): {'R1': 37, 'R2': 30, 'R3': 32, 'R4': 39}.
+  Single runs not solved within 2M (of 240): {'R1': 37, 'R2': 30, 'R3': 32, 'R4': 39, 'R6': 29, 'R7': 39, 'R8': 32}.
   Every aggregated value is finite and < 2M, and comes from a setting with at most 2 unsolved seeds,
   so a 5M cap would give the same medians (unsolved seeds would still sort above them).
 
 == Agreement between sources (Spearman of log sample complexity, solved MDPs in both) ==
 PPO:
-         paper  dataset    R1    R2    R3    R4
-paper     1.00     0.96  0.90  0.96  0.95  0.80
-dataset   0.96     1.00  0.82  0.85  0.87  0.72
-R1        0.90     0.82  1.00  0.95  0.95  0.94
-R2        0.96     0.85  0.95  1.00  0.99  0.84
-R3        0.95     0.87  0.95  0.99  1.00  0.85
-R4        0.80     0.72  0.94  0.84  0.85  1.00
+         paper  dataset    R1    R2    R3    R4    R6    R7    R8
+paper     1.00     0.96  0.90  0.96  0.95  0.80  0.96  0.86  0.95
+dataset   0.96     1.00  0.82  0.85  0.87  0.72  0.85  0.82  0.87
+R1        0.90     0.82  1.00  0.95  0.95  0.94  0.95  0.97  0.95
+R2        0.96     0.85  0.95  1.00  0.99  0.84  1.00  0.90  0.99
+R3        0.95     0.87  0.95  0.99  1.00  0.85  0.99  0.92  1.00
+R4        0.80     0.72  0.94  0.84  0.85  1.00  0.84  0.98  0.85
+R6        0.96     0.85  0.95  1.00  0.99  0.84  1.00  0.90  0.99
+R7        0.86     0.82  0.97  0.90  0.92  0.98  0.90  1.00  0.92
+R8        0.95     0.87  0.95  0.99  1.00  0.85  0.99  0.92  1.00
 
 DQN:
-         paper  dataset    R1    R2    R3    R4
-paper     1.00     0.81  0.97  0.99  0.98  0.97
-dataset   0.81     1.00  0.88  0.81  0.88  0.71
-R1        0.97     0.88  1.00  0.97  0.98  0.98
-R2        0.99     0.81  0.97  1.00  0.99  0.97
-R3        0.98     0.88  0.98  0.99  1.00  0.96
-R4        0.97     0.71  0.98  0.97  0.96  1.00
+         paper  dataset    R1    R2    R3    R4    R6    R7    R8
+paper     1.00     0.81  0.97  0.99  0.98  0.97  0.99  0.98  0.98
+dataset   0.81     1.00  0.88  0.81  0.88  0.71  0.81  0.79  0.88
+R1        0.97     0.88  1.00  0.97  0.98  0.98  0.97  0.98  0.98
+R2        0.99     0.81  0.97  1.00  0.99  0.97  1.00  0.98  0.99
+R3        0.98     0.88  0.98  0.99  1.00  0.96  0.99  0.97  1.00
+R4        0.97     0.71  0.98  0.97  0.96  1.00  0.97  0.98  0.96
+R6        0.99     0.81  0.97  1.00  0.99  0.97  1.00  0.98  0.99
+R7        0.98     0.79  0.98  0.98  0.97  0.98  0.98  1.00  0.97
+R8        0.98     0.88  0.98  0.99  1.00  0.96  0.99  0.97  1.00
 
 == Ratio of our runs to the paper / dataset (median over MDPs solved in both, ours / theirs) ==
-  PPO vs paper  : R1   2.15x (n=11)  R2   0.72x (n=11)  R3   1.00x (n=11)  R4   2.18x (n=11)   [paper unsolved: 1]
-  PPO vs dataset: R1   1.91x (n=11)  R2   0.48x (n=11)  R3   0.62x (n=11)  R4   1.94x (n=11)   [dataset unsolved: 1]
-  DQN vs paper  : R1   1.18x (n=12)  R2   0.86x (n=12)  R3   1.03x (n=12)  R4   1.41x (n=12)   [paper unsolved: 0]
-  DQN vs dataset: R1   0.13x (n=8)  R2   0.09x (n=8)  R3   0.12x (n=8)  R4   0.19x (n=8)   [dataset unsolved: 4]
+  PPO vs paper  : R1   2.15x (n=11)  R2   0.72x (n=11)  R3   1.00x (n=11)  R4   2.18x (n=11)  R6   0.72x (n=11)  R7   2.28x (n=11)  R8   1.00x (n=11)   [paper unsolved: 1]
+  PPO vs dataset: R1   1.91x (n=11)  R2   0.48x (n=11)  R3   0.62x (n=11)  R4   1.94x (n=11)  R6   0.48x (n=11)  R7   1.94x (n=11)  R8   0.62x (n=11)   [dataset unsolved: 1]
+  DQN vs paper  : R1   1.18x (n=12)  R2   0.86x (n=12)  R3   1.03x (n=12)  R4   1.41x (n=12)  R6   0.86x (n=12)  R7   1.37x (n=12)  R8   1.03x (n=12)   [paper unsolved: 0]
+  DQN vs dataset: R1   0.13x (n=8)  R2   0.09x (n=8)  R3   0.12x (n=8)  R4   0.19x (n=8)  R6   0.09x (n=8)  R7   0.18x (n=8)  R8   0.12x (n=8)   [dataset unsolved: 4]
 
 == Table 2 on these 12 MDPs: Spearman rho / median ratio (EH = effective horizon) ==
    (paper column uses the paper's EH bound from G.4; all others the dataset's EH bound, = G.3)
 
 PPO:
-                             PPO paper        PPO dataset             PPO R1             PPO R2             PPO R3             PPO R4
-Bound                                                                                                                                
-Worst-case            0.52 /  9.87e+73   0.33 /  4.47e+73   0.61 /  5.21e+73   0.59 /  8.48e+73   0.53 /  8.12e+73   0.59 /  4.85e+73
-Covering length       0.81 /       900   0.70 /  1.91e+03   0.73 /  2.34e+03   0.78 /  4.45e+03   0.78 /  3.93e+03   0.75 /  2.08e+03
-EPW                   0.87 /  1.82e+09   0.84 /  3.27e+08   0.67 /  1.34e+09   0.71 /  2.57e+09   0.73 /  2.54e+09   0.66 /  1.33e+09
-UCB                   0.78 /      3.26   0.72 /      3.46   0.63 /      3.54   0.68 /      3.34   0.66 /       2.8   0.59 /      3.65
-Effective horizon     0.93 /      82.4   0.88 /      60.6   0.82 /      35.8   0.87 /      87.1   0.87 /      76.9   0.79 /      33.9
-1/P(random optimal)   0.91 /       605   0.88 /       780   0.75 /  1.44e+03   0.79 /       491   0.81 /       542   0.73 /  1.55e+03
+                             PPO paper        PPO dataset             PPO R1             PPO R2             PPO R3             PPO R4             PPO R6             PPO R7             PPO R8
+Bound                                                                                                                                                                                         
+Worst-case            0.52 /  9.87e+73   0.33 /  4.47e+73   0.61 /  5.21e+73   0.59 /  8.48e+73   0.53 /  8.12e+73   0.59 /  4.85e+73   0.59 /  8.48e+73   0.53 /  5.19e+73   0.53 /  8.12e+73
+Covering length       0.81 /       900   0.70 /  1.91e+03   0.73 /  2.34e+03   0.78 /  4.45e+03   0.78 /  3.93e+03   0.75 /  2.08e+03   0.78 /  4.45e+03   0.74 /  2.31e+03   0.78 /  3.93e+03
+EPW                   0.87 /  1.82e+09   0.84 /  3.27e+08   0.67 /  1.34e+09   0.71 /  2.57e+09   0.73 /  2.54e+09   0.66 /  1.33e+09   0.71 /  2.57e+09   0.73 /  1.32e+09   0.73 /  2.54e+09
+UCB                   0.78 /      3.26   0.72 /      3.46   0.63 /      3.54   0.68 /      3.34   0.66 /       2.8   0.59 /      3.65   0.68 /      3.34   0.62 /      3.78   0.66 /       2.8
+Effective horizon     0.93 /      82.4   0.88 /      60.6   0.82 /      35.8   0.87 /      87.1   0.87 /      76.9   0.79 /      33.9   0.87 /      87.1   0.84 /      34.6   0.87 /      76.9
+1/P(random optimal)   0.91 /       605   0.88 /       780   0.75 /  1.44e+03   0.79 /       491   0.81 /       542   0.73 /  1.55e+03   0.79 /       491   0.80 /  1.48e+03   0.81 /       542
 
 DQN:
-                             DQN paper        DQN dataset             DQN R1             DQN R2             DQN R3             DQN R4
-Bound                                                                                                                                
-Worst-case            0.36 /  1.11e+74   0.76 /  1.49e+73   0.31 /  9.26e+73   0.42 /  1.07e+74   0.42 /  1.05e+74   0.31 /  7.82e+73
-Covering length       0.72 /   2.9e+03   0.52 /      19.2   0.67 /  2.42e+03   0.74 /  3.12e+03   0.75 /  2.97e+03   0.64 /  2.12e+03
-EPW                   0.83 /  2.64e+09   0.86 /  2.33e+06   0.80 /  2.19e+09   0.78 /  2.59e+09   0.79 /  2.25e+09   0.75 /  2.01e+09
-UCB                   0.84 /      2.33   0.64 /      11.4   0.83 /      2.26   0.84 /      1.92   0.87 /      2.14   0.75 /      2.47
-Effective horizon     0.92 /       112   0.84 /      3.98   0.90 /        55   0.92 /      74.5   0.94 /      64.1   0.86 /      46.4
-1/P(random optimal)   0.93 /       496   0.88 /  1.14e+04   0.92 /       947   0.90 /       638   0.92 /       888   0.87 /  1.08e+03
+                             DQN paper        DQN dataset             DQN R1             DQN R2             DQN R3             DQN R4             DQN R6             DQN R7             DQN R8
+Bound                                                                                                                                                                                         
+Worst-case            0.36 /  1.11e+74   0.76 /  1.49e+73   0.31 /  9.26e+73   0.42 /  1.07e+74   0.42 /  1.05e+74   0.31 /  7.82e+73   0.42 /  1.07e+74   0.34 /  8.52e+73   0.42 /  1.05e+74
+Covering length       0.72 /   2.9e+03   0.52 /      19.2   0.67 /  2.42e+03   0.74 /  3.12e+03   0.75 /  2.97e+03   0.64 /  2.12e+03   0.74 /  3.12e+03   0.71 /  2.12e+03   0.75 /  2.97e+03
+EPW                   0.83 /  2.64e+09   0.86 /  2.33e+06   0.80 /  2.19e+09   0.78 /  2.59e+09   0.79 /  2.25e+09   0.75 /  2.01e+09   0.78 /  2.59e+09   0.81 /  2.14e+09   0.79 /  2.25e+09
+UCB                   0.84 /      2.33   0.64 /      11.4   0.83 /      2.26   0.84 /      1.92   0.87 /      2.14   0.75 /      2.47   0.84 /      1.92   0.81 /       2.4   0.87 /      2.14
+Effective horizon     0.92 /       112   0.84 /      3.98   0.90 /        55   0.92 /      74.5   0.94 /      64.1   0.86 /      46.4   0.92 /      74.5   0.91 /      46.8   0.94 /      64.1
+1/P(random optimal)   0.93 /       496   0.88 /  1.14e+04   0.92 /       947   0.90 /       638   0.92 /       888   0.87 /  1.08e+03   0.90 /       638   0.91 /  1.04e+03   0.92 /       888
 
 == EH minus other bound, Spearman difference with game-clustered 95% CI ==
-  PPO EH - EPW                 : paper +0.07 [-0.08, +0.40]  dataset +0.04 [-0.20, +0.38]  R1 +0.15 [-0.08, +0.54]  R2 +0.15 [-0.04, +0.47]  R3 +0.15 [-0.05, +0.52]  R4 +0.12 [-0.09, +0.51]
-  PPO EH - Covering length     : paper +0.12 [-0.20, +0.51]  dataset +0.19 [-0.13, +0.73]  R1 +0.10 [-0.22, +0.42]  R2 +0.08 [-0.17, +0.42]  R3 +0.10 [-0.12, +0.37]  R4 +0.04 [-0.31, +0.27]
-  PPO EH - UCB                 : paper +0.15 [-0.03, +0.56]  dataset +0.16 [-0.11, +0.63]  R1 +0.19 [+0.04, +0.51]  R2 +0.19 [+0.01, +0.58]  R3 +0.21 [+0.03, +0.53]  R4 +0.19 [-0.07, +0.53]
-  PPO EH - 1/P(random optimal) : paper +0.02 [-0.03, +0.12]  dataset +0.00 [-0.09, +0.08]  R1 +0.07 [-0.08, +0.20]  R2 +0.07 [-0.02, +0.20]  R3 +0.06 [-0.02, +0.18]  R4 +0.05 [-0.08, +0.19]
-  DQN EH - EPW                 : paper +0.10 [-0.03, +0.62]  dataset -0.02 [-0.27, +0.17]  R1 +0.10 [-0.05, +0.63]  R2 +0.15 [-0.01, +0.71]  R3 +0.14 [-0.02, +0.63]  R4 +0.11 [-0.05, +0.70]
-  DQN EH - Covering length     : paper +0.20 [+0.02, +0.58]  dataset +0.31 [-0.18, +1.27]  R1 +0.23 [+0.03, +0.57]  R2 +0.18 [+0.02, +0.50]  R3 +0.19 [+0.02, +0.53]  R4 +0.23 [+0.02, +0.55]
-  DQN EH - UCB                 : paper +0.09 [-0.14, +0.34]  dataset +0.20 [-0.42, +0.57]  R1 +0.07 [-0.19, +0.29]  R2 +0.09 [-0.15, +0.31]  R3 +0.07 [-0.17, +0.29]  R4 +0.11 [-0.17, +0.40]
-  DQN EH - 1/P(random optimal) : paper -0.01 [-0.06, +0.05]  dataset -0.04 [-0.28, +0.00]  R1 -0.02 [-0.07, +0.04]  R2 +0.02 [-0.04, +0.12]  R3 +0.02 [-0.05, +0.11]  R4 -0.01 [-0.07, +0.04]
+  PPO EH - EPW                 : paper +0.07 [-0.08, +0.40]  dataset +0.04 [-0.20, +0.38]  R1 +0.15 [-0.08, +0.54]  R2 +0.15 [-0.04, +0.47]  R3 +0.15 [-0.05, +0.52]  R4 +0.12 [-0.09, +0.51]  R6 +0.15 [-0.05, +0.50]  R7 +0.11 [-0.09, +0.49]  R8 +0.15 [-0.05, +0.45]
+  PPO EH - Covering length     : paper +0.12 [-0.22, +0.53]  dataset +0.19 [-0.14, +0.71]  R1 +0.10 [-0.23, +0.45]  R2 +0.08 [-0.18, +0.39]  R3 +0.10 [-0.15, +0.42]  R4 +0.04 [-0.31, +0.27]  R6 +0.08 [-0.18, +0.38]  R7 +0.10 [-0.23, +0.35]  R8 +0.10 [-0.14, +0.41]
+  PPO EH - UCB                 : paper +0.15 [-0.03, +0.56]  dataset +0.16 [-0.10, +0.64]  R1 +0.19 [+0.03, +0.52]  R2 +0.19 [+0.01, +0.55]  R3 +0.21 [+0.04, +0.58]  R4 +0.19 [-0.02, +0.52]  R6 +0.19 [+0.01, +0.55]  R7 +0.21 [+0.05, +0.58]  R8 +0.21 [+0.04, +0.58]
+  PPO EH - 1/P(random optimal) : paper +0.02 [-0.03, +0.12]  dataset +0.00 [-0.08, +0.08]  R1 +0.07 [-0.08, +0.20]  R2 +0.07 [-0.02, +0.20]  R3 +0.06 [-0.02, +0.17]  R4 +0.05 [-0.08, +0.20]  R6 +0.07 [-0.02, +0.20]  R7 +0.04 [-0.06, +0.17]  R8 +0.06 [-0.02, +0.18]
+  DQN EH - EPW                 : paper +0.10 [-0.03, +0.66]  dataset -0.02 [-0.28, +0.17]  R1 +0.10 [-0.05, +0.63]  R2 +0.15 [-0.01, +0.63]  R3 +0.14 [-0.03, +0.69]  R4 +0.11 [-0.05, +0.62]  R6 +0.15 [-0.01, +0.70]  R7 +0.11 [-0.04, +0.59]  R8 +0.14 [-0.02, +0.63]
+  DQN EH - Covering length     : paper +0.20 [+0.02, +0.55]  dataset +0.31 [-0.22, +1.37]  R1 +0.23 [+0.01, +0.55]  R2 +0.18 [+0.02, +0.57]  R3 +0.19 [+0.02, +0.58]  R4 +0.23 [+0.03, +0.55]  R6 +0.18 [+0.02, +0.56]  R7 +0.20 [+0.03, +0.51]  R8 +0.19 [+0.02, +0.53]
+  DQN EH - UCB                 : paper +0.09 [-0.14, +0.31]  dataset +0.20 [-0.40, +0.64]  R1 +0.07 [-0.17, +0.29]  R2 +0.09 [-0.14, +0.33]  R3 +0.07 [-0.16, +0.29]  R4 +0.11 [-0.15, +0.42]  R6 +0.09 [-0.14, +0.31]  R7 +0.10 [-0.09, +0.40]  R8 +0.07 [-0.17, +0.30]
+  DQN EH - 1/P(random optimal) : paper -0.01 [-0.06, +0.05]  dataset -0.04 [-0.32, +0.00]  R1 -0.02 [-0.07, +0.04]  R2 +0.02 [-0.04, +0.12]  R3 +0.02 [-0.06, +0.11]  R4 -0.01 [-0.07, +0.05]  R6 +0.02 [-0.04, +0.11]  R7 -0.00 [-0.05, +0.05]  R8 +0.02 [-0.06, +0.11]
 
 == Seed spread: max / min over the 5 seeds, per MDP (setting with the lower R3 median; inf = a seed unsolved) ==
-                     R1        R2         R3         R4     
-algo                DQN  PPO  DQN   PPO  DQN   PPO  DQN  PPO
-env                                                         
-DoorKey-5x5         1.8  inf  1.8   inf  1.5   inf  1.7  inf
-DoorKey-8x8         inf  inf  inf   inf  inf   inf  inf  inf
-Empty-16x16         1.4  inf  2.3  15.6  2.1  13.3  1.5  inf
-Empty-5x5           1.3  1.2  1.0   2.0  1.1   1.1  1.3  1.2
-Empty-8x8           1.2  1.2  2.8   1.5  1.1   1.4  1.4  1.2
-FourRooms           inf  inf  inf   inf  inf   inf  inf  inf
-KeyCorridorS3R1     1.7  inf  1.7   inf  1.5   inf  1.5  inf
-LavaGapS6           1.5  1.5  1.4   1.4  1.4   1.5  1.5  1.5
-MultiRoom-N2-S4     1.5  1.9  2.2   1.5  1.4   1.4  1.4  1.8
-ObstructedMaze-1Dl  inf  1.4  inf   1.6  inf   1.6  inf  1.4
-SimpleCrossingS9N1  1.3  inf  1.9   1.6  1.3   1.5  1.2  inf
-Unlock              2.1  3.0  1.8   4.7  1.7   4.1  2.2  2.7
-Median over MDPs: {'R1 PPO': inf, 'R1 DQN': 1.6, 'R2 PPO': 3.3, 'R2 DQN': 2.1, 'R3 PPO': 2.9, 'R3 DQN': 1.5, 'R4 PPO': inf, 'R4 DQN': 1.5}
+                     R1        R2         R3         R4        R6         R7        R8      
+algo                DQN  PPO  DQN   PPO  DQN   PPO  DQN  PPO  DQN   PPO  DQN  PPO  DQN   PPO
+env                                                                                         
+DoorKey-5x5         1.8  inf  1.8   inf  1.5   inf  1.7  inf  1.8   inf  1.8  inf  1.5   inf
+DoorKey-8x8         inf  inf  inf   inf  inf   inf  inf  inf  inf   inf  inf  inf  inf   inf
+Empty-16x16         1.4  inf  2.3  15.6  2.1  13.3  1.5  inf  1.7  15.6  1.6  inf  2.1  13.3
+Empty-5x5           1.3  1.2  1.0   2.0  1.1   1.1  1.3  1.2  1.0   2.0  1.5  1.1  1.1   1.1
+Empty-8x8           1.2  1.2  2.8   1.5  1.1   1.4  1.4  1.2  2.8   1.5  1.2  1.2  1.1   1.4
+FourRooms           inf  inf  inf   inf  inf   inf  inf  inf  inf   inf  inf  inf  inf   inf
+KeyCorridorS3R1     1.7  inf  1.7   inf  1.5   inf  1.5  inf  1.7   inf  1.7  inf  1.5   inf
+LavaGapS6           1.5  1.5  1.4   1.4  1.4   1.5  1.5  1.5  1.4   1.4  1.7  1.5  1.4   1.5
+MultiRoom-N2-S4     1.5  1.9  2.2   1.5  1.4   1.4  1.4  1.8  2.2   1.5  1.5  1.6  1.4   1.4
+ObstructedMaze-1Dl  inf  1.4  inf   1.6  inf   1.6  inf  1.4  inf   1.6  inf  1.4  inf   1.6
+SimpleCrossingS9N1  1.3  inf  1.9   1.6  1.3   1.5  1.2  inf  1.9   1.6  1.4  inf  1.3   1.5
+Unlock              2.1  3.0  1.8   4.7  1.7   4.1  2.2  2.7  1.8   4.7  2.2  3.0  1.7   4.1
+Median over MDPs: {'R1 PPO': inf, 'R1 DQN': 1.6, 'R2 PPO': 3.3, 'R2 DQN': 2.1, 'R3 PPO': 2.9, 'R3 DQN': 1.5, 'R4 PPO': inf, 'R4 DQN': 1.5, 'R6 PPO': 3.3, 'R6 DQN': 1.9, 'R7 PPO': inf, 'R7 DQN': 1.7, 'R8 PPO': 2.9, 'R8 DQN': 1.5}
 Runs where training episodes became optimal (R3) but the greedy policy never did (R1 inf): 7
 
 == Inputs: bounds per MDP (log10) ==

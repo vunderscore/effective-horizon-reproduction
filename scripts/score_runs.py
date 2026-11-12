@@ -6,6 +6,10 @@ Rules (notes/claims_and_controls.md):
                       (PPO: one rollout; DQN: one --eval-every window, default 1,000 steps)
   R3 code rule        median of the last 100 training episodes optimal (released code)
   R4 sustained        greedy evaluation optimal at 3 consecutive evaluations
+  R6 paper text       R1 or R2, whichever comes first (the rule Appendix F describes)
+  R7 eval every 10k   R1, but only looking at evaluations on the 10,000-step grid (the released
+                      code's evaluation frequency; greedy, so one episode is enough)
+  R8 released code    R3 or R7, whichever comes first (median rule plus the 10k evaluation)
   R5 flag             MDP where a random episode is optimal with probability >= 0.5
                       (reward_optimal_probability in data/summary.csv); R1-R4 are then
                       reported with this flag so successes before learning can be excluded.
@@ -27,7 +31,8 @@ import numpy as np
 import pandas as pd
 
 TOL = 1e-6
-RULES = ["R1", "R2", "R3", "R4"]
+ONLINE_RULES = ["R1", "R2", "R3", "R4"]  # tracked live by the trainer
+RULES = ONLINE_RULES + ["R6", "R7", "R8"]
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -51,9 +56,12 @@ def score_run(run_dir):
         "R2": first(it.step.values, (it.n_episodes > 0) & (it.n_optimal > it.n_episodes / 2)),
         "R3": first(ep.step.values, med100 >= opt),
         "R4": first(ev.step.values, three),
+        "R7": first(ev.step.values, ev_ok & (ev.step.values % 10_000 == 0)),
     }
+    res["R6"] = min(res["R1"], res["R2"])
+    res["R8"] = min(res["R3"], res["R7"])
     online = meta.get("online_rules_first_step", {})
-    for r in RULES:  # consistency check against the trainer's live tracking
+    for r in ONLINE_RULES:  # consistency check against the trainer's live tracking
         live = online.get(r)
         live = np.inf if live is None else float(live)
         if live != res[r]:

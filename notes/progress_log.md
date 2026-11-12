@@ -97,3 +97,22 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
 - **Exact H vs the bound:** exact H predicts GORP almost perfectly (Spearman 1.00, within 1.2×), but PPO/DQN no better than the bound.
 - **Figure 2 toy MDPs:** as the paper says. Sparse: H ≈ T. Dense and delayed: H = 1. Delayed: EPW = T.
 - Details: `notes/own_effective_horizon.md`.
+
+## 12 Nov 2026: new roadmap; research review; first "why" checks
+
+- **New roadmap** after the TA meeting (agreed with Vishaak):
+  1. PPO shaping runs.
+  2. Research review.
+  3. Explain the shaping results.
+  4. New shaping kinds.
+  5. Explain Claims 1, 2 and 4.
+  6. Structured report.
+  Focus: the *why* behind every choice and result.
+- **PPO shaping runs started** on the laptop (90 runs).
+- **Research review** (`notes/methods_review.md`): how published reproducibility reports are built, a gap check per claim, and new tests. Main gap: we report *whether* results hold, rarely *why*.
+- **New lead on the dataset's DQN numbers:** dataset v1.1 rebuilt the MiniGrid MDPs and added the follow-up paper's results. The follow-up uses a different "solved" rule, and the repo has two trainers (RLlib and SB3).
+- **New rules R6–R8** (no new runs):
+  - The paper's text rule (R6) gives 0.7–0.9× the paper's numbers.
+  - The full released-code rule (R8) gives 1.00×. So the paper's tables come from the code's rule, not the text's.
+  - Greedy evaluation every 10k steps (R7) does not explain the dataset either (DQN 0.18×).
+- **Shaping "why" check:** solved the shaped MDPs exactly with γ = 1 and γ = 0.99. The optimal policy always reaches the goal (`analysis/shaping_optimal_policy_check.py`). So DQN getting stuck on a bonus is a learning problem, not a changed task.

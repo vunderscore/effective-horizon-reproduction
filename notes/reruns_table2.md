@@ -29,6 +29,24 @@ Sample complexity = median over seeds, min over settings, as in the paper.
 4. **The dataset's "H does not beat EPW for DQN" result does not reappear in our runs.** On the dataset's DQN numbers the difference is −0.02. On ours it is +0.10 to +0.15 under all four rules. Together with point 1, this suggests that earlier finding comes from the dataset's DQN numbers, not from DQN itself.
 5. **The simple baseline 1/P(random episode optimal) is as good as the effective horizon** on these 12 MDPs. Under every rule the two are within ±0.07 Spearman.
 
+## Update 12 Nov: the paper's own rule and the full released-code rule
+
+We added three rules computed from the same logs (no new runs):
+- **R6:** R1 or R2, whichever comes first. This is exactly what Appendix F describes.
+- **R7:** greedy evaluation, but only every 10,000 steps (the released code's evaluation frequency).
+- **R8:** R3 or R7, whichever comes first. This is the full released-code rule.
+
+| Rule | Ours / paper, PPO | Ours / paper, DQN |
+|---|---|---|
+| R6 (paper's text) | 0.72× | 0.86× |
+| R8 (released code) | 1.00× | 1.03× |
+
+- **R6 equals R2 in every run**, because the training-episode check always fires before the greedy evaluation.
+- **R8 equals R3**, because the 10k evaluation never fires first.
+- So the **paper's tables match the released code's rule, not the rule its text describes**. The text's rule would give somewhat smaller numbers (0.7–0.9×).
+- The conclusions do not change: EH − EPW is +0.15 (R6) and +0.15 / +0.14 (R8, PPO / DQN). The CIs still include 0.
+- Greedy evaluation every 10k steps (R7, close to the follow-up paper's rule) gives DQN numbers of only 0.18× the dataset. So that rule does **not** explain the dataset's DQN values either.
+
 ## Main table (Spearman ρ, log sample complexity vs log bound; 12 MDPs)
 
 | Bound | PPO paper | PPO R1 | PPO R2 | PPO R3 | PPO R4 | DQN paper | DQN dataset | DQN R1 | DQN R2 | DQN R3 | DQN R4 |
