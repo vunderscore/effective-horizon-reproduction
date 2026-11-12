@@ -66,3 +66,14 @@ So far:
 - **Working explanation:** the bonuses give DQN an easy, generalisable signal ("pickup/toggle are good"). Function approximation spreads it to every state, and the no-op self-loop locks it in. The goal reward (+1) is further away and rarer, so it never wins.
   - This is a property of DQN with function approximation and ε-greedy exploration, not of the shaped MDP. A random-rollout measure like H cannot see it by construction.
 - **Check running now:** print DQN's Q-values along the trace. If the explanation is right, Q(s, toggle) and Q(s, pickup) should be far above the return the agent actually gets.
+
+## Claim 3 (theory side): why does H barely move when the bonus is scaled?
+
+**First attempt, inconclusive** (`analysis/shaping_gap_profile.py` → `results/shaping_why/gap_profile.txt`).
+
+- **What we did:** along the path GORP would take with unlimited rollouts, we measured how clearly the best action stands out from the runner-up, relative to the noise of one random rollout (signal-to-noise).
+- **What it shows:**
+  - The bonus is *not* just a constant offset: it changes some actions' random Q-values more than others.
+  - The weakest step's signal-to-noise moves in the same direction as H for c = 0.5 (worse than no shaping) but not for c = 2.
+- **Why this is not the full answer:** with a 100-step limit and short optimal paths, GORP can pick a wrong action and still recover. So H is not set by a single weakest step on one path. It is set by the failure probability summed over all states GORP may wander into.
+- **Proper test (planned):** extend our exact H computation (Claim 4) to non-0/1 rewards with a normal approximation for the rollout means. Then compute H for the shaped MDPs ourselves and see *which states* contribute most of GORP's failure probability, with and without shaping.
