@@ -129,3 +129,17 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
   - Without shaping, its values are accurate.
   - Tabular Q-learning (no network) is not affected; shaping speeds it up about 6×.
   - Details: `notes/why_findings.md`.
+
+## 13 Nov 2026: shaping kinds built; report draft started
+
+- **Four new shaping kinds** on DoorKey-6x6 and LavaCrossingS9N1 (`analysis/build_shaping_kinds.py`):
+  - potential-based with the true distance;
+  - potential-based with straight-line distance;
+  - noisy true distance;
+  - a −0.01 step penalty.
+  - The potential-based ones use F = Φ(s′) − Φ(s) with Φ = 0 at the episode end, so the optimal policy is unchanged. A γ = 0.99 version would have rewarded dawdling under the undiscounted objective H uses, so we did not use it.
+  - The training wrapper (`train_logged.py --shaping-kind`) looks up Φ by the exact environment state. Checked: rewards match the tabular MDPs to about 1e-8.
+- **Laptop:** 160 runs started (`run_rerun_set.py --kinds`).
+- **Cloud:** H for the 8 new MDPs is being computed with the authors' Julia code.
+- **Report draft** (Claude Doc "Effective Horizon Reproduction: Report Draft"): every claim, with claim, why chosen, how to test, what we did and why, results, conclusion and why, next steps. Also a discrepancies table and limits. Claim 3 will be updated when the new runs are in.
+- **DQN mechanism test script** ready (`analysis/dqn_shaping_mechanism.py`: time-outs as episode ends, Double DQN). It runs after the Julia jobs.
