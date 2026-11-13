@@ -116,3 +116,16 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
   - The full released-code rule (R8) gives 1.00×. So the paper's tables come from the code's rule, not the text's.
   - Greedy evaluation every 10k steps (R7) does not explain the dataset either (DQN 0.18×).
 - **Shaping "why" check:** solved the shaped MDPs exactly with γ = 1 and γ = 0.99. The optimal policy always reaches the goal (`analysis/shaping_optimal_policy_check.py`). So DQN getting stuck on a bonus is a learning problem, not a changed task.
+
+## 13 Nov 2026: PPO shaping runs done; DQN "why" traces
+
+- **90 PPO shaping runs finished** (laptop, no errors), scored with all rules (`results/shaping/`, `analysis/shaping_runs.py`).
+- **Result:** H also misses PPO's response.
+  - DoorKey: PPO gets 1.7–2.2× *slower* with bonuses (H says faster).
+  - LavaCrossing: PPO gets 1.5–1.8× *faster* with bonuses (H says slower, and c = 2 impossible; solved in 89k).
+  - Reversed DoorKey bonus is unsolved, as H predicts.
+  - The dataset's "shaping makes PPO 6× faster on DoorKey" does not reproduce.
+- **DQN trace (Q-values):** with shaping, DQN's value estimates become inflated (about 3× the real return) and nearly equal for all actions. It then repeats a do-nothing bonus action ("pickup"/"toggle") on the spot.
+  - Without shaping, its values are accurate.
+  - Tabular Q-learning (no network) is not affected; shaping speeds it up about 6×.
+  - Details: `notes/why_findings.md`.

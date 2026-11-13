@@ -1,17 +1,47 @@
-DQN, median over 5 seeds, min over 2 epsilon settings (500k / 5M decay steps). Cap 2M steps.
+===== PPO: median over 5 seeds, min over 2 settings (rollout length 128 / 1280). Cap 2M steps.
 'not by 2M' = at least 3 of 5 seeds unsolved by 2M in both settings (the paper's cap is 5M).
-'late' = last 2,000 training episodes of every run (exploring policy, epsilon >= 0.01).
+'dataset' = the dataset's own number for c = 0 (base MDP) and c = 1 (the authors' shaped MDP).
+'late' = last 2,000 training episodes of every run (exploring / sampling policy).
 
-                                   MDP    c        H  EPW  k_min  optimal        R1        R2        R3        R4 R3 unsolved seeds (per setting)  share of late episodes optimal most common late return
- DoorKey-6x6-OpenDoorsPickupShaped_c-1 -1.0      inf 17.0   16.0     0.80  1.99e+06 not by 2M not by 2M not by 2M                             5/3                            0.11     0 (49%), -0.2 (22%)
-  DoorKey-6x6-OpenDoorsPickupShaped_c0  0.0 4.980723 14.0    1.0     1.00  2.54e+05  2.03e+05   2.4e+05  2.76e+05                             0/0                            0.79        1 (79%), 0 (21%)
-DoorKey-6x6-OpenDoorsPickupShaped_c0.5  0.5 5.184580 14.0    1.0     1.20 not by 2M not by 2M not by 2M not by 2M                             4/4                            0.12    0.1 (69%), 0.2 (15%)
-  DoorKey-6x6-OpenDoorsPickupShaped_c1  1.0 4.644952 14.0    1.0     1.40 not by 2M not by 2M not by 2M not by 2M                             5/5                            0.00     0.2 (88%), 0.4 (9%)
-  DoorKey-6x6-OpenDoorsPickupShaped_c2  2.0 4.234841 14.0    1.0     1.80 not by 2M not by 2M not by 2M not by 2M                             5/5                            0.00    0.4 (84%), 0.8 (13%)
-    LavaCrossingS9N1-DistanceShaped_c0  0.0 3.716623 14.0    1.0     1.00   1.8e+06 not by 2M not by 2M not by 2M                             4/3                            0.21        0 (79%), 1 (21%)
-  LavaCrossingS9N1-DistanceShaped_c0.5  0.5 4.068028 10.0    1.0     1.65   5.9e+04  1.21e+06  1.22e+06  1.25e+06                             1/1                            0.51    1.65 (51%), 0.4 (8%)
-    LavaCrossingS9N1-DistanceShaped_c1  1.0 4.574826 10.0    1.0     2.30  7.67e+05   8.7e+05  8.71e+05  9.36e+05                             0/3                            0.57     2.3 (57%), 0.2 (8%)
-    LavaCrossingS9N1-DistanceShaped_c2  2.0      inf 10.0   10.0     3.60  6.52e+05  1.32e+06  1.45e+06 not by 2M                             2/1                            0.39     3.6 (39%), 0.4 (9%)
+                                   MDP    c        H  EPW  k_min  optimal        R1        R2        R3        R4  dataset R3 unsolved seeds (per setting)  share of late episodes optimal most common late return
+ DoorKey-6x6-OpenDoorsPickupShaped_c-1 -1.0      inf 17.0   16.0     0.80 not by 2M not by 2M not by 2M not by 2M                                      5/5                            0.00     0 (100%), -0.2 (0%)
+  DoorKey-6x6-OpenDoorsPickupShaped_c0  0.0 4.980723 14.0    1.0     1.00   2.9e+05   1.6e+05  1.65e+05  2.92e+05  1.1e+06                             1/1                            0.79        1 (78%), 0 (22%)
+DoorKey-6x6-OpenDoorsPickupShaped_c0.5  0.5 5.184580 14.0    1.0     1.20  5.02e+05  2.87e+05  2.85e+05  5.04e+05                                      4/1                            0.50    0.1 (50%), 1.2 (50%)
+  DoorKey-6x6-OpenDoorsPickupShaped_c1  1.0 4.644952 14.0    1.0     1.40  4.72e+05  2.97e+05  2.87e+05  4.74e+05  1.8e+05                             4/0                            0.59    1.4 (59%), 0.2 (40%)
+  DoorKey-6x6-OpenDoorsPickupShaped_c2  2.0 4.234841 14.0    1.0     1.80  5.33e+05  3.79e+05   3.7e+05  5.35e+05                                      5/1                            0.40    0.4 (60%), 1.8 (40%)
+    LavaCrossingS9N1-DistanceShaped_c0  0.0 3.716623 14.0    1.0     1.00  4.31e+05  1.29e+05  1.32e+05  4.33e+05 1.08e+05                             1/0                            0.89        1 (89%), 0 (11%)
+  LavaCrossingS9N1-DistanceShaped_c0.5  0.5 4.068028 10.0    1.0     1.65  3.08e+05  6.96e+04  7.53e+04   3.1e+05                                      0/0                            1.00   1.65 (100%), 0.4 (0%)
+    LavaCrossingS9N1-DistanceShaped_c1  1.0 4.574826 10.0    1.0     2.30  1.79e+05  6.76e+04  7.85e+04  1.81e+05  1.6e+05                             0/0                            0.99     2.3 (99%), 0.8 (1%)
+    LavaCrossingS9N1-DistanceShaped_c2  2.0      inf 10.0   10.0     3.60  1.63e+05   8.4e+04   8.9e+04   1.7e+05                                      0/0                            0.97     3.6 (97%), 1.6 (3%)
+
+Theory (H) vs PPO, per game, ordered by c:
+  DoorKey-6x6-OpenDoorsPickupShaped
+    c=  -1: H=   inf (EPW 17)  ->  PPO R3 not by 2M
+    c=   0: H=  4.98 (EPW 14)  ->  PPO R3 1.65e+05
+    c= 0.5: H=  5.18 (EPW 14)  ->  PPO R3 2.85e+05
+    c=   1: H=  4.64 (EPW 14)  ->  PPO R3 2.87e+05
+    c=   2: H=  4.23 (EPW 14)  ->  PPO R3 3.7e+05
+  LavaCrossingS9N1-DistanceShaped
+    c=   0: H=  3.72 (EPW 14)  ->  PPO R3 1.32e+05
+    c= 0.5: H=  4.07 (EPW 10)  ->  PPO R3 7.53e+04
+    c=   1: H=  4.57 (EPW 10)  ->  PPO R3 7.85e+04
+    c=   2: H=   inf (EPW 10)  ->  PPO R3 8.9e+04
+
+===== DQN: median over 5 seeds, min over 2 settings (epsilon decay over 500k / 5M steps). Cap 2M steps.
+'not by 2M' = at least 3 of 5 seeds unsolved by 2M in both settings (the paper's cap is 5M).
+'dataset' = the dataset's own number for c = 0 (base MDP) and c = 1 (the authors' shaped MDP).
+'late' = last 2,000 training episodes of every run (exploring / sampling policy).
+
+                                   MDP    c        H  EPW  k_min  optimal        R1        R2        R3        R4   dataset R3 unsolved seeds (per setting)  share of late episodes optimal most common late return
+ DoorKey-6x6-OpenDoorsPickupShaped_c-1 -1.0      inf 17.0   16.0     0.80  1.99e+06 not by 2M not by 2M not by 2M                                       5/3                            0.11     0 (49%), -0.2 (22%)
+  DoorKey-6x6-OpenDoorsPickupShaped_c0  0.0 4.980723 14.0    1.0     1.00  2.54e+05  2.03e+05   2.4e+05  2.76e+05  2.62e+06                             0/0                            0.79        1 (79%), 0 (21%)
+DoorKey-6x6-OpenDoorsPickupShaped_c0.5  0.5 5.184580 14.0    1.0     1.20 not by 2M not by 2M not by 2M not by 2M                                       4/4                            0.12    0.1 (69%), 0.2 (15%)
+  DoorKey-6x6-OpenDoorsPickupShaped_c1  1.0 4.644952 14.0    1.0     1.40 not by 2M not by 2M not by 2M not by 2M not by 2M                             5/5                            0.00     0.2 (88%), 0.4 (9%)
+  DoorKey-6x6-OpenDoorsPickupShaped_c2  2.0 4.234841 14.0    1.0     1.80 not by 2M not by 2M not by 2M not by 2M                                       5/5                            0.00    0.4 (84%), 0.8 (13%)
+    LavaCrossingS9N1-DistanceShaped_c0  0.0 3.716623 14.0    1.0     1.00   1.8e+06 not by 2M not by 2M not by 2M  2.67e+06                             4/3                            0.21        0 (79%), 1 (21%)
+  LavaCrossingS9N1-DistanceShaped_c0.5  0.5 4.068028 10.0    1.0     1.65   5.9e+04  1.21e+06  1.22e+06  1.25e+06                                       1/1                            0.51    1.65 (51%), 0.4 (8%)
+    LavaCrossingS9N1-DistanceShaped_c1  1.0 4.574826 10.0    1.0     2.30  7.67e+05   8.7e+05  8.71e+05  9.36e+05  1.34e+06                             0/3                            0.57     2.3 (57%), 0.2 (8%)
+    LavaCrossingS9N1-DistanceShaped_c2  2.0      inf 10.0   10.0     3.60  6.52e+05  1.32e+06  1.45e+06 not by 2M                                       2/1                            0.39     3.6 (39%), 0.4 (9%)
 
 Theory (H) vs DQN, per game, ordered by c:
   DoorKey-6x6-OpenDoorsPickupShaped
@@ -25,3 +55,4 @@ Theory (H) vs DQN, per game, ordered by c:
     c= 0.5: H=  4.07 (EPW 10)  ->  DQN R3 1.22e+06
     c=   1: H=  4.57 (EPW 10)  ->  DQN R3 8.71e+05
     c=   2: H=   inf (EPW 10)  ->  DQN R3 1.45e+06
+

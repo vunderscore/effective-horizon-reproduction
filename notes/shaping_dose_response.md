@@ -1,6 +1,32 @@
 # Claim 3: reward-shaping dose-response
 
-*Theory side 8 Nov 2026, DQN runs 10 Nov 2026. Numbers: `results/scaled_shaping/output.txt` (`analysis/scaled_shaping_summary.py`) and `results/shaping_runs/output.txt` (`analysis/shaping_runs.py`). Runs: `results/shaping/` (90 DQN runs; raw logs in `results/shaping_raw_logs.tar.gz`).*
+*Theory side 8 Nov 2026, DQN runs 10 Nov 2026, PPO runs 13 Nov 2026. Numbers: `results/scaled_shaping/output.txt` (`analysis/scaled_shaping_summary.py`) and `results/shaping_runs/output.txt` (`analysis/shaping_runs.py`). Runs: `results/shaping/` (90 DQN + 90 PPO runs; raw logs in `results/shaping_raw_logs.tar.gz`).*
+
+## PPO results (13 Nov): H also misses PPO's response
+
+Same 90-run design as DQN (2 rollout lengths × 5 seeds per c, cap 2M, rule R3):
+
+| Game | | c = −1 | c = 0 | c = 0.5 | c = 1 | c = 2 |
+|---|---|---|---|---|---|---|
+| DoorKey-6x6 | H | ∞ | 4.98 | 5.19 | 4.64 | 4.24 |
+| DoorKey-6x6 | PPO steps | not by 2M | **165k** | 285k | 287k | 370k |
+| DoorKey-6x6 | DQN steps | not by 2M | **240k** | not by 2M | not by 2M | not by 2M |
+| LavaCrossingS9N1 | H | – | 3.72 | 4.07 | 4.57 | ∞ |
+| LavaCrossingS9N1 | PPO steps | – | 132k | **75k** | 79k | 89k |
+| LavaCrossingS9N1 | DQN steps | – | not by 2M | 1.22M | **871k** | 1.45M |
+
+- **DoorKey:**
+  - H says c = 1 and c = 2 should be easier than no shaping.
+  - PPO gets *slower* with every bonus strength: 1.7× at c = 0.5 and c = 1, 2.2× at c = 2. It still solves them, unlike DQN.
+  - Late in training, 40–60% of PPO's episodes end with only the key bonus, so PPO is partly pulled towards the bonus too.
+  - Reversed shaping (c = −1) is unsolved by both algorithms, as H = ∞ predicts.
+- **LavaCrossing:**
+  - H says shaping makes it steadily harder, and c = 2 impossible.
+  - PPO gets *faster* with shaping (1.5–1.8×), and c = 2 is solved in 89k steps.
+  - This is the same direction as DQN and as EPW (14 → 10).
+- **So, on these two games, H's prediction of how shaping strength changes difficulty is wrong for both algorithms.** It gets one thing right: reversed bonuses on DoorKey make it unsolvable.
+- **The dataset's PPO story does not reproduce.** The dataset says the authors' shaping makes PPO about 6× faster on DoorKey-6x6 (1.1M → 180k). In our runs it makes PPO 1.7× slower (165k → 287k).
+  - Our unshaped number is also well below the dataset's and the paper's (722k in Table G.4). Our runs use the released code and settings; this is another example of the dataset/paper PPO numbers not matching reruns.
 
 ## DQN results first (10 Nov)
 
