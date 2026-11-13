@@ -3,7 +3,7 @@
      MiniGrid-DoorKey-6x6 authors (OpenDoorsPickupShaped)   1.00 14.00 4.64
      MiniGrid-DoorKey-6x6                       pbrs_true    NaN   NaN  NaN
      MiniGrid-DoorKey-6x6                       pbrs_line   6.00 13.00  inf
-     MiniGrid-DoorKey-6x6                      pbrs_noisy    NaN   NaN  NaN
+     MiniGrid-DoorKey-6x6                      pbrs_noisy   3.00 12.00  inf
      MiniGrid-DoorKey-6x6                    step_penalty   1.00 14.00 7.06
 MiniGrid-LavaCrossingS9N1                            none   1.00 14.00 3.72
 MiniGrid-LavaCrossingS9N1        authors (DistanceShaped)   1.00 10.00 4.57
