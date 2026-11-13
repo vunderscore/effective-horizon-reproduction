@@ -65,7 +65,23 @@ So far:
   - Tabular Q-learning cannot do this, because it has no generalisation between states.
 - **Working explanation:** the bonuses give DQN an easy, generalisable signal ("pickup/toggle are good"). Function approximation spreads it to every state, and the no-op self-loop locks it in. The goal reward (+1) is further away and rarer, so it never wins.
   - This is a property of DQN with function approximation and ε-greedy exploration, not of the shaped MDP. A random-rollout measure like H cannot see it by construction.
-- **Check running now:** print DQN's Q-values along the trace. If the explanation is right, Q(s, toggle) and Q(s, pickup) should be far above the return the agent actually gets.
+- **Q-value check (13 Nov).** We read DQN's own value estimates (Q) at the first 5 steps and compared them with the discounted return the agent actually got from there:
+
+  | Run | DQN's Q-values (6 actions) | Spread between actions | Return actually obtained |
+  |---|---|---|---|
+  | c = 0, seed 0 | 0.86–0.91 | ≈ 0.02 | 0.88–0.91 (estimates are accurate) |
+  | c = 1, seed 0 | 0.61–0.63 | ≈ 0.01 | 0.19–0.20 (≈ 3× too high) |
+  | c = 1, seed 1 | 0.93–0.95 | ≈ 0.02 | 0.00 (pure over-estimate) |
+
+  - Without shaping, DQN's values are accurate.
+  - With shaping, they are **inflated and almost flat across actions**. Every action looks about equally good, so the greedy choice comes down to tiny differences, and a do-nothing action can win.
+  - Once the agent stands still, every transition it sees says "my value now = 0.99 × my value next step". The 100-step limit is treated as a time-out, so these transitions are bootstrapped, not ended. Nothing ever corrects the inflated value. The values are kept up by bootstrapping, and by generalisation from the states where bonuses are really paid.
+- **Where this leaves the explanation:**
+  - *Confirmed:* DQN's failure comes with inflated, flat Q-values and a self-loop on bonus-related actions, and tabular Q-learning does not fail.
+  - *Not yet tested:* why the bonus triggers this. Our guess is that the early, easy bonus reward shapes the network before any goal is found, and then the goal signal is too rare to separate the actions again.
+  - *Possible cheap tests:* (i) the same runs with time-outs treated as episode ends (no bootstrapping); (ii) a Double-DQN-style target (less over-estimation). Each is about 3 runs × 10 min.
+- **What this means for Claim 3:** H cannot predict this failure by construction. H describes how hard the *MDP* is for an algorithm that plans with random rollouts, and the shaped MDP is not harder (tabular Q-learning gets faster). DQN's failure is a property of DQN's learning dynamics with function approximation. This is a concrete reason why the paper's Table 3a works for PPO but not DQN, and a limit of what any MDP-only measure can predict.
+
 
 ## Claim 3 (theory side): why does H barely move when the bonus is scaled?
 
