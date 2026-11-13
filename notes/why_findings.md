@@ -79,7 +79,32 @@ So far:
 - **Where this leaves the explanation:**
   - *Confirmed:* DQN's failure comes with inflated, flat Q-values and a self-loop on bonus-related actions, and tabular Q-learning does not fail.
   - *Not yet tested:* why the bonus triggers this. Our guess is that the early, easy bonus reward shapes the network before any goal is found, and then the goal signal is too rare to separate the actions again.
-  - *Possible cheap tests:* (i) the same runs with time-outs treated as episode ends (no bootstrapping); (ii) a Double-DQN-style target (less over-estimation). Each is about 3 runs × 10 min.
+  - *Tested next (13 Nov):* the two usual fixes. See "Two standard DQN fixes do not help" below.
+### Two standard DQN fixes do not help (13 Nov)
+
+**Result: neither fix gets DQN to the goal. Each lowers the over-estimate somewhat, but the Q-values stay flat and the agent still loops on the spot.**
+
+Setup: DoorKey-6x6 with the authors' bonus (c = 1), 600k steps, ε decay over 500k, 3 seeds per variant, then 10 greedy episodes. Script: `analysis/dqn_shaping_mechanism.py` → `results/shaping_why/mechanism_<variant>_seed<s>.txt`.
+
+- **Time-out as a real ending** (`handle_timeout_termination=False`): the 100-step limit counts as the end of the episode, so a do-nothing loop can no longer keep its value up by bootstrapping forever. *Why test it:* it is the cause the Q-value check suggested.
+- **Double DQN:** the online network picks the next action and the target network scores it. This is the standard fix for over-estimation (van Hasselt et al. 2016). *Why test it:* the Q-values were inflated.
+
+| Variant | Goal reached (greedy, 3 seeds × 10 episodes) | Q(start), best action | Return actually obtained | What the agent does |
+|---|---|---|---|---|
+| Unchanged DQN | 0 / 30 | 0.63, 0.95, 1.00 | 0.19, 0, 0 | toggle ×96 after key; pickup ×100; forward ×99 into a wall |
+| Time-out as ending | 0 / 30 | 0.37, 0.33, 0.48 | 0, 0.20, 0 | toggle ×100; pickup/drop key ×50; pickup ×100 |
+| Double DQN | 0 / 30 | 0.40, 0.41, 0.66 | 0.20, 0.20, 0.20 | pickup/drop key ×50 (2 seeds); pickup ×95 |
+
+What it shows:
+- **Over-estimation goes down but does not go away.** The best Q(start) drops from 0.86 on average to 0.39 (time-out) or 0.49 (Double DQN), against a real 0–0.2. The spread between actions stays about 0.01–0.03, so the values stay flat.
+- **The policy does not get better.** With both fixes, the agents settle on "pick up the key, then drop it and pick it up again". That earns exactly the first pickup bonus (0.2 × 0.99 = 0.198). Re-picking pays nothing, because the authors' bonus is paid only the first time. Going on to the door and the goal would be worth about 1.2.
+- So the agents are stuck in a **local optimum worth 0.2**, not chasing a reward loop that the bonus pays for.
+
+What this rules out, and what is left:
+- **Ruled out as the main cause:** bootstrapping through time-outs, and over-estimation in the target. Both make the numbers worse, but removing them does not fix the behaviour.
+- **Left:** the network cannot tell the actions apart (flat Q). Once the early, easy bonus is learned, the agent's greedy behaviour circles around the key. Goal transitions then become rare in the replay buffer, and the small goal signal never separates the actions again. Tabular Q-learning, with the same ε schedule, does not have this problem, because it stores each state's values separately.
+- **Possible further test (not run):** add the hidden "key already picked up" flag to the observation, or use a larger network or lower learning rate. We consider this optional: for Claim 3 it is enough to know that the failure comes from DQN's learning, not from the MDP.
+
 - **What this means for Claim 3:** H cannot predict this failure by construction. H describes how hard the *MDP* is for an algorithm that plans with random rollouts, and the shaped MDP is not harder (tabular Q-learning gets faster). DQN's failure is a property of DQN's learning dynamics with function approximation. This is a candidate reason why, in the dataset, H predicts shaping effects for PPO but not for DQN (our PPO runs will tell). It is also a limit of what any measure computed from the MDP alone can predict.
 
 

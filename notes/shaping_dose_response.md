@@ -2,6 +2,46 @@
 
 *Theory side 8 Nov 2026, DQN runs 10 Nov 2026, PPO runs 13 Nov 2026. Numbers: `results/scaled_shaping/output.txt` (`analysis/scaled_shaping_summary.py`) and `results/shaping_runs/output.txt` (`analysis/shaping_runs.py`). Runs: `results/shaping/` (90 DQN + 90 PPO runs; raw logs in `results/shaping_raw_logs.tar.gz`).*
 
+## Other kinds of shaping: theory side (13 Nov)
+
+**Result: on DoorKey, the ideal potential-based bonus is the only bonus for which H predicts a clear speed-up (H 4.98 → 3.79). On LavaCrossing, H becomes ∞ for every new kind, even though none of them changes the optimal behaviour.**
+
+Why we built these: the authors test only their own bonuses. Potential-based shaping (Ng et al. 1999) is the textbook "safe" kind, because it cannot change the optimal policy. A step penalty is MiniGrid's usual way of rewarding speed. If H is a good predictor, it should say "easier" for a good potential and "no help" or "harder" for a bad one.
+
+Built by `analysis/build_shaping_kinds.py` (output: `results/shaping_kinds/build.txt`). H, k_min and EPW were computed with the authors' Julia code (`analysis/shaping_kinds_theory.py` → `results/shaping_kinds/theory.txt`).
+
+| Shaping | DoorKey-6x6: H (k_min, EPW) | LavaCrossingS9N1: H (k_min, EPW) |
+|---|---|---|
+| none | 4.98 (1, 14) | 3.72 (1, 14) |
+| authors' bonus | 4.64 (1, 14) | 4.57 (1, 10) |
+| potential = true steps to goal | **3.79 (1, 1)** | ∞ (7, 1) |
+| potential = straight-line distance | ∞ (6, 13) | ∞ (7, 14) |
+| true potential + noise (sd 0.1) | ∞ (3, 12) | ∞ (6, 13) |
+| −0.01 per step | 7.06 (1, 14) | ∞ (13, 14) |
+
+- **The ideal potential works as expected on DoorKey.** EPW drops to 1: one step of greedy look-ahead is enough. H drops by 1.2, which predicts about 8× fewer steps.
+- **On LavaCrossing it does not, and the reason is how H is computed, not the task.**
+  - H uses random rollouts. On LavaCrossing most random episodes end in lava or by running out of time.
+  - With Φ = 0 at the end, the bonuses over a whole episode add up to −Φ(start) for *any* episode that ends, whether at the goal or in lava. An episode that runs out of time gets only Φ(last state) − Φ(start), which is less.
+  - So under random play, falling into lava looks better than wandering until the time limit. On DoorKey there is no lava (the only ending is the goal), which is why the same bonus works there.
+  - The step penalty does something similar: an early death saves penalties.
+  - **Checked by simulation** (20,000 random episodes per MDP; `analysis/shaping_kinds_why.py` → `results/shaping_kinds/why.txt`). On LavaCrossing, 75% of random episodes end in lava and 25% run out of time. Mean shaped return:
+
+    | LavaCrossing, random play | ends in lava | runs out of time |
+    |---|---|---|
+    | no shaping | 0 | 0 |
+    | true-distance potential | **+0.37** | +0.08 |
+    | straight-line potential | **+0.40** | +0.10 |
+    | noisy potential | **+0.36** | +0.06 |
+    | −0.01 per step | **−0.40** | −1.00 |
+
+    In every case, dying in lava scores better than surviving. Without shaping the two score the same (0).
+  - The straight-line and noisy potentials fail on DoorKey too, for a simpler reason: they point the wrong way (through walls, past the key and door) in many states.
+  - Random-rollout Q-values then point the wrong way, so k_min jumps to 6–13 and H becomes ∞. The optimal policy is unchanged.
+  - Note the mismatch for the ideal potential on LavaCrossing: EPW is 1 (exact planning is trivial) but H is ∞ (random-rollout planning fails).
+- **A step penalty also changes what "optimal" means.** Only the shortest path is now optimal, so the success test becomes much stricter (P(random episode optimal) 2.5e-11 on DoorKey). This is part of why its H goes up.
+- **Training runs:** 160 runs (PPO + DQN, 2 settings × 5 seeds, 4 kinds × 2 games) are running on the laptop. They test whether the "ideal bonus helps on DoorKey" and "every new bonus is impossible on LavaCrossing" predictions hold.
+
 ## PPO results (13 Nov): H also misses PPO's response
 
 Same 90-run design as DQN (2 rollout lengths × 5 seeds per c, cap 2M, rule R3):

@@ -143,3 +143,14 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
 - **Cloud:** H for the 8 new MDPs is being computed with the authors' Julia code.
 - **Report draft** (Claude Doc "Effective Horizon Reproduction: Report Draft"): every claim, with claim, why chosen, how to test, what we did and why, results, conclusion and why, next steps. Also a discrepancies table and limits. Claim 3 will be updated when the new runs are in.
 - **DQN mechanism test script** ready (`analysis/dqn_shaping_mechanism.py`: time-outs as episode ends, Double DQN). It runs after the Julia jobs.
+
+## 13 Nov 2026: shaping-kinds theory done; DQN fixes tested
+
+- **H for the 8 new shaping kinds** (authors' Julia code; `results/shaping_kinds/theory.txt`; `notes/shaping_dose_response.md`):
+  - DoorKey: the ideal potential-based bonus lowers H from 4.98 to 3.79 (EPW 1). Straight-line and noisy potentials give ∞, the step penalty 7.06.
+  - LavaCrossing: every new kind gives H = ∞. Under random play, these bonuses make falling into lava look better than running out of time, although the optimal policy is unchanged.
+- **Two standard DQN fixes do not stop DQN getting stuck on shaped DoorKey** (`analysis/dqn_shaping_mechanism.py`, `results/shaping_why/mechanism_*.txt`, 3 seeds each):
+  - Time-out as a real episode end: 0/30 greedy episodes reach the goal.
+  - Double DQN: 0/30.
+  - Both lower the over-estimate (best Q(start) 0.86 → 0.39–0.49), but the Q-values stay flat and the agents settle on "pick up the key, then drop it and pick it up again" (worth 0.198).
+  - So over-estimation and time-out bootstrapping are not the main cause. The network's flat values are. Details: `notes/why_findings.md`.

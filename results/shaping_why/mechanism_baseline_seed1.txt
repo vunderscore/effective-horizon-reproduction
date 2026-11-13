@@ -1,0 +1,5 @@
+variant=baseline c=1.0 seed=1 steps=600000
+greedy totals over 10 episodes: {}
+goal reached in 0 of 10 greedy episodes
+Q(start) = [0.942, 0.937, 0.933, 0.948, 0.926, 0.934]  actual discounted return from start = 0.0
+first greedy episode actions: {'pickup': 100}
