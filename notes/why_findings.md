@@ -80,7 +80,7 @@ So far:
   - *Confirmed:* DQN's failure comes with inflated, flat Q-values and a self-loop on bonus-related actions, and tabular Q-learning does not fail.
   - *Not yet tested:* why the bonus triggers this. Our guess is that the early, easy bonus reward shapes the network before any goal is found, and then the goal signal is too rare to separate the actions again.
   - *Possible cheap tests:* (i) the same runs with time-outs treated as episode ends (no bootstrapping); (ii) a Double-DQN-style target (less over-estimation). Each is about 3 runs × 10 min.
-- **What this means for Claim 3:** H cannot predict this failure by construction. H describes how hard the *MDP* is for an algorithm that plans with random rollouts, and the shaped MDP is not harder (tabular Q-learning gets faster). DQN's failure is a property of DQN's learning dynamics with function approximation. This is a concrete reason why the paper's Table 3a works for PPO but not DQN, and a limit of what any MDP-only measure can predict.
+- **What this means for Claim 3:** H cannot predict this failure by construction. H describes how hard the *MDP* is for an algorithm that plans with random rollouts, and the shaped MDP is not harder (tabular Q-learning gets faster). DQN's failure is a property of DQN's learning dynamics with function approximation. This is a candidate reason why, in the dataset, H predicts shaping effects for PPO but not for DQN (our PPO runs will tell). It is also a limit of what any measure computed from the MDP alone can predict.
 
 
 ## Claim 3 (theory side): why does H barely move when the bonus is scaled?
