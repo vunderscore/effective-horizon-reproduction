@@ -68,6 +68,8 @@ def score_run(run_dir):
             print(f"WARNING {run_dir}: {r} offline {res[r]} vs online {live}", file=sys.stderr)
     setting = f"nsteps{meta['n_steps']}" if meta["algo"] == "PPO" else f"epsdecay{meta['eps_decay_steps']}"
     env = meta["env"] if meta.get("shaping_scale") is None else f"{meta['env']}_c{meta['shaping_scale']:g}"
+    if meta.get("shaping_kind"):
+        env = f"{meta['env']}_{meta['shaping_kind']}"
     return dict(env=env, algo=meta["algo"], setting=setting, seed=meta["seed"],
                 steps_run=meta["steps"], cap=meta["cap"], wall_seconds=meta["wall_seconds"],
                 steps_per_second=meta["steps_per_second"],

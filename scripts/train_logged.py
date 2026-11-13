@@ -17,6 +17,7 @@ Example:
         --seed 0 --n-steps 128 --out results/reruns
 """
 import argparse
+import hashlib
 import csv
 import json
 import os
@@ -54,6 +55,8 @@ def parse_args(argv=None):
                    help="default: reward_optimal from data/summary.csv")
     p.add_argument("--out", default=os.path.join(REPO_ROOT, "results", "reruns"))
     p.add_argument("--tag", default="", help="optional extra label for the run directory")
+    p.add_argument("--shaping-kind", default=None, choices=["pbrs_true", "pbrs_line", "pbrs_noisy", "step_penalty"],
+                   help="Claim 3 step 4: on a *base* env, add one of our shaping kinds (analysis/build_shaping_kinds.py)")
     p.add_argument("--shaping-scale", type=float, default=None,
                    help="Claim 3: on a *Shaped env, use reward = base + c * shaping (needs --optimal-return)")
     return p.parse_args(argv)
@@ -94,6 +97,49 @@ class ScaleShaping(gym.Wrapper):
         obs, r, term, trunc, info = self.env.step(action)
         base = self.rec.last
         return obs, base + self.c * (float(r) - base), term, trunc, info
+
+
+class KindShaping(gym.Wrapper):
+    """Our shaping kinds (analysis/build_shaping_kinds.py), applied exactly as in the tabular MDPs.
+
+    Potential-based kinds: reward += Phi(s') - Phi(s), with Phi = 0 when the episode terminates. Phi is looked
+    up by the sha1 of the BRIDGE StateWrapper's pickled state, i.e. the same key the tabular MDP uses.
+    step_penalty: reward -= 0.01 on every step."""
+
+    def __init__(self, env, game, kind):
+        super().__init__(env)
+        z = np.load(os.path.join(REPO_ROOT, "data", "shaping_potentials", f"{game.replace('-v0', '')}.npz"))
+        self.kind, self.penalty = kind, float(z["step_penalty"])
+        keys = [bytes(k) for k in z["state_sha1"]]
+        self.phi = dict(zip(keys, z[f"phi_{kind[5:]}"])) if kind.startswith("pbrs") else None
+        self.dist = dict(zip(keys, z["graph_distance"]))
+        w = env
+        while not hasattr(w, "get_state"):
+            w = w.env
+        self.state_env = w
+
+    def _key(self):
+        return hashlib.sha1(self.state_env.get_state()).digest()
+
+    def reset(self, **kw):
+        out = self.env.reset(**kw)
+        self.k = self._key()
+        return out
+
+    def optimal_return(self, base_optimal):
+        """Exact optimal return of the shaped MDP from the start state (call after reset)."""
+        if self.phi is not None:
+            return base_optimal - float(self.phi[self.k])
+        return base_optimal - self.penalty * float(self.dist[self.k])
+
+    def step(self, action):
+        obs, r, term, trunc, info = self.env.step(action)
+        if self.phi is None:
+            return obs, float(r) - self.penalty, term, trunc, info
+        k_next = self._key()
+        f = (0.0 if term else float(self.phi[k_next])) - float(self.phi[self.k])
+        self.k = k_next
+        return obs, float(r) + f, term, trunc, info
 
 
 def setting_label(a):
@@ -186,8 +232,14 @@ def main(argv=None):
     if a.shaping_scale is not None and a.optimal_return is None:
         raise ValueError("--shaping-scale needs --optimal-return (see results/scaled_shaping/output.txt)")
     opt = a.optimal_return if a.optimal_return is not None else lookup_optimal_return(a.env)
+    if a.shaping_kind is not None and a.optimal_return is None:
+        probe = KindShaping(gym.make(env_id), a.env, a.shaping_kind)
+        probe.reset(seed=0)
+        opt = probe.optimal_return(opt)
     run_name = f"{a.algo}_{setting_label(a)}_seed{a.seed}" + (f"_{a.tag}" if a.tag else "")
     env_dir = a.env if a.shaping_scale is None else f"{a.env}_c{a.shaping_scale:g}"
+    if a.shaping_kind is not None:
+        env_dir = f"{a.env}_{a.shaping_kind}"
     out_dir = os.path.join(a.out, env_dir, run_name)
     os.makedirs(out_dir, exist_ok=True)
     torch.set_num_threads(1)
@@ -195,6 +247,8 @@ def main(argv=None):
     def env_creator():
         import effective_horizon  # noqa: F401
         e = gym.make(env_id)
+        if a.shaping_kind is not None:
+            return KindShaping(e, a.env, a.shaping_kind)
         return e if a.shaping_scale is None else ScaleShaping(e, a.shaping_scale)
 
     n_envs = 8 if a.algo == "PPO" else 1

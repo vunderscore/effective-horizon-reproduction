@@ -232,3 +232,4 @@ results/reruns/**/iterations.csv
 results/shaping/**/episodes.csv
 results/shaping/**/evals.csv
 results/shaping/**/iterations.csv
+!data/shaping_potentials/*.npz

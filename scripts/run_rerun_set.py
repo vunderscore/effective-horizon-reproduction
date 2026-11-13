@@ -10,6 +10,7 @@ Usage (from the repo root, with the Python environment from setup/SETUP.md activ
     python scripts/run_rerun_set.py --envs MiniGrid-DoorKey-8x8-v0 --seeds 0 1 --algos PPO
     python scripts/run_rerun_set.py --dry-run           # only list what would run
     python scripts/run_rerun_set.py --shaping --algos DQN   # Claim 3 dose-response set instead
+    python scripts/run_rerun_set.py --kinds                 # Claim 3 shaping-kinds set (160 runs)
 """
 import argparse
 import os
@@ -33,6 +34,10 @@ SHAPING_SET = [
     ("MiniGrid-LavaCrossingS9N1-DistanceShaped-v0", c, opt)
     for c, opt in [(0, 1.0), (0.5, 1.65), (1, 2.3), (2, 3.6)]
 ]
+# Claim 3, step 4: other shaping kinds on the base envs (analysis/build_shaping_kinds.py); the trainer works out
+# the exact optimal return itself.
+SHAPING_KINDS = [(e, k) for e in ["MiniGrid-DoorKey-6x6-v0", "MiniGrid-LavaCrossingS9N1-v0"]
+                 for k in ["pbrs_true", "pbrs_line", "pbrs_noisy", "step_penalty"]]
 SETTINGS = {"PPO": [("--n-steps", "128", "nsteps128"), ("--n-steps", "1280", "nsteps1280")],
             "DQN": [("--eps-decay-steps", "500000", "epsdecay500000"), ("--eps-decay-steps", "5000000", "epsdecay5000000")]}
 
@@ -45,13 +50,18 @@ def main():
     p.add_argument("--algos", nargs="+", default=["PPO", "DQN"], choices=["PPO", "DQN"])
     p.add_argument("--out", default=None, help="default: results/reruns (results/shaping with --shaping)")
     p.add_argument("--shaping", action="store_true", help="run the Claim 3 dose-response set (SHAPING_SET)")
+    p.add_argument("--kinds", action="store_true", help="run the Claim 3 shaping-kinds set (SHAPING_KINDS)")
     p.add_argument("--dry-run", action="store_true")
     a = p.parse_args()
-    a.out = a.out or os.path.join(REPO_ROOT, "results", "shaping" if a.shaping else "reruns")
+    a.out = a.out or os.path.join(REPO_ROOT, "results", "shaping" if (a.shaping or a.kinds) else "reruns")
 
     # each job: (env, extra args, directory name)
-    jobs = [(e, [], e) for e in a.envs] if not a.shaping else [
-        (e, ["--shaping-scale", str(c), "--optimal-return", str(opt)], f"{e}_c{c:g}") for e, c, opt in SHAPING_SET]
+    if a.kinds:
+        jobs = [(e, ["--shaping-kind", k], f"{e}_{k}") for e, k in SHAPING_KINDS]
+    elif a.shaping:
+        jobs = [(e, ["--shaping-scale", str(c), "--optimal-return", str(opt)], f"{e}_c{c:g}") for e, c, opt in SHAPING_SET]
+    else:
+        jobs = [(e, [], e) for e in a.envs]
     todo = []
     for env, extra, env_dir in jobs:
         for seed in a.seeds:
