@@ -77,7 +77,11 @@ def score_run(run_dir):
 
 
 def main(root):
-    runs = [score_run(os.path.dirname(p)) for p in sorted(glob.glob(os.path.join(root, "**", "meta.json"), recursive=True))]
+    metas = sorted(glob.glob(os.path.join(root, "**", "meta.json"), recursive=True))
+    crashed = [p for p in metas if "error" in json.load(open(p))]
+    for p in crashed:
+        print(f"SKIPPED (run crashed, see its log): {os.path.dirname(p)}", file=sys.stderr)
+    runs = [score_run(os.path.dirname(p)) for p in metas if p not in crashed]
     if not runs:
         print(f"No finished runs (meta.json) under {root}")
         return

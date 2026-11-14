@@ -40,7 +40,7 @@ Built by `analysis/build_shaping_kinds.py` (output: `results/shaping_kinds/build
   - Random-rollout Q-values then point the wrong way, so k_min jumps to 6–13 and H becomes ∞. The optimal policy is unchanged.
   - Note the mismatch for the ideal potential on LavaCrossing: EPW is 1 (exact planning is trivial) but H is ∞ (random-rollout planning fails).
 - **A step penalty also changes what "optimal" means.** Only the shortest path is now optimal, so the success test becomes much stricter (P(random episode optimal) 2.5e-11 on DoorKey). This is part of why its H goes up.
-- **Training runs:** 160 runs (PPO + DQN, 2 settings × 5 seeds, 4 kinds × 2 games) are running on the laptop. They test whether the "ideal bonus helps on DoorKey" and "every new bonus is impossible on LavaCrossing" predictions hold.
+- **Training runs:** 160 runs (PPO + DQN, 2 settings × 5 seeds, 4 kinds × 2 games). 42 are done; 118 are being redone after a state-lookup bug was fixed on 14 Nov (`notes/progress_log.md`). They test whether the "ideal bonus helps on DoorKey" and "every new bonus is impossible on LavaCrossing" predictions hold.
 
 ## PPO results (13 Nov): H also misses PPO's response
 

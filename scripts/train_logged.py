@@ -17,7 +17,6 @@ Example:
         --seed 0 --n-steps 128 --out results/reruns
 """
 import argparse
-import hashlib
 import csv
 import json
 import os
@@ -36,6 +35,8 @@ from stable_baselines3.common.env_util import make_vec_env
 from stable_baselines3.common.vec_env import DummyVecEnv
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from state_keys import state_key  # noqa: E402
 TOL = 1e-6  # tolerance when comparing a return with the optimal return
 
 
@@ -103,14 +104,15 @@ class KindShaping(gym.Wrapper):
     """Our shaping kinds (analysis/build_shaping_kinds.py), applied exactly as in the tabular MDPs.
 
     Potential-based kinds: reward += Phi(s') - Phi(s), with Phi = 0 when the episode terminates. Phi is looked
-    up by the sha1 of the BRIDGE StateWrapper's pickled state, i.e. the same key the tabular MDP uses.
+    up by a platform-independent key of the BRIDGE StateWrapper's state (scripts/state_keys.py), computed the same
+    way for the tabular MDP's states. (A sha1 of the raw pickle differs between Windows and Linux on LavaCrossing.)
     step_penalty: reward -= 0.01 on every step."""
 
     def __init__(self, env, game, kind):
         super().__init__(env)
         z = np.load(os.path.join(REPO_ROOT, "data", "shaping_potentials", f"{game.replace('-v0', '')}.npz"))
         self.kind, self.penalty = kind, float(z["step_penalty"])
-        keys = [bytes(k) for k in z["state_sha1"]]
+        keys = [str(k) for k in z["state_key"]]
         self.phi = dict(zip(keys, z[f"phi_{kind[5:]}"])) if kind.startswith("pbrs") else None
         self.dist = dict(zip(keys, z["graph_distance"]))
         w = env
@@ -119,11 +121,14 @@ class KindShaping(gym.Wrapper):
         self.state_env = w
 
     def _key(self):
-        return hashlib.sha1(self.state_env.get_state()).digest()
+        return state_key(self.state_env.get_state())
 
     def reset(self, **kw):
         out = self.env.reset(**kw)
         self.k = self._key()
+        if self.k not in self.dist:
+            raise KeyError("start state not found in data/shaping_potentials: the environment differs from the "
+                           "tabular MDP (check package versions)")
         return out
 
     def optimal_return(self, base_optimal):
@@ -272,6 +277,9 @@ def main(argv=None):
     t0 = time.time()
     try:
         model.learn(total_timesteps=a.cap, callback=cb)
+    except BaseException as ex:  # a crashed run must not look like a finished, unsolved one
+        meta["error"] = repr(ex)[:500]
+        raise
     finally:
         cb.close()
         meta.update(steps=int(model.num_timesteps), wall_seconds=round(time.time() - t0, 1),

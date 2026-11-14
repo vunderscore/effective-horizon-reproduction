@@ -154,3 +154,17 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
   - Double DQN: 0/30.
   - Both lower the over-estimate (best Q(start) 0.86 → 0.39–0.49), but the Q-values stay flat and the agents settle on "pick up the key, then drop it and pick it up again" (worth 0.198).
   - So over-estimation and time-out bootstrapping are not the main cause. The network's flat values are. Details: `notes/why_findings.md`.
+
+## 14 Nov 2026: shaping-kinds runs — two lookup bugs found and fixed; 118 runs to redo
+
+- **What happened:** of the 160 laptop runs, all 80 LavaCrossing runs crashed at the start, and 38 of the 60 DoorKey runs with a potential-based bonus crashed partway through. The 20 DoorKey step-penalty runs and 22 of the potential-based DoorKey runs finished normally.
+- **Bug 1 (LavaCrossing): the state key depended on the platform.** The bonus is looked up by a hash of the pickled environment state. In LavaCrossing the agent's start position is a numpy array, which is 32-bit on Windows (numpy 1.x) and 64-bit on Linux. Same state, different bytes, different hash. Confirmed: casting the cloud start state to int32 gives exactly the laptop's hash.
+- **Bug 2 (DoorKey): numpy cut keys short.** The keys were stored as fixed-length byte strings, and numpy drops trailing zero bytes. 3 of DoorKey's 1300 keys end in a zero byte, so those states could never be found. Runs that reached one crashed.
+- **Bug 3 (bookkeeping): a crashed run looked finished.** The trainer wrote its summary file even on a crash, so the scorer counted crashed runs as "not solved". A first scoring this morning was therefore wrong for the potential-based DoorKey kinds. It was discarded before being written up.
+- **Fixes:**
+  - The key now depends only on the state's content (`scripts/state_keys.py`) and is stored as hex text.
+  - Crashed runs record an `error` in their summary file. The runner reruns them and the scorer skips them.
+  - The 38 old crashed runs were marked with `scripts/mark_crashed_runs.py`.
+  - None of the earlier 420 runs (180 shaping, 240 reruns) crashed: no tracebacks in their logs.
+- **Check:** `analysis/check_shaping_kinds_wrapper.py` (→ `results/shaping_kinds/wrapper_check.txt`). For every state and action of both games and all 4 kinds, it compares the training-time bonus and next state with the tabular MDPs, both as stored and with Windows-style 32-bit integers: all OK. The tabular MDPs, and so the H values, are unchanged (byte-identical rebuild).
+- **Next:** 118 runs on the laptop (`run_rerun_set.py --kinds`): 80 LavaCrossing and 38 DoorKey.

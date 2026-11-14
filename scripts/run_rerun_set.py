@@ -1,7 +1,7 @@
 """Run the rerun set for Claims 1 and 2a with scripts/train_logged.py, in parallel.
 
 Default: 12 MiniGrid MDPs x {PPO n_steps 128, 1280; DQN eps decay 500k, 5M} x 5 seeds
-= 240 runs. Finished runs (with a meta.json) are skipped, so it is safe to stop
+= 240 runs. Finished runs (with a meta.json and no recorded error) are skipped, so it is safe to stop
 (Ctrl+C) and start again. Works on Windows, macOS and Linux.
 
 Usage (from the repo root, with the Python environment from setup/SETUP.md active):
@@ -13,6 +13,7 @@ Usage (from the repo root, with the Python environment from setup/SETUP.md activ
     python scripts/run_rerun_set.py --kinds                 # Claim 3 shaping-kinds set (160 runs)
 """
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -42,6 +43,15 @@ SETTINGS = {"PPO": [("--n-steps", "128", "nsteps128"), ("--n-steps", "1280", "ns
             "DQN": [("--eps-decay-steps", "500000", "epsdecay500000"), ("--eps-decay-steps", "5000000", "epsdecay5000000")]}
 
 
+def finished(run_dir):
+    """True if the run ended normally. Crashed runs (meta.json with an "error" entry) are run again."""
+    p = os.path.join(run_dir, "meta.json")
+    if not os.path.exists(p):
+        return False
+    with open(p) as fh:
+        return "error" not in json.load(fh)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 2))
@@ -67,7 +77,7 @@ def main():
         for seed in a.seeds:
             for algo in a.algos:
                 for flag, value, label in SETTINGS[algo]:
-                    if not os.path.exists(os.path.join(a.out, env_dir, f"{algo}_{label}_seed{seed}", "meta.json")):
+                    if not finished(os.path.join(a.out, env_dir, f"{algo}_{label}_seed{seed}")):
                         todo.append((env, algo, seed, flag, value, label, extra, env_dir))
     print(f"{len(todo)} runs to do, {a.jobs} in parallel, output in {a.out}", flush=True)
     if a.dry_run:

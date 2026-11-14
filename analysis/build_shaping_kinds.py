@@ -14,8 +14,10 @@ reward dawdling far from the goal, which changes the optimal policy H is compute
 the potential rises by 0.4 from start to goal, the same total as the authors' key + door bonus on DoorKey.
 
 Writes <out>/<game>-<kind>/consolidated.npz (for the authors' Julia code) and, for training, the potentials
-keyed by the exact environment state (sha1 of the pickled state that the BRIDGE StateWrapper produces) to
-data/shaping_potentials/<game>.npz. Prints optimal return, random return and P(random optimal) per MDP.
+keyed by the exact environment state to
+data/shaping_potentials/<game>.npz: `state_key` (platform-independent hex text, scripts/state_keys.py; used for
+training) and `state_sha1` (sha1 of the raw pickle as bytes; matches only on the platform that built it, and numpy drops
+trailing zero bytes, so do not use it for lookups). Prints optimal return, random return and P(random optimal) per MDP.
 
 Usage (from the repo root):
     python analysis/build_shaping_kinds.py [--bridge ~/data/bridge] [--out ~/data/kinds]
@@ -29,7 +31,9 @@ from collections import deque
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 from build_scaled_shaping import returns  # noqa: E402
+from state_keys import state_key  # noqa: E402
 
 GAMES = ["MiniGrid-DoorKey-6x6-v0", "MiniGrid-LavaCrossingS9N1-v0"]
 GAMMA, RISE, NOISE_SD, STEP_PENALTY = 1.0, 0.4, 0.1, 0.01
@@ -121,7 +125,10 @@ def main():
         kinds["step_penalty"] = R - STEP_PENALTY
         keys = np.array([hashlib.sha1(z["states"][i, : z["state_lengths"][i]].tobytes()).digest()
                          for i in range(len(tr))])
-        np.savez_compressed(f"data/shaping_potentials/{game.replace('-v0', '')}.npz", state_sha1=keys,
+        # hex text, not bytes: numpy's fixed-length byte strings drop trailing zero bytes (1 key in 256)
+        ckeys = np.array([state_key(z["states"][i, : z["state_lengths"][i]].tobytes()) for i in range(len(tr))])
+        assert len(set(ckeys.tolist())) == len(tr), "platform-independent state keys are not unique"
+        np.savez_compressed(f"data/shaping_potentials/{game.replace('-v0', '')}.npz", state_sha1=keys, state_key=ckeys,
                             graph_distance=d_fill, step_penalty=STEP_PENALTY,
                             **{f"phi_{k}": v for k, v in phi.items()})
         for kind, r in kinds.items():

@@ -1,0 +1,18 @@
+MiniGrid-DoorKey-6x6       pbrs_true     as stored    :  7800 transitions, state not found 0, wrong next state 0, max |reward - tabular| 2.3e-09  OK
+MiniGrid-DoorKey-6x6       pbrs_true     Windows int32:  7800 transitions, state not found 0, wrong next state 0, max |reward - tabular| 2.3e-09  OK
+MiniGrid-DoorKey-6x6       pbrs_line     as stored    :  7800 transitions, state not found 0, wrong next state 0, max |reward - tabular| 4.3e-08  OK
+MiniGrid-DoorKey-6x6       pbrs_line     Windows int32:  7800 transitions, state not found 0, wrong next state 0, max |reward - tabular| 4.3e-08  OK
+MiniGrid-DoorKey-6x6       pbrs_noisy    as stored    :  7800 transitions, state not found 0, wrong next state 0, max |reward - tabular| 5.6e-08  OK
+MiniGrid-DoorKey-6x6       pbrs_noisy    Windows int32:  7800 transitions, state not found 0, wrong next state 0, max |reward - tabular| 5.6e-08  OK
+MiniGrid-DoorKey-6x6       step_penalty  as stored    :  7800 transitions, state not found 0, wrong next state 0, max |reward - tabular| 9.5e-09  OK
+MiniGrid-DoorKey-6x6       step_penalty  Windows int32:  7800 transitions, state not found 0, wrong next state 0, max |reward - tabular| 9.5e-09  OK
+MiniGrid-LavaCrossingS9N1  pbrs_true     as stored    :  1032 transitions, state not found 0, wrong next state 0, max |reward - tabular| 2.9e-08  OK
+MiniGrid-LavaCrossingS9N1  pbrs_true     Windows int32:  1032 transitions, state not found 0, wrong next state 0, max |reward - tabular| 2.9e-08  OK
+MiniGrid-LavaCrossingS9N1  pbrs_line     as stored    :  1032 transitions, state not found 0, wrong next state 0, max |reward - tabular| 1.3e-08  OK
+MiniGrid-LavaCrossingS9N1  pbrs_line     Windows int32:  1032 transitions, state not found 0, wrong next state 0, max |reward - tabular| 1.3e-08  OK
+MiniGrid-LavaCrossingS9N1  pbrs_noisy    as stored    :  1032 transitions, state not found 0, wrong next state 0, max |reward - tabular| 2.9e-08  OK
+MiniGrid-LavaCrossingS9N1  pbrs_noisy    Windows int32:  1032 transitions, state not found 0, wrong next state 0, max |reward - tabular| 2.9e-08  OK
+MiniGrid-LavaCrossingS9N1  step_penalty  as stored    :  1032 transitions, state not found 0, wrong next state 0, max |reward - tabular| 9.5e-09  OK
+MiniGrid-LavaCrossingS9N1  step_penalty  Windows int32:  1032 transitions, state not found 0, wrong next state 0, max |reward - tabular| 9.5e-09  OK
+
+ALL OK
