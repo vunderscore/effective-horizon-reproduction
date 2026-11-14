@@ -1,0 +1,62 @@
+Shaping kinds: predicted vs measured response, rule R3, cap 2M ('inf' = median seed unsolved by 2M).
+'X says' = what predictor X implies relative to no shaping; 'right' = whether the runs agree.
+(A predicted 'slower' also counts as right when the run is unsolved.)
+
+===== DoorKey-6x6, PPO
+     shaping    H  EPW  k_min inv_p_random steps unsolved_seeds   H says H right EPW says EPW right inv_p_random says inv_p_random right
+        none 4.98   14      1     1.77e+03  165k           2/10                                                                         
+     authors 4.64   14      1     2.02e+03  287k           4/10   faster      no     same        no              same                 no
+   pbrs_true 3.79    1      1     1.77e+03   97k           0/10   faster     yes   faster       yes              same                 no
+   pbrs_line  inf   13      6     1.77e+03   inf           8/10 unsolved     yes   faster        no              same                 no
+  pbrs_noisy  inf   12      3     1.77e+03  252k           0/10 unsolved      no   faster        no              same                 no
+step_penalty 7.06   14      1     3.92e+10  605k           0/10   slower     yes     same        no            slower                yes
+Spearman over the 6 versions (unsolved = tied slowest): H +0.64, EPW +0.39, inv_p_random +0.27
+
+===== DoorKey-6x6, DQN
+     shaping    H  EPW  k_min inv_p_random steps unsolved_seeds   H says H right EPW says EPW right inv_p_random says inv_p_random right
+        none 4.98   14      1     1.77e+03  240k           0/10                                                                         
+     authors 4.64   14      1     2.02e+03   inf          10/10   faster      no     same        no              same                 no
+   pbrs_true 3.79    1      1     1.77e+03  200k           0/10   faster      no   faster        no              same                yes
+   pbrs_line  inf   13      6     1.77e+03  344k           0/10 unsolved      no   faster        no              same                 no
+  pbrs_noisy  inf   12      3     1.77e+03   inf          10/10 unsolved     yes   faster        no              same                 no
+step_penalty 7.06   14      1     3.92e+10  473k           5/10   slower     yes     same        no            slower                yes
+Spearman over the 6 versions (unsolved = tied slowest): H +0.43, EPW +0.31, inv_p_random +0.31
+
+===== LavaCrossingS9N1, PPO
+     shaping    H  EPW  k_min inv_p_random steps unsolved_seeds   H says H right EPW says EPW right inv_p_random says inv_p_random right
+        none 3.72   14      1          267  132k           1/10                                                                         
+     authors 4.57   10      1          267   79k           0/10   slower      no   faster       yes              same                 no
+   pbrs_true  inf    1      7          267  101k           0/10 unsolved      no   faster       yes              same                 no
+   pbrs_line  inf   14      7          267   84k           0/10 unsolved      no     same        no              same                 no
+  pbrs_noisy  inf   13      6          267  116k           0/10 unsolved      no   faster        no              same                yes
+step_penalty  inf   14     13     7.81e+10  591k           1/10 unsolved      no     same        no            slower                yes
+Spearman over the 6 versions (unsolved = tied slowest): H +0.07, EPW +0.52, inv_p_random +0.46
+
+===== LavaCrossingS9N1, DQN
+     shaping    H  EPW  k_min inv_p_random steps unsolved_seeds   H says H right EPW says EPW right inv_p_random says inv_p_random right
+        none 3.72   14      1          267   inf           7/10                                                                         
+     authors 4.57   10      1          267  871k           3/10   slower      no   faster       yes              same                 no
+   pbrs_true  inf    1      7          267  381k           1/10 unsolved      no   faster       yes              same                 no
+   pbrs_line  inf   14      7          267   inf           6/10 unsolved     yes     same        no              same                 no
+  pbrs_noisy  inf   13      6          267   inf          10/10 unsolved     yes   faster        no              same                 no
+step_penalty  inf   14     13     7.81e+10  473k           5/10 unsolved      no     same        no            slower                 no
+Spearman over the 6 versions (unsolved = tied slowest): H -0.29, EPW +0.55, inv_p_random -0.36
+
+===== Direction right, 25% band (5 shaped versions per row)
+                         H  EPW inv_p_random
+game             algo                       
+DoorKey-6x6      PPO   3/5  1/5          1/5
+                 DQN   2/5  0/5          2/5
+LavaCrossingS9N1 PPO   0/5  2/5          2/5
+                 DQN   2/5  2/5          0/5
+Total (20 cases): H 7/20, EPW 5/20, inv_p_random 5/20
+
+===== Direction right, strict, no band (5 shaped versions per row)
+                         H  EPW inv_p_random
+game             algo                       
+DoorKey-6x6      PPO   3/5  1/5          3/5
+                 DQN   3/5  1/5          3/5
+LavaCrossingS9N1 PPO   0/5  3/5          1/5
+                 DQN   2/5  2/5          2/5
+Total (20 cases): H 8/20, EPW 7/20, inv_p_random 9/20
+

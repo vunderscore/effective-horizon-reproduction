@@ -34,16 +34,15 @@
   "torch": "2.12.1+cpu",
   "platform": "Windows-10-10.0.26200-SP0",
   "obs_space": "Box(0, 255, (2796,), uint8)",
-  "steps": 340300,
-  "wall_seconds": 1001.0,
-  "steps_per_second": 340.0,
-  "n_train_episodes": 3403,
+  "steps": 1418590,
+  "wall_seconds": 4267.0,
+  "steps_per_second": 332.5,
+  "n_train_episodes": 14876,
   "online_rules_first_step": {
-    "R1": null,
-    "R2": null,
-    "R3": null,
-    "R4": null
+    "R1": 1074000,
+    "R2": 1040000,
+    "R3": 1218590,
+    "R4": 1104000
   },
-  "stopped_early": true,
-  "error": "KeyError: b'\\x00\\x14\\xdb\\x8dLB\\xbdp\\xe7\\xa6\\xc0\\x8c&\\x86@cFU>\\x00'"
+  "stopped_early": true
 }

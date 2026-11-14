@@ -1,6 +1,54 @@
 # Claim 3: reward-shaping dose-response
 
-*Theory side 8 Nov 2026, DQN runs 10 Nov 2026, PPO runs 13 Nov 2026. Numbers: `results/scaled_shaping/output.txt` (`analysis/scaled_shaping_summary.py`) and `results/shaping_runs/output.txt` (`analysis/shaping_runs.py`). Runs: `results/shaping/` (90 DQN + 90 PPO runs; raw logs in `results/shaping_raw_logs.tar.gz`).*
+*Theory side 8 Nov 2026, DQN runs 10 Nov 2026, PPO runs 13 Nov 2026, shaping kinds 13–15 Nov 2026 (`results/shaping_kinds/`). Numbers: `results/scaled_shaping/output.txt` (`analysis/scaled_shaping_summary.py`) and `results/shaping_runs/output.txt` (`analysis/shaping_runs.py`). Runs: `results/shaping/` (90 DQN + 90 PPO runs; raw logs in `results/shaping_raw_logs.tar.gz`).*
+
+## Other kinds of shaping: training runs (15 Nov)
+
+**Result: H gets the direction of the effect right in only 7 of 20 cases (2 games × 2 algorithms × 5 bonuses). EPW and the random-play baseline do no better (5/20 each). H is useful where it is finite on DoorKey. Its "impossible" (H = ∞) is wrong for PPO in 5 of 6 cases, and on LavaCrossing in particular it is wrong for every kind.**
+
+Setup: 160 runs (4 kinds × 2 games × PPO/DQN × 2 settings × 5 seeds, cap 2M), plus the "none" (c = 0) and "authors" (c = 1) runs from the dose-response set. Rule R3, median over seeds, min over settings. Script: `analysis/shaping_kinds_runs.py` → `results/shaping_kinds/runs.txt`. Raw logs: `results/shaping_kinds_raw_logs.tar.gz`.
+
+| Bonus | DoorKey H | PPO steps | DQN steps | LavaCrossing H | PPO steps | DQN steps |
+|---|---|---|---|---|---|---|
+| none | 4.98 | 165k | 240k | 3.72 | 132k | not by 2M |
+| authors' bonus | 4.64 | 287k | not by 2M | 4.57 | 79k | 871k |
+| ideal potential (true steps to goal) | **3.79** | **97k** | 200k | ∞ | 101k | **381k** |
+| straight-line potential | ∞ | **not by 2M** | 344k | ∞ | 84k | not by 2M |
+| noisy potential | ∞ | 252k | **not by 2M** | ∞ | 116k | not by 2M |
+| −0.01 per step | 7.06 | **605k** | **473k** | ∞ | 591k | 473k |
+
+"Not by 2M" = the median seed is unsolved by 2M steps. Bold = H's prediction holds.
+
+**Where H is right:**
+- **The ideal potential-based bonus speeds PPO up on DoorKey** (165k → 97k, 1.7×), as H's drop from 4.98 to 3.79 predicts. For DQN it is 1.2× faster (240k → 200k), which is within our ±25% "about the same" band, so H's predicted speed-up counts as only partly confirmed there.
+- **The step penalty slows both algorithms down on DoorKey** (PPO 3.7×, DQN 2×), as H's rise to 7.06 predicts. (Partly because "optimal" now means the exact shortest path, which is a stricter target.)
+- **The straight-line potential stops PPO** on DoorKey (8 of 10 runs unsolved), and **the noisy potential stops DQN** (10 of 10 unsolved), as H = ∞ says.
+
+**Where H is wrong:**
+- **On LavaCrossing, H says all four new bonuses make the task impossible, but PPO solves every one of them** (84k–591k), three of them faster than or about as fast as without shaping. This is the random-rollout artefact explained below: under random play a lava death scores above a time-out, but PPO does not learn from random play.
+- **DQN on LavaCrossing:** the ideal potential and the step penalty both make DQN *succeed* where it fails without shaping (381k and 473k against "not by 2M"). H says both are impossible.
+- **On DoorKey, the same "∞" is right for one algorithm and wrong for the other:** the straight-line potential stops PPO but not DQN (344k), and the noisy one stops DQN but not PPO (252k). So H = ∞ does not mean "unsolvable in practice".
+- **The authors' bonus** is predicted wrong for both algorithms on both games (as in the dose-response runs).
+
+**How the other predictors do:**
+
+| Directions right (of 5 bonuses) | H | EPW | 1/P(random optimal) |
+|---|---|---|---|
+| DoorKey PPO | 3 | 1 | 1 |
+| DoorKey DQN | 2 | 0 | 2 |
+| LavaCrossing PPO | 0 | 2 | 2 |
+| LavaCrossing DQN | 2 | 2 | 0 |
+| **Total (of 20)** | **7** | **5** | **5** |
+
+- Without the ±25% band (any difference counts) the totals are H 8, EPW 7, 1/P 9. So none of the three is clearly better: the ranking flips with this choice.
+- Rank correlation over the 6 versions per game (n = 6, descriptive only): H +0.64 (DoorKey PPO), +0.43 (DoorKey DQN), +0.07 (Lava PPO), −0.29 (Lava DQN). EPW: +0.39, +0.31, +0.52, +0.55.
+- **EPW gets LavaCrossing right more often** because it says the ideal potential makes planning trivial (EPW = 1). That fits: both algorithms solve that version easily. EPW is computed with exact values, not random rollouts, so the lava artefact does not affect it.
+
+**Side finding for the DQN "why":** the ideal potential does *not* make DQN get stuck on DoorKey (10/10 seeds solved, 200k), unlike the authors' bonus (0/10) and the noisy potential (0/10). So DQN's failure is not caused by bonuses in general.
+- It happens with the authors' bonus, which pays at a few special moments (picking up the key, opening the door).
+- It also happens with the noisy potential. Its noise (sd 0.1) is larger than the ideal potential's rise per step (0.4 / 14 ≈ 0.03), so it creates many small bumps along the way.
+- Bonuses that rise smoothly work for DQN: the ideal potential, and even the misleading straight-line one (344k).
+- Our hypothesis: DQN gets stuck on local bumps in the bonus, not on bonuses as such. This fits the "settles on a local optimum worth 0.2" finding in `notes/why_findings.md`. We have not tested it further.
 
 ## Other kinds of shaping: theory side (13 Nov)
 
@@ -40,7 +88,7 @@ Built by `analysis/build_shaping_kinds.py` (output: `results/shaping_kinds/build
   - Random-rollout Q-values then point the wrong way, so k_min jumps to 6–13 and H becomes ∞. The optimal policy is unchanged.
   - Note the mismatch for the ideal potential on LavaCrossing: EPW is 1 (exact planning is trivial) but H is ∞ (random-rollout planning fails).
 - **A step penalty also changes what "optimal" means.** Only the shortest path is now optimal, so the success test becomes much stricter (P(random episode optimal) 2.5e-11 on DoorKey). This is part of why its H goes up.
-- **Training runs:** 160 runs (PPO + DQN, 2 settings × 5 seeds, 4 kinds × 2 games). 42 are done; 118 are being redone after a state-lookup bug was fixed on 14 Nov (`notes/progress_log.md`). They test whether the "ideal bonus helps on DoorKey" and "every new bonus is impossible on LavaCrossing" predictions hold.
+- **Training runs:** done 15 Nov; see the section above. (118 of the 160 were redone after a state-lookup bug was fixed on 14 Nov; `notes/progress_log.md`.)
 
 ## PPO results (13 Nov): H also misses PPO's response
 

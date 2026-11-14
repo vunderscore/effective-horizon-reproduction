@@ -105,6 +105,16 @@ What this rules out, and what is left:
 - **Left:** the network cannot tell the actions apart (flat Q). Once the early, easy bonus is learned, the agent's greedy behaviour circles around the key. Goal transitions then become rare in the replay buffer, and the small goal signal never separates the actions again. Tabular Q-learning, with the same ε schedule, does not have this problem, because it stores each state's values separately.
 - **Possible further test (not run):** add the hidden "key already picked up" flag to the observation, or use a larger network or lower learning rate. We consider this optional: for Claim 3 it is enough to know that the failure comes from DQN's learning, not from the MDP.
 
+### Which bonuses make DQN stuck? (15 Nov, from the shaping-kind runs)
+
+**Result: not every bonus does it. DQN solves DoorKey with the ideal potential-based bonus (10/10 seeds, 200k steps, slightly faster than without shaping) and with the straight-line one (344k). It fails with the authors' bonus (0/10) and with the noisy potential (0/10).**
+
+- The two bonuses that break DQN both have **local bumps**. The authors' bonus pays only at the key and the door. The noisy potential's noise (sd 0.1) is larger than the ideal potential's rise per step (≈ 0.03).
+- The two that work rise smoothly towards the goal (or towards a wrong but fixed target, for the straight-line one).
+- This fits the mechanism above: DQN settles on a local optimum next to a bump and its flat Q-values cannot pull it away. Tabular Q-learning, which keeps each state's values separate, is not trapped.
+- Status: a hypothesis that fits 4 bonus types on one game. A direct test would be the ideal potential plus bumps of a controlled size.
+- Source: `analysis/shaping_kinds_runs.py` → `results/shaping_kinds/runs.txt`.
+
 - **What this means for Claim 3:** H cannot predict this failure by construction. H describes how hard the *MDP* is for an algorithm that plans with random rollouts, and the shaped MDP is not harder (tabular Q-learning gets faster). DQN's failure is a property of DQN's learning dynamics with function approximation. This is a candidate reason why, in the dataset, H predicts shaping effects for PPO but not for DQN (our PPO runs will tell). It is also a limit of what any measure computed from the MDP alone can predict.
 
 

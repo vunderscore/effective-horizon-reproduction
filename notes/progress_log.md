@@ -168,3 +168,12 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
   - None of the earlier 420 runs (180 shaping, 240 reruns) crashed: no tracebacks in their logs.
 - **Check:** `analysis/check_shaping_kinds_wrapper.py` (→ `results/shaping_kinds/wrapper_check.txt`). For every state and action of both games and all 4 kinds, it compares the training-time bonus and next state with the tabular MDPs, both as stored and with Windows-style 32-bit integers: all OK. The tabular MDPs, and so the H values, are unchanged (byte-identical rebuild).
 - **Next:** 118 runs on the laptop (`run_rerun_set.py --kinds`): 80 LavaCrossing and 38 DoorKey.
+
+## 15 Nov 2026: shaping-kinds runs done (Claim 3, step 4)
+
+- **160 runs done** on the laptop, with no crashes. 118 of them were redone after the 14 Nov fix. Scored with all rules (`results/shaping/`; raw logs in `results/shaping_kinds_raw_logs.tar.gz`).
+- **Result** (`analysis/shaping_kinds_runs.py` → `results/shaping_kinds/runs.txt`; `notes/shaping_dose_response.md`):
+  - H gets the direction (faster / about the same / slower / unsolved, ±25% band) right in 7 of 20 cases. EPW gets 5 and 1/P(random optimal) gets 5. Strict (no band): 8 / 7 / 9. So no predictor is clearly better.
+  - H is right on DoorKey where it is finite: the ideal potential-based bonus makes PPO 1.7× faster, and the step penalty makes PPO 3.7× and DQN 2× slower.
+  - H = ∞ is wrong for PPO in 5 of 6 cases. PPO solves all four LavaCrossing bonuses that H calls impossible.
+  - DQN: the ideal potential solves LavaCrossing, which DQN cannot solve without shaping (381k), and it does not get stuck on DoorKey. DQN gets stuck only with the authors' bonus and the noisy one, both of which have local bumps (`notes/why_findings.md`).

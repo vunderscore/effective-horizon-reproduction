@@ -12,23 +12,4 @@ C:\Users\visha\anaconda3\envs\eh\lib\site-packages\gymnasium\envs\registration.p
   logger.deprecation(
 pygame 2.6.1 (SDL 2.28.4, Python 3.10.21)
 Hello from the pygame community. https://www.pygame.org/contribute.html
-Traceback (most recent call last):
-  File "C:\UZH\Courses\RL\effective-horizon-runs\effective-horizon-reproduction\scripts\train_logged.py", line 288, in <module>
-    main()
-  File "C:\UZH\Courses\RL\effective-horizon-runs\effective-horizon-reproduction\scripts\train_logged.py", line 274, in main
-    model.learn(total_timesteps=a.cap, callback=cb)
-  File "C:\Users\visha\anaconda3\envs\eh\lib\site-packages\stable_baselines3\ppo\ppo.py", line 315, in learn
-    return super().learn(
-  File "C:\Users\visha\anaconda3\envs\eh\lib\site-packages\stable_baselines3\common\on_policy_algorithm.py", line 277, in learn
-    continue_training = self.collect_rollouts(self.env, callback, self.rollout_buffer, n_rollout_steps=self.n_steps)
-  File "C:\Users\visha\anaconda3\envs\eh\lib\site-packages\stable_baselines3\common\on_policy_algorithm.py", line 194, in collect_rollouts
-    new_obs, rewards, dones, infos = env.step(clipped_actions)
-  File "C:\Users\visha\anaconda3\envs\eh\lib\site-packages\stable_baselines3\common\vec_env\base_vec_env.py", line 206, in step
-    return self.step_wait()
-  File "C:\Users\visha\anaconda3\envs\eh\lib\site-packages\stable_baselines3\common\vec_env\dummy_vec_env.py", line 58, in step_wait
-    obs, self.buf_rews[env_idx], terminated, truncated, self.buf_infos[env_idx] = self.envs[env_idx].step(
-  File "C:\Users\visha\anaconda3\envs\eh\lib\site-packages\stable_baselines3\common\monitor.py", line 94, in step
-    observation, reward, terminated, truncated, info = self.env.step(action)
-  File "C:\UZH\Courses\RL\effective-horizon-runs\effective-horizon-reproduction\scripts\train_logged.py", line 140, in step
-    f = (0.0 if term else float(self.phi[k_next])) - float(self.phi[self.k])
-KeyError: b'\xec"\xd5Y3\xd2\xe6\xbf\x92\xbd\xf4\xba`X;\xdcu)\x91\x00'
+{"env": "MiniGrid-DoorKey-6x6-v0", "algo": "PPO", "seed": 4, "steps": 848000, "wall_seconds": 1663.4, "steps_per_second": 509.8, "online_rules_first_step": {"R1": 646000, "R2": 378880, "R3": 374328, "R4": 648000}}

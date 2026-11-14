@@ -31,16 +31,15 @@
   "torch": "2.12.1+cpu",
   "platform": "Windows-10-10.0.26200-SP0",
   "obs_space": "Box(0, 255, (2796,), uint8)",
-  "steps": 31936,
-  "wall_seconds": 48.6,
-  "steps_per_second": 657.2,
-  "n_train_episodes": 312,
+  "steps": 848000,
+  "wall_seconds": 1479.1,
+  "steps_per_second": 573.3,
+  "n_train_episodes": 24708,
   "online_rules_first_step": {
-    "R1": null,
-    "R2": null,
-    "R3": null,
-    "R4": null
+    "R1": 646000,
+    "R2": 399360,
+    "R3": 395568,
+    "R4": 648000
   },
-  "stopped_early": true,
-  "error": "KeyError: b'\\xec\"\\xd5Y3\\xd2\\xe6\\xbf\\x92\\xbd\\xf4\\xba`X;\\xdcu)\\x91\\x00'"
+  "stopped_early": true
 }
