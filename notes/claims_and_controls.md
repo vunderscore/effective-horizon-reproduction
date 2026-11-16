@@ -1,6 +1,6 @@
 # Claims we test and the control variables that matter
 
-*2 Nov 2026. Basis for the proposal. Priority order: if time runs short, drop Claim 4 first, then shrink Claim 3 to the reanalysis.*
+*2 Nov 2026. Basis for the proposal. Priority order: if time runs short, drop Claim 4 first, then shrink Claim 3 to the reanalysis. Claim 4 replaced on 16 Nov 2026, see below.*
 
 ## Claims
 
@@ -9,7 +9,12 @@
 | 1 | ~2/3 of MDPs are 1-QVI-solvable; T²A^H predicts PPO/DQN sample complexity better than prior bounds | Tables 1, 2, G.3, G.4 | Recompute from paper, dataset, our reruns of the released code on 12 MiniGrid MDPs | Mostly done; reruns shared with Claim 2 |
 | 2 | Same Table 2 conclusion | Table 2 | Stress test: (a) other success rules R1–R5, computed from one set of fully logged runs; (b) evaluation choices: naive features, per benchmark, game-clustered bootstrap (**2b done**, see `zero_compute_checks.md`) | 40–70 CPU-h |
 | 3 | H predicts the effect of reward shaping | Table 3a, App. E.3 | Reanalysis (**done**) + dose-response: scale the potential c ∈ {0.5, 1, 2, −1} on DoorKey-6x6, DoorKey-8x8, LavaCrossingS9N1; test the timeout convention | 35–50 CPU-h |
-| 4 | H stays small under delayed rewards while EPW grows to T | Sec. 5.1, Thm. 5.4, B.4, App. C | Own implementation of Q^rand, k-QVI, EPW, GORP; synthetic sparse / dense / delayed chain MDPs | < 5 CPU-h, ~1 week of work |
+| 4 | H predicts difficulty on tasks outside BRIDGE, including the delayed-reward case where H stays small while EPW grows to T (Sec. 5.1, Fig. 2) | Sec. 5.1, Fig. 2, Table 2 | **Changed 16 Nov 2026** (see below): 18 tasks of our own, built so that H, EPW and 1/P(random optimal) disagree; PPO + DQN runs (360). Our own implementation of H (done) is the check that the H values are right. | ~360 runs, one overnight batch |
+
+**Why Claim 4 changed (16 Nov 2026).** The old Claim 4 only checked the measuring tool: does an independent implementation of H give the authors' numbers, and do the Figure 2 toy tasks come out as drawn? Both are done (`notes/own_effective_horizon.md`). But it did not test whether H *predicts* anything. On BRIDGE's MiniGrid tasks, H and 1/P(random optimal) are almost the same number (rank correlation 0.99, `notes/why_findings.md`), so our reruns cannot tell whether H adds anything beyond "how often does a random player win". The new Claim 4 builds tasks where the predictors disagree:
+- corridor tasks (3 sizes) with Sparse / Coins (dense rewards, same 1/P as Sparse) / Trap (a decoy that ends the episode with +0.5) rewards;
+- the Figure 2 toy tasks (sparse / dense / delayed, T = 5, 10, 20, A = 4), which have identical 1/P while H and EPW disagree on the delayed version. The paper computes H for these but never trains PPO or DQN on them.
+The independent implementation becomes the check that our H values are right.
 
 Stretch: the one-hot-observation test of the paper's generalisation explanation for Pong₃₀ (App. G.1).
 

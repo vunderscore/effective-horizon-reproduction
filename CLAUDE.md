@@ -15,7 +15,7 @@ Paper in one paragraph: BRIDGE = 155 deterministic MDPs (67 Atari, 55 Procgen, 3
 1. Tables 1 and 2 reproduce (paper numbers, dataset, our reruns).
 2. "H beats prior bounds" survives other success-detection rules (2a, needs reruns) and other evaluation choices (2b, done).
 3. H predicts the effect of reward shaping (reanalysis done; dose-response runs to do).
-4. Independent implementation of H / GORP and the Figure 2 synthetic MDPs (H vs EPW under delayed rewards).
+4. (Changed 16 Nov) H predicts difficulty on our own tasks built so that H, EPW and 1/P disagree: 9 corridor tasks (Sparse/Coins/Trap × 3 sizes, `scripts/custom_envs.py`) + the 9 Figure 2 toy tasks, trained with PPO/DQN (360 runs). The independent H implementation (done) is the check on H's values.
 
 Details, success rules R1–R5, rerun MDP list and control variables: `notes/claims_and_controls.md`.
 

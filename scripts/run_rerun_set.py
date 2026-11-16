@@ -11,6 +11,7 @@ Usage (from the repo root, with the Python environment from setup/SETUP.md activ
     python scripts/run_rerun_set.py --dry-run           # only list what would run
     python scripts/run_rerun_set.py --shaping --algos DQN   # Claim 3 dose-response set instead
     python scripts/run_rerun_set.py --kinds                 # Claim 3 shaping-kinds set (160 runs)
+    python scripts/run_rerun_set.py --custom                # Claim 4 custom-task set (360 runs)
 """
 import argparse
 import json
@@ -39,6 +40,10 @@ SHAPING_SET = [
 # the exact optimal return itself.
 SHAPING_KINDS = [(e, k) for e in ["MiniGrid-DoorKey-6x6-v0", "MiniGrid-LavaCrossingS9N1-v0"]
                  for k in ["pbrs_true", "pbrs_line", "pbrs_noisy", "step_penalty"]]
+# Claim 4: our own tasks (scripts/custom_envs.py). 9 corridor tasks (3 layouts x Sparse/Coins/Trap) and
+# 9 Figure 2 toy tasks (sparse/dense/delayed x T = 5, 10, 20, A = 4).
+CUSTOM_SET = ([f"MiniGrid-EHRCorridor{l}-{r}-v0" for l in "SML" for r in ["Sparse", "Coins", "Trap"]]
+              + [f"EHR/fig2_{k}_T{t}_A4-v0" for k in ["sparse", "dense", "delayed"] for t in [5, 10, 20]])
 SETTINGS = {"PPO": [("--n-steps", "128", "nsteps128"), ("--n-steps", "1280", "nsteps1280")],
             "DQN": [("--eps-decay-steps", "500000", "epsdecay500000"), ("--eps-decay-steps", "5000000", "epsdecay5000000")]}
 
@@ -61,12 +66,16 @@ def main():
     p.add_argument("--out", default=None, help="default: results/reruns (results/shaping with --shaping)")
     p.add_argument("--shaping", action="store_true", help="run the Claim 3 dose-response set (SHAPING_SET)")
     p.add_argument("--kinds", action="store_true", help="run the Claim 3 shaping-kinds set (SHAPING_KINDS)")
+    p.add_argument("--custom", action="store_true", help="run the Claim 4 custom-task set (CUSTOM_SET)")
     p.add_argument("--dry-run", action="store_true")
     a = p.parse_args()
-    a.out = a.out or os.path.join(REPO_ROOT, "results", "shaping" if (a.shaping or a.kinds) else "reruns")
+    a.out = a.out or os.path.join(REPO_ROOT, "results",
+                                  "custom" if a.custom else "shaping" if (a.shaping or a.kinds) else "reruns")
 
     # each job: (env, extra args, directory name)
-    if a.kinds:
+    if a.custom:
+        jobs = [(e, [], e.replace("EHR/", "")) for e in CUSTOM_SET]
+    elif a.kinds:
         jobs = [(e, ["--shaping-kind", k], f"{e}_{k}") for e, k in SHAPING_KINDS]
     elif a.shaping:
         jobs = [(e, ["--shaping-scale", str(c), "--optimal-return", str(opt)], f"{e}_c{c:g}") for e, c, opt in SHAPING_SET]

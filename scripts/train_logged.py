@@ -63,7 +63,18 @@ def parse_args(argv=None):
     return p.parse_args(argv)
 
 
+def is_custom(env_name):
+    """Our own Claim 4 tasks (scripts/custom_envs.py): MiniGrid-EHRCorridor* (BRIDGE wrappers) and EHR/fig2_*."""
+    return env_name.startswith("EHR/") or env_name.startswith("MiniGrid-EHR")
+
+
 def lookup_optimal_return(env_name):
+    if is_custom(env_name):
+        d = pd.read_csv(os.path.join(REPO_ROOT, "data", "custom_mdps", "summary.csv"))
+        row = d[d.task == env_name.replace("EHR/", "").replace("-v0", "")]
+        if len(row) != 1:
+            raise ValueError(f"{env_name} not found in data/custom_mdps/summary.csv")
+        return float(row.optimal_return.iloc[0])
     d = pd.read_csv(os.path.join(REPO_ROOT, "data", "summary.csv"), index_col=0)
     row = d[d.mdp_name == env_name]
     if len(row) != 1:
@@ -232,8 +243,10 @@ class RuleLogger(BaseCallback):
 def main(argv=None):
     a = parse_args(argv)
     import effective_horizon  # noqa: F401  (registers BRIDGE envs)
+    if is_custom(a.env):
+        import custom_envs  # noqa: F401  (registers our Claim 4 tasks)
 
-    env_id = f"BRIDGE/{a.env}"
+    env_id = a.env if a.env.startswith("EHR/") else f"BRIDGE/{a.env}"
     if a.shaping_scale is not None and a.optimal_return is None:
         raise ValueError("--shaping-scale needs --optimal-return (see results/scaled_shaping/output.txt)")
     opt = a.optimal_return if a.optimal_return is not None else lookup_optimal_return(a.env)
@@ -245,12 +258,14 @@ def main(argv=None):
     env_dir = a.env if a.shaping_scale is None else f"{a.env}_c{a.shaping_scale:g}"
     if a.shaping_kind is not None:
         env_dir = f"{a.env}_{a.shaping_kind}"
-    out_dir = os.path.join(a.out, env_dir, run_name)
+    out_dir = os.path.join(a.out, env_dir.replace("EHR/", ""), run_name)
     os.makedirs(out_dir, exist_ok=True)
     torch.set_num_threads(1)
 
     def env_creator():
         import effective_horizon  # noqa: F401
+        if is_custom(a.env):
+            import custom_envs  # noqa: F401
         e = gym.make(env_id)
         if a.shaping_kind is not None:
             return KindShaping(e, a.env, a.shaping_kind)

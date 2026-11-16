@@ -1,0 +1,21 @@
+task                                     states  optimal  P(rand opt)  check
+MiniGrid-EHRCorridorS-Sparse-v0              36    1.000        0.113  OK
+MiniGrid-EHRCorridorS-Coins-v0              136    1.500        0.113  OK
+MiniGrid-EHRCorridorS-Trap-v0                32    1.000        0.109  OK
+MiniGrid-EHRCorridorM-Sparse-v0              68    1.000     0.000509  OK
+MiniGrid-EHRCorridorM-Coins-v0              536    2.300     0.000509  OK
+MiniGrid-EHRCorridorM-Trap-v0                64    1.000     0.000506  OK
+MiniGrid-EHRCorridorL-Sparse-v0             104    1.000     3.78e-08  OK
+MiniGrid-EHRCorridorL-Coins-v0             1292    3.200     3.78e-08  OK
+MiniGrid-EHRCorridorL-Trap-v0               100    1.000     3.78e-08  OK
+fig2_sparse_T5_A4                             6    1.000     0.000977  (played from table)
+fig2_sparse_T10_A4                           11    1.000     9.54e-07  (played from table)
+fig2_sparse_T20_A4                           21    1.000     9.09e-13  (played from table)
+fig2_dense_T5_A4                              6    5.000     0.000977  (played from table)
+fig2_dense_T10_A4                            11   10.000     9.54e-07  (played from table)
+fig2_dense_T20_A4                            21   20.000     9.09e-13  (played from table)
+fig2_delayed_T5_A4                           15    5.000     0.000977  (played from table)
+fig2_delayed_T10_A4                          55   10.000     9.54e-07  (played from table)
+fig2_delayed_T20_A4                         210   20.000     9.09e-13  (played from table)
+
+ALL OK
