@@ -177,3 +177,16 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
   - H is right on DoorKey where it is finite: the ideal potential-based bonus makes PPO 1.7× faster, and the step penalty makes PPO 3.7× and DQN 2× slower.
   - H = ∞ is wrong for PPO in 5 of 6 cases. PPO solves all four LavaCrossing bonuses that H calls impossible.
   - DQN: the ideal potential solves LavaCrossing, which DQN cannot solve without shaping (381k), and it does not get stuck on DoorKey. DQN gets stuck only with the authors' bonus and the noisy one, both of which have local bumps (`notes/why_findings.md`).
+
+## 16 Nov 2026: Claim 3 rewritten in plain words; Claim 4 replaced by a test on our own tasks
+
+- **Report:** Claim 3 was rewritten in simpler words around its tables (direct edit; the old version is in the doc's history).
+- **Claim 4 changed** (agreed with the group lead): the old Claim 4 only checked the measuring tool (does our H match the authors'?). That work is done, and becomes the check on the H values. The new Claim 4 asks whether H predicts PPO/DQN difficulty on tasks we build, chosen so that H, EPW and 1/P disagree. Why: on BRIDGE MiniGrid, H and 1/P are almost the same number, so BRIDGE cannot show whether H adds anything. Details: `notes/custom_envs.md`, `notes/claims_and_controls.md`.
+- **Built 18 tasks** (`scripts/custom_envs.py`): 9 corridor tasks (S/M/L × Sparse/Coins/Trap, MiniGrid with BRIDGE's wrappers) and the 9 Figure 2 toy tasks (sparse/dense/delayed × T = 5, 10, 20).
+  - Exact tables were built with the authors' `construct_mdp.jl` and checked against the live games (all OK).
+  - Theory values come from the authors' Julia code (`results/custom_envs/theory.txt`).
+- **Predictions written before training** (`notes/custom_envs.md`):
+  - Trap: H = ∞ on all sizes, while 1/P is the same as Sparse.
+  - Coins: H much lower on M and L, while 1/P is the same as Sparse.
+  - Delayed: same H as Dense, while EPW = T.
+- **Trainer/runner:** `train_logged.py` handles the custom tasks, and `run_rerun_set.py --custom` runs the 360-run set. The analysis script `analysis/custom_runs.py` was written before the runs.

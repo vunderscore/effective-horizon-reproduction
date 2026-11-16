@@ -60,4 +60,8 @@ Done also: 90 DQN shaping runs (`results/shaping/`, `analysis/shaping_runs.py`).
 
 Done also: own H implementation + Figure 2 toy MDPs (Claim 4).
 
-Next: 90 PPO shaping runs on the user's laptop (`run_rerun_set.py --shaping --algos PPO`, writes to the same `results/shaping`); report and poster.
+Done also: 90 PPO shaping runs, 160 shaping-kind runs, DQN mechanism tests (Claim 3).
+
+Done also: new Claim 4 tasks built, checked, theory and predictions written (`notes/custom_envs.md`).
+
+Next: 360 Claim 4 runs on the user's laptop (`run_rerun_set.py --custom`, writes to `results/custom`), then `analysis/custom_runs.py`; report and poster.
