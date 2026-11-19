@@ -11,7 +11,7 @@ Usage (from the repo root, with the Python environment from setup/SETUP.md activ
     python scripts/run_rerun_set.py --dry-run           # only list what would run
     python scripts/run_rerun_set.py --shaping --algos DQN   # Claim 3 dose-response set instead
     python scripts/run_rerun_set.py --kinds                 # Claim 3 shaping-kinds set (160 runs)
-    python scripts/run_rerun_set.py --custom                # Claim 4 custom-task set (360 runs)
+    python scripts/run_rerun_set.py --custom                # Claim 4 custom-task set (540 runs)
 """
 import argparse
 import json
@@ -41,9 +41,10 @@ SHAPING_SET = [
 SHAPING_KINDS = [(e, k) for e in ["MiniGrid-DoorKey-6x6-v0", "MiniGrid-LavaCrossingS9N1-v0"]
                  for k in ["pbrs_true", "pbrs_line", "pbrs_noisy", "step_penalty"]]
 # Claim 4: our own tasks (scripts/custom_envs.py). 9 corridor tasks (3 layouts x Sparse/Coins/Trap) and
-# 9 Figure 2 toy tasks (sparse/dense/delayed x T = 5, 10, 20, A = 4).
+# 9 Figure 2 toy tasks (sparse/dense/delayed x T = 5, 10, 20, A = 4), as built and with shuffled action labels.
 CUSTOM_SET = ([f"MiniGrid-EHRCorridor{l}-{r}-v0" for l in "SML" for r in ["Sparse", "Coins", "Trap"]]
-              + [f"EHR/fig2_{k}_T{t}_A4-v0" for k in ["sparse", "dense", "delayed"] for t in [5, 10, 20]])
+              + [f"EHR/{v}_{k}_T{t}_A4-v0" for v in ["fig2", "fig2shuf"]
+                 for k in ["sparse", "dense", "delayed"] for t in [5, 10, 20]])
 SETTINGS = {"PPO": [("--n-steps", "128", "nsteps128"), ("--n-steps", "1280", "nsteps1280")],
             "DQN": [("--eps-decay-steps", "500000", "epsdecay500000"), ("--eps-decay-steps", "5000000", "epsdecay5000000")]}
 

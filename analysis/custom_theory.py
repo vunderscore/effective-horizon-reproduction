@@ -9,7 +9,8 @@ From these, each predictor's predicted sample complexity, as in Table 2 (analysi
   UCB      S A T
 Corridor tasks: tables from construct_mdp.jl (~/data/custom), Julia analysis with horizon 100.
 Figure 2 toy tasks: tables and Julia analysis from analysis/figure2_synthetic.py + run_figure2_julia.sh
-(~/data/figure2), horizon T. P(random optimal) for the toys: analysis/check_custom_envs.returns_toy.
+(~/data/figure2), horizon T; shuffled-label versions from analysis/build_toy_shuffled.py, Julia analysis in
+~/data/figure2s (same values, as relabelling actions cannot change them). P(random optimal) for the toys: analysis/check_custom_envs.returns_toy.
 
 Writes data/custom_mdps/summary.csv (read by scripts/train_logged.py for the optimal return) and prints the table.
 
@@ -26,7 +27,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 from build_scaled_shaping import returns  # noqa: E402
 from check_custom_envs import returns_toy  # noqa: E402
-from custom_envs import LAYOUTS, REWARD_TYPES, TOY_A, TOY_KINDS, TOY_T, toy_name  # noqa: E402
+from custom_envs import LAYOUTS, REWARD_TYPES, TOY_A, TOY_KINDS, TOY_T, TOY_VARIANTS, toy_name  # noqa: E402
 
 pd.set_option("display.width", 200)
 
@@ -52,15 +53,18 @@ def main():
             rows.append(dict(task=task, family=f"corridor {rt.lower()}", size=layout, S=len(tr), A=tr.shape[1],
                              T=100, optimal_return=round(float(opt), 6), p_random_optimal=p,
                              k_min=k, EPW=epw, H=H))
-    for kind in TOY_KINDS:
-        for T in TOY_T:
-            task = toy_name(kind, T)
-            z = np.load(os.path.join("data", "custom_mdps", task, "consolidated.npz"))
-            tr, R = z["transitions"].astype(np.int64), z["rewards"].astype(np.float64)
-            opt, _, p = returns_toy(tr, R, T)
-            k, epw, H = julia_values(os.path.expanduser(os.path.join("~/data/figure2", task)))
-            rows.append(dict(task=task, family=f"toy {kind}", size=f"T={T}", S=len(tr), A=TOY_A, T=T,
-                             optimal_return=round(float(opt), 6), p_random_optimal=p, k_min=k, EPW=epw, H=H))
+    for variant in TOY_VARIANTS:
+        jdir = {"fig2": "~/data/figure2", "fig2shuf": "~/data/figure2s"}[variant]
+        for kind in TOY_KINDS:
+            for T in TOY_T:
+                task = toy_name(kind, T, variant)
+                z = np.load(os.path.join("data", "custom_mdps", task, "consolidated.npz"))
+                tr, R = z["transitions"].astype(np.int64), z["rewards"].astype(np.float64)
+                opt, _, p = returns_toy(tr, R, T)
+                k, epw, H = julia_values(os.path.expanduser(os.path.join(jdir, toy_name(kind, T))))
+                fam = f"toy {kind}" + (" (shuffled)" if variant == "fig2shuf" else " (action 0)")
+                rows.append(dict(task=task, family=fam, size=f"T={T}", S=len(tr), A=TOY_A, T=T,
+                                 optimal_return=round(float(opt), 6), p_random_optimal=p, k_min=k, EPW=epw, H=H))
     t = pd.DataFrame(rows)
     with np.errstate(over="ignore"):
         t["pred_H"] = t["T"] ** 2 * t["A"].astype(float) ** t["H"]

@@ -17,7 +17,9 @@ Two groups, chosen so that H, EPW and "how often a random player wins" (1/P) dis
 2. The paper's Figure 2 toy tasks (analysis/figure2_synthetic.py): a path of T steps with A = 4 actions,
    one correct action per step. Sparse (+1 only for completing the path), Dense (+1 per correct action),
    Delayed (the count of correct actions paid at the last step). Played straight from their exact tables;
-   the observation is a one-hot code of the table state. Registered as EHR/fig2_<kind>_T<T>_A4-v0.
+   the observation is a one-hot code of the table state. Registered as EHR/fig2_<kind>_T<T>_A4-v0, and with the action
+   labels shuffled in every state as EHR/fig2shuf_<kind>_T<T>_A4-v0 (in fig2_* the correct action is always action 0,
+   which a neural network can learn once for all states; see analysis/build_toy_shuffled.py).
 
 Importing this module registers everything with gymnasium. The corridor tasks are used as
 `BRIDGE/MiniGrid-EHRCorridor<layout>-<reward>-v0`: the authors' full MiniGrid wrapper stack
@@ -63,6 +65,9 @@ LAYOUTS = {
 }
 REWARD_TYPES = ["Sparse", "Coins", "Trap"]
 TOY_KINDS, TOY_T, TOY_A = ["sparse", "dense", "delayed"], [5, 10, 20], 4
+# "fig2": the toys as built by analysis/figure2_synthetic.py (correct action = action 0 at every step);
+# "fig2shuf": the same toys with the action labels shuffled in every state (analysis/build_toy_shuffled.py).
+TOY_VARIANTS = ["fig2", "fig2shuf"]
 
 
 def main_path(rows):
@@ -191,8 +196,8 @@ class TabularMDPEnv(gym.Env):
         return self._obs(), r, terminated, self.t >= self.horizon and not terminated, {}
 
 
-def toy_name(kind, T):
-    return f"fig2_{kind}_T{T}_A{TOY_A}"
+def toy_name(kind, T, variant="fig2"):
+    return f"{variant}_{kind}_T{T}_A{TOY_A}"
 
 
 def _register_all():
@@ -204,13 +209,14 @@ def _register_all():
             b = f"BRIDGE/{corridor_id(layout, rt)}"
             if b not in registry:
                 register(id=b, entry_point=corridor_maker(layout, rt), max_episode_steps=100)
-    for kind in TOY_KINDS:
-        for T in TOY_T:
-            i = f"EHR/{toy_name(kind, T)}-v0"
-            p = os.path.join(TOY_DIR, toy_name(kind, T), "consolidated.npz")
-            if i not in registry:
-                register(id=i, entry_point=TabularMDPEnv, kwargs={"npz_path": p, "horizon": T},
-                         max_episode_steps=T)
+    for variant in TOY_VARIANTS:
+        for kind in TOY_KINDS:
+            for T in TOY_T:
+                i = f"EHR/{toy_name(kind, T, variant)}-v0"
+                p = os.path.join(TOY_DIR, toy_name(kind, T, variant), "consolidated.npz")
+                if i not in registry:
+                    register(id=i, entry_point=TabularMDPEnv, kwargs={"npz_path": p, "horizon": T},
+                             max_episode_steps=T)
 
 
 _register_all()
