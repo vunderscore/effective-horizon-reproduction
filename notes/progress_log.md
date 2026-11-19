@@ -209,3 +209,11 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
 - **DQN solves sparse T = 20 in 3 of 5 seeds**, but only with fast ε decay. It looks like directed search from its value estimates, not random play.
 - **Over all 18 main tasks**, 1/P ranks difficulty best (PPO +0.92, DQN +0.80); H ranks worst (+0.16, −0.05).
 - **Verdict:** partly supported (`notes/custom_envs.md`). Added an effect-size table to `analysis/custom_runs.py` (after the runs; labelled as such).
+
+## 19 Nov 2026 (evening): uncertainty, power, optional tests launched
+
+- **Seed intervals for Claims 3 and 4** (`notes/uncertainty.md`): most findings are solid. Not solid: "authors' bonus slows PPO on DoorKey" (1.74× [0.80, 4.67]) and "bonuses speed PPO up on LavaCrossing" (0.60× [0.24, 1.29]); the report is softened accordingly. Claim 4: 1/P beats H in rank correlation beyond seed noise (+0.76 [+0.59, +0.93] PPO).
+- **Power for Claim 2:** on the paper's own numbers, a random 96-task subset shows H > EPW significantly in under half of draws. MiniGrid alone (33 tasks) never does. So our 12-task result was expected to be "not significant" even if the paper is right.
+- **Optional tests built and sent to the laptop** (110 runs, `run_rerun_set.py --extra`), predictions written first:
+  - DQN bumps sweep on DoorKey (noise sd 0.01/0.03/0.05);
+  - trap distance 5 and 8 on corridor M. H = ∞ at every distance, although a random player reaches the decoy in 46% / 15% / 3% of games.
