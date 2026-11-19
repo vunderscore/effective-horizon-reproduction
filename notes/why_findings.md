@@ -128,3 +128,15 @@ What this rules out, and what is left:
   - The weakest step's signal-to-noise moves in the same direction as H for c = 0.5 (worse than no shaping) but not for c = 2.
 - **Why this is not the full answer:** with a 100-step limit and short optimal paths, GORP can pick a wrong action and still recover. So H is not set by a single weakest step on one path. It is set by the failure probability summed over all states GORP may wander into.
 - **Proper test (planned):** extend our exact H computation (Claim 4) to non-0/1 rewards with a normal approximation for the rollout means. Then compute H for the shaped MDPs ourselves and see *which states* contribute most of GORP's failure probability, with and without shaping.
+
+### Bumps sweep (predictions written 19 Nov 2026, before the runs)
+
+Test of the "bumps" hypothesis above: DoorKey-6x6 with the ideal potential plus the same noise pattern at sd 0.01, 0.03 and 0.05 (the existing runs cover 0 and 0.1). Built by `analysis/build_shaping_kinds.py` (`pbrs_noisy001/003/005`). The bonus reaches training exactly as in the tables (`results/shaping_kinds/wrapper_check.txt`, all OK). DQN only, 2 settings × 5 seeds, 30 runs, via `run_rerun_set.py --extra`.
+
+| Noise sd | 0 (ideal) | 0.01 | 0.03 | 0.05 | 0.1 (noisy) |
+|---|---|---|---|---|---|
+| Typical bump between neighbouring positions (sd × √2) | 0 | 0.014 | 0.042 | 0.071 | 0.14 |
+| Compared with the true per-step rise (0.029) | none | smaller | larger | larger | much larger |
+| DQN, already measured | 200k, 10/10 solved | ? | ? | ? | not by 2M, 0/10 |
+
+Prediction (hypothesis): DQN keeps solving the task while the bumps are smaller than the per-step rise (sd 0.01). It starts failing somewhere between sd 0.01 and 0.03, where the bumps become larger than the signal. If instead DQN fails already at 0.01, or still succeeds at 0.05, the "bumps" explanation is wrong or incomplete. H for these versions (authors' Julia code) is being computed.

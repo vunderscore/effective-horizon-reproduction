@@ -127,3 +127,22 @@ Size of each effect (ratio of steps), predicted vs measured for PPO:
 - Over all 18 tasks, the plain random-player count ranks difficulty best. H ranks worst, mainly because it calls the three Trap tasks impossible, and PPO solves two of them as fast as Sparse.
 - The direction counts are close, and each predictor wins different comparisons. That is the point of the test: each one captures something different.
 - Full output: `results/custom_envs/runs.txt`. The effect-size table was added after the runs. Everything else was fixed in advance.
+
+## Optional test: how far away must the decoy be? (predictions written 19 Nov 2026, before the runs)
+
+Why: in the main runs, H calls every Trap task impossible, yet PPO solves the small and medium traps as fast as Sparse, and DQN is only slowed (1.6× and 4.2×). Does the decoy's effect depend on how often play stumbles into it? Is there a distance where H's "impossible" starts to hold, or does it never hold?
+
+Tasks: corridor M with the decoy 5 or 8 cells behind the start (instead of 2), each with a Sparse twin on the same layout (`scripts/custom_envs.py`, `trap_distance_layout`). The goal path is identical in all of them. Tables were built with the authors' code; theory in `results/custom_envs/theory.txt`. Random play: `analysis/trap_distance_random.py` → `results/custom_envs/trap_distance_random.txt`.
+
+| Decoy distance | Random player reaches the decoy | Random player reaches the goal (Trap / Sparse) | H (Trap / Sparse) | k_min (Trap) |
+|---|---|---|---|---|
+| 2 (main runs) | 46% | 0.04% / 0.07% | ∞ / 4.88 | 14 |
+| 5 | 15% | 0.03% / 0.07% | ∞ / 4.88 | 14 |
+| 8 | 3% | 0.07% / 0.06% | ∞ / 4.88 | 14 |
+
+Predictions:
+- **H:** Trap is impossible at every distance (unchanged ∞).
+- **1/P:** no difference between Trap and Sparse at any distance.
+- **Our hypothesis** (from the main runs): the decoy slows learners by attracting play early on, so its effect should shrink as the decoy gets harder to stumble into. DQN's slowdown (4.2× at distance 2) should fall towards 1× at distance 8. PPO should stay about as fast as Sparse throughout.
+
+40 runs per distance (Trap + Sparse, PPO + DQN, 2 settings × 5 seeds), 80 in total, via `run_rerun_set.py --extra`.
