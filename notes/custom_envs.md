@@ -85,4 +85,45 @@ Steps to solve (rule R3, median of 5 seeds, best of 2 settings; "not by 2M" = me
 - The theory cannot see this: H, EPW and 1/P do not change when actions are relabelled. Like H's blindness to DQN's learning problems in Claim 3, this is something about the *learner* (here: generalisation across states through the shared output layer) that no number computed from the task alone can capture.
 - **Fix:** the same toys with the action labels shuffled in every state (`analysis/build_toy_shuffled.py`; the same correct-action sequence for sparse, dense and delayed). The authors' Julia code gives identical k_min, EPW and H for all 9 (`results/custom_envs/toy_shuffled_build.txt`). Quick check: PPO's greedy policy no longer solves sparse T = 20 within 60k steps. Dense T = 10 is still learned (55k steps, against 19k with the shortcut).
 - **Also seen:** on the toys, DQN's R3 number is set by its exploration schedule, not by learning. It is about 392k, 450k and 481k for T = 5, 10, 20 whatever the reward. R3 needs the median training episode to be optimal, which with ε-greedy noise on 20 steps only happens once ε has almost fully decayed. We will report the greedy-evaluation rule (R1) next to R3 for the toys.
-- 180 runs on the shuffled toys are running on the laptop (about 27 CPU-hours). The original-toy runs are kept as evidence of the shortcut (`results/custom_envs/runs.txt`, last section).
+- 180 runs on the shuffled toys (done 19 Nov, below). The original-toy runs are kept as evidence of the shortcut (`results/custom_envs/runs.txt`, last section).
+
+## Results, part 2: the shuffled toy tasks (19 Nov 2026)
+
+**Result: the paper's Figure 2 argument holds in real training. With delayed rewards PPO is only 1.2–1.8× slower than with dense rewards. H predicted "no change"; EPW predicted 256× to 10¹¹× slower. H is also right that delayed is much easier than sparse, which EPW and the random-player count miss. But H overstates every effect by orders of magnitude.**
+
+PPO, steps to solve (rule R3; "not by 2M" = median seed unsolved):
+
+| Path length T | Sparse | Dense | Delayed |
+|---|---|---|---|
+| 5 | 28k | 22k | 26k |
+| 10 | 298k | 55k | 74k |
+| 20 | not by 2M | 142k | 249k |
+
+Size of each effect (ratio of steps), predicted vs measured for PPO:
+
+| Comparison | H predicts | EPW predicts | 1/P predicts | PPO measured |
+|---|---|---|---|---|
+| Delayed / Dense, T = 10 | 1 | 2.6 × 10⁵ | 1 | 1.34 |
+| Delayed / Dense, T = 20 | 1 | 2.8 × 10¹¹ | 1 | 1.76 |
+| Delayed / Sparse, T = 10 | 7 × 10⁻⁵ | 1 | 1 | 0.25 |
+| Delayed / Sparse, T = 20 | 7 × 10⁻¹¹ | 1 | 1 | 0 (sparse unsolved) |
+| Coins / Sparse, corridor L | 7 × 10⁻⁷ | 2 × 10⁻⁵ | 1 | 0.09 |
+
+- **H's central argument against EPW holds.** EPW looks at how far ahead you must plan with *exact* values, so paying the reward at the end looks very hard to it. H looks at *random rollouts*, which still see that the correct moves add up to a higher final payout. PPO behaves like H says, only somewhat slower.
+- **H gets the direction right where the random-player count cannot.** A random player wins sparse, dense and delayed equally rarely (once in 10¹² games at T = 20), but PPO solves dense and delayed and fails at sparse.
+- **H overstates sizes.** It predicts differences of 10⁴ to 10¹⁰; PPO shows 4–11×. Its predicted step counts are upper bounds (Theorem 5.4), so this is not a contradiction, but it means H ranks tasks better than it sizes the gaps.
+- **DQN does something no predictor expects.** With the fast exploration schedule, 3 of 5 seeds solve sparse T = 20, where a random player wins once in 10¹² games. All of their first successes come at 400k–670k steps, when ε has almost fully decayed. With slow decay (ε stays high, so play stays random), 0 of 5 succeed in 100,000 episodes. Our reading: once play is mostly greedy, DQN's value estimates for actions it has tried and found worthless fall, while untried actions keep their starting values. So the greedy policy tries new actions in turn, a directed search rather than random play. All three predictors assume random exploration, so none can see this.
+- **DQN's R3 numbers on the toys are set by its exploration schedule** (about 389k, 449k and 481k for T = 5, 10, 20 whenever the task is learned), as noted above.
+
+## Claim 4 verdict (19 Nov 2026)
+
+**Partly supported. H wins exactly where the paper says it should: delayed rewards against EPW, and frequent rewards (coins) against the random-player count. It fails where random play is misleading: its "impossible" for the Trap is wrong for PPO on 2 of 3 sizes. And no predictor sees what the learner itself adds (a shared action preference, DQN's directed search).**
+
+| | H | EPW | 1/P |
+|---|---|---|---|
+| Rank correlation over the 18 main tasks, PPO / DQN | +0.16 / −0.05 | +0.36 / +0.01 | **+0.92 / +0.80** |
+| Planned comparisons, direction right (of 12), PPO / DQN | 6 / 3 | 7 / 5 | 5 / 7 |
+
+- Over all 18 tasks, the plain random-player count ranks difficulty best. H ranks worst, mainly because it calls the three Trap tasks impossible, and PPO solves two of them as fast as Sparse.
+- The direction counts are close, and each predictor wins different comparisons. That is the point of the test: each one captures something different.
+- Full output: `results/custom_envs/runs.txt`. The effect-size table was added after the runs. Everything else was fixed in advance.

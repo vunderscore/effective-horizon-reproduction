@@ -33,7 +33,8 @@ Details, success rules R1–R5, rerun MDP list and control variables: `notes/cla
 - DQN shaping runs (90): H does not predict DQN's response. DoorKey-6x6 is solved at c = 0 (240k) but fails at every c > 0 (stuck collecting one bonus). On LavaCrossing, shaping helps DQN, opposite to H; the c = 2 'H = ∞' version is solved in 1.45M. EPW points in DQN's direction.
 - DQN stuck on shaped DoorKey: not fixed by time-out-as-ending or Double DQN (0/30 goal each). Over-estimation drops but Q stays flat, and the agent settles on pickup/drop (worth 0.198). Tabular Q is not stuck (`notes/why_findings.md`).
 - Shaping kinds (H via Julia): on DoorKey the ideal PBRS bonus gives H 3.79 (EPW 1); straight-line/noisy give ∞; step penalty 7.06. On Lava every kind gives ∞, because with terminal Φ = 0 a lava death scores above a time-out under random play (`results/shaping_kinds/why.txt`). Kinds runs (160, done 15 Nov, `results/shaping_kinds/runs.txt`): H gets the direction right in 7/20 cases (EPW 5, 1/P 5; strict 8/7/9). Right on DoorKey where finite (ideal PBRS speeds PPO 1.7×, step penalty slows both); H = ∞ wrong for PPO 5/6, and PPO solves all 4 'impossible' Lava kinds. DQN is stuck only with bumpy bonuses (authors', noisy), not the smooth ones.
-- Own H (Claim 4, `notes/own_effective_horizon.md`): k_min/EPW match the authors 23/23 + 24/24 toy MDPs. Exact H_1 (0/1 returns) is 0.6–2.0 below the authors' bound on all 14 base MDPs. It matches the authors' GORP runs (12/14) only with lowest-index tie-breaking, which the paper never specifies. Exact H predicts GORP (rho 1.00) but not PPO/DQN better than the bound. Figure 2: sparse H≈T, dense/delayed H=1, delayed EPW=T.
+- Claim 4 runs (540, done 19 Nov, `notes/custom_envs.md`): Coins help on larger corridors (H right, 1/P wrong); H = ∞ for Trap wrong for PPO on S/M; delayed vs dense PPO 1.2–1.8× (H 1×, EPW up to 10¹¹×); H overstates effect sizes. Over the 18 main tasks (corridors + shuffled toys), 1/P ranks best (PPO 0.92, DQN 0.80), H worst (0.16, −0.05). Original toys had a shortcut (correct action always 0); use fig2shuf_*. DQN R3 on toys = ε-schedule floor.
+- Own H (old Claim 4, `notes/own_effective_horizon.md`): k_min/EPW match the authors 23/23 + 24/24 toy MDPs. Exact H_1 (0/1 returns) is 0.6–2.0 below the authors' bound on all 14 base MDPs. It matches the authors' GORP runs (12/14) only with lowest-index tie-breaking, which the paper never specifies. Exact H predicts GORP (rho 1.00) but not PPO/DQN better than the bound. Figure 2: sparse H≈T, dense/delayed H=1, delayed EPW=T.
 
 ## Working conventions
 
@@ -64,4 +65,6 @@ Done also: 90 PPO shaping runs, 160 shaping-kind runs, DQN mechanism tests (Clai
 
 Done also: new Claim 4 tasks built, checked, theory and predictions written (`notes/custom_envs.md`).
 
-Next: 360 Claim 4 runs on the user's laptop (`run_rerun_set.py --custom`, writes to `results/custom`), then `analysis/custom_runs.py`; report and poster.
+Done also: 540 Claim 4 runs, analysed (`analysis/custom_runs.py`). Experiments frozen 22 Nov.
+
+Next: reproducibility package (README per result, raw-data backup), report final, poster (timeline in `notes/progress_log.md`, 19 Nov).

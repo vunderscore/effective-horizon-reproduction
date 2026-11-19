@@ -200,3 +200,12 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
   - Over the 9 corridors, EPW and 1/P rank tasks better than H.
 - **Toy shortcut:** in the Figure 2 toys the correct action is always action 0, which a network learns once for all states, so PPO's greedy policy "solved" sparse T = 20 before any reward. Built shuffled-label toys (theory identical, checked with the authors' code) and sent 180 runs to the laptop.
 - **Repo hygiene:** the first commit of the runs included 1,080 raw per-episode files (~150 MB), because `results/custom` was not in `.gitignore`. Amended that one commit (pushed minutes earlier) and force-pushed our branch; `.gitignore` now covers `results/custom`.
+
+## 19 Nov 2026 (afternoon): shuffled-toy runs done; Claim 4 verdict
+
+- **180 shuffled-toy runs done**, no errors.
+- **Paper's Figure 2 argument holds in training:** PPO is only 1.2–1.8× slower with delayed rewards than with dense ones (EPW predicted 256× to 10¹¹×; H predicted no change). Delayed is much easier than sparse, as H says and EPW/1/P do not.
+- **H overstates effect sizes by orders of magnitude**, and its "impossible" for the Trap is wrong.
+- **DQN solves sparse T = 20 in 3 of 5 seeds**, but only with fast ε decay. It looks like directed search from its value estimates, not random play.
+- **Over all 18 main tasks**, 1/P ranks difficulty best (PPO +0.92, DQN +0.80); H ranks worst (+0.16, −0.05).
+- **Verdict:** partly supported (`notes/custom_envs.md`). Added an effect-size table to `analysis/custom_runs.py` (after the runs; labelled as such).

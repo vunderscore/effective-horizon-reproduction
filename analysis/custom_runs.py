@@ -94,6 +94,22 @@ def report(t, title, toy):
                  for name in PREDICTORS}
         print(f"  {algo}: " + ", ".join(f"{k} {v}/{len(c)}" for k, v in right.items()))
 
+    # Added 19 Nov 2026 (after the runs): the size of each effect, not only its direction.
+    print("\n===== Size of each effect: ratio (first task / second task) of steps, predicted vs measured")
+    print("(R3 for PPO; for DQN both R3 and R1, as DQN's R3 on the toys is set by its exploration schedule)")
+    fmt = lambda v: "inf" if v == np.inf else ("0" if v == 0 else ("n/a" if not np.isfinite(v) else f"{v:.3g}"))  # noqa: E731
+    rows = []
+    for label, x, y in pairs(t, toy):
+        r = {"comparison": label}
+        for name, col in [("H", "pred_H"), ("EPW", "pred_EPW"), ("1/P", "pred_1/P")]:
+            with np.errstate(invalid="ignore"):
+                r[f"{name} predicts"] = fmt(t.loc[x, col] / t.loc[y, col])
+        for algo, col in [("PPO", "PPO_steps"), ("DQN", "DQN_steps"), ("DQN R1", "DQN_R1")]:
+            with np.errstate(invalid="ignore"):
+                r[f"{algo} measured"] = fmt(t.loc[x, col] / t.loc[y, col])
+        rows.append(r)
+    print(pd.DataFrame(rows).to_string(index=False))
+
 
 def main():
     t = pd.read_csv("data/custom_mdps/summary.csv").set_index("task")
