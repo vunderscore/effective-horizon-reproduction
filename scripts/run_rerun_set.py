@@ -12,6 +12,7 @@ Usage (from the repo root, with the Python environment from setup/SETUP.md activ
     python scripts/run_rerun_set.py --shaping --algos DQN   # Claim 3 dose-response set instead
     python scripts/run_rerun_set.py --kinds                 # Claim 3 shaping-kinds set (160 runs)
     python scripts/run_rerun_set.py --custom                # Claim 4 custom-task set (540 runs)
+    python scripts/run_rerun_set.py --extra                 # optional follow-up tests (110 runs)
 """
 import argparse
 import json
@@ -45,6 +46,13 @@ SHAPING_KINDS = [(e, k) for e in ["MiniGrid-DoorKey-6x6-v0", "MiniGrid-LavaCross
 CUSTOM_SET = ([f"MiniGrid-EHRCorridor{l}-{r}-v0" for l in "SML" for r in ["Sparse", "Coins", "Trap"]]
               + [f"EHR/{v}_{k}_T{t}_A4-v0" for v in ["fig2", "fig2shuf"]
                  for k in ["sparse", "dense", "delayed"] for t in [5, 10, 20]])
+# Optional follow-up tests (added 19 Nov 2026). Each entry: (env, extra args, directory, algorithms, output folder)
+#  - Claim 3 "bumps" sweep: ideal potential + noise of sd 0.01 / 0.03 / 0.05 on DoorKey-6x6, DQN only (30 runs)
+#  - Claim 4 trap distance: corridor M with the decoy 5 or 8 cells behind the start, Sparse + Trap (80 runs)
+EXTRA_SET = ([("MiniGrid-DoorKey-6x6-v0", ["--shaping-kind", k], f"MiniGrid-DoorKey-6x6-v0_{k}", ["DQN"], "shaping")
+              for k in ["pbrs_noisy001", "pbrs_noisy003", "pbrs_noisy005"]]
+             + [(f"MiniGrid-EHRCorridor{l}-{r}-v0", [], f"MiniGrid-EHRCorridor{l}-{r}-v0", ["PPO", "DQN"], "custom")
+                for l in ["Md5", "Md8"] for r in ["Sparse", "Trap"]])
 SETTINGS = {"PPO": [("--n-steps", "128", "nsteps128"), ("--n-steps", "1280", "nsteps1280")],
             "DQN": [("--eps-decay-steps", "500000", "epsdecay500000"), ("--eps-decay-steps", "5000000", "epsdecay5000000")]}
 
@@ -68,56 +76,63 @@ def main():
     p.add_argument("--shaping", action="store_true", help="run the Claim 3 dose-response set (SHAPING_SET)")
     p.add_argument("--kinds", action="store_true", help="run the Claim 3 shaping-kinds set (SHAPING_KINDS)")
     p.add_argument("--custom", action="store_true", help="run the Claim 4 custom-task set (CUSTOM_SET)")
+    p.add_argument("--extra", action="store_true",
+                   help="run the optional follow-up tests (EXTRA_SET; writes to results/shaping and results/custom)")
     p.add_argument("--dry-run", action="store_true")
     a = p.parse_args()
     a.out = a.out or os.path.join(REPO_ROOT, "results",
                                   "custom" if a.custom else "shaping" if (a.shaping or a.kinds) else "reruns")
 
-    # each job: (env, extra args, directory name)
-    if a.custom:
-        jobs = [(e, [], e.replace("EHR/", "")) for e in CUSTOM_SET]
+    # each job: (env, extra args, directory name, algorithms, output folder)
+    if a.extra:
+        jobs = [(e, x, d, algos, os.path.join(REPO_ROOT, "results", o)) for e, x, d, algos, o in EXTRA_SET]
+    elif a.custom:
+        jobs = [(e, [], e.replace("EHR/", ""), a.algos, a.out) for e in CUSTOM_SET]
     elif a.kinds:
-        jobs = [(e, ["--shaping-kind", k], f"{e}_{k}") for e, k in SHAPING_KINDS]
+        jobs = [(e, ["--shaping-kind", k], f"{e}_{k}", a.algos, a.out) for e, k in SHAPING_KINDS]
     elif a.shaping:
-        jobs = [(e, ["--shaping-scale", str(c), "--optimal-return", str(opt)], f"{e}_c{c:g}") for e, c, opt in SHAPING_SET]
+        jobs = [(e, ["--shaping-scale", str(c), "--optimal-return", str(opt)], f"{e}_c{c:g}", a.algos, a.out)
+                for e, c, opt in SHAPING_SET]
     else:
-        jobs = [(e, [], e) for e in a.envs]
+        jobs = [(e, [], e, a.algos, a.out) for e in a.envs]
     todo = []
-    for env, extra, env_dir in jobs:
+    for env, extra, env_dir, algos, out in jobs:
         for seed in a.seeds:
-            for algo in a.algos:
+            for algo in algos:
                 for flag, value, label in SETTINGS[algo]:
-                    if not finished(os.path.join(a.out, env_dir, f"{algo}_{label}_seed{seed}")):
-                        todo.append((env, algo, seed, flag, value, label, extra, env_dir))
-    print(f"{len(todo)} runs to do, {a.jobs} in parallel, output in {a.out}", flush=True)
+                    if not finished(os.path.join(out, env_dir, f"{algo}_{label}_seed{seed}")):
+                        todo.append((env, algo, seed, flag, value, label, extra, env_dir, out))
+    outs = sorted({t[8] for t in todo}) or [a.out]
+    print(f"{len(todo)} runs to do, {a.jobs} in parallel, output in {', '.join(outs)}", flush=True)
     if a.dry_run:
         for t in todo:
             print("  ", t[7], *t[1:3], t[5])
         return
 
-    log_dir = os.path.join(a.out, "_logs")
-    os.makedirs(log_dir, exist_ok=True)
+    for o in outs:
+        os.makedirs(os.path.join(o, "_logs"), exist_ok=True)
     env_vars = dict(os.environ, OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", PYTHONWARNINGS="ignore")
 
     def run(t):
-        env, algo, seed, flag, value, label, extra, env_dir = t
+        env, algo, seed, flag, value, label, extra, env_dir, out = t
         cmd = [sys.executable, os.path.join(REPO_ROOT, "scripts", "train_logged.py"), "--algo", algo,
-               "--env", env, "--seed", str(seed), flag, value, "--out", a.out, *extra]
-        with open(os.path.join(log_dir, f"{env_dir}_{algo}_{label}_seed{seed}.log"), "w") as fh:
+               "--env", env, "--seed", str(seed), flag, value, "--out", out, *extra]
+        with open(os.path.join(out, "_logs", f"{env_dir.replace('EHR/', '')}_{algo}_{label}_seed{seed}.log"), "w") as fh:
             rc = subprocess.call(cmd, stdout=fh, stderr=subprocess.STDOUT, env=env_vars)
         return t, rc
 
     t0, done = time.time(), 0
     with ThreadPoolExecutor(max_workers=a.jobs) as pool:
         for fut in as_completed([pool.submit(run, t) for t in todo]):
-            (_, algo, seed, _, _, label, _, env), rc = fut.result()
+            (_, algo, seed, _, _, label, _, env, _), rc = fut.result()
             done += 1
             status = "done" if rc == 0 else f"FAILED (exit {rc}, see _logs)"
             print(f"[{done}/{len(todo)}, {(time.time() - t0) / 3600:.1f} h] {status}: {env} {algo} {label} seed {seed}", flush=True)
 
-    subprocess.call([sys.executable, os.path.join(REPO_ROOT, "scripts", "score_runs.py"), a.out],
-                    stdout=open(os.path.join(a.out, "scores.txt"), "w"), stderr=subprocess.STDOUT)
-    print(f"Scores written to {os.path.join(a.out, 'scores.txt')}")
+    for o in outs:
+        subprocess.call([sys.executable, os.path.join(REPO_ROOT, "scripts", "score_runs.py"), o],
+                        stdout=open(os.path.join(o, "scores.txt"), "w"), stderr=subprocess.STDOUT)
+    print("Scores written to " + ", ".join(os.path.join(o, 'scores.txt') for o in outs))
 
 
 if __name__ == "__main__":

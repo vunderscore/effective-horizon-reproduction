@@ -7,6 +7,7 @@ For each base MDP (DoorKey-6x6, LavaCrossingS9N1) and each shaping kind:
                behind their DistanceShaped MDPs -- a misleading but still policy-safe potential
   pbrs_noisy   pbrs_true plus Gaussian noise on Phi (sd 0.1, fixed seed): a lower-quality potential
   step_penalty -0.01 per step, MiniGrid's usual way of rewarding speed
+  pbrs_noisy001/003/005  bumps sweep: pbrs_true plus the same noise pattern with sd 0.01 / 0.03 / 0.05
 Potential-based kinds use F = Phi(s') - Phi(s) (gamma = 1, the objective H and the paper use; the authors' own
 shaping also uses gamma = 1), with Phi = 0 when the episode ends (Grzes 2017), so the undiscounted optimal
 policy cannot change. (With gamma = 0.99 inside F, the undiscounted return would pay -0.01 * Phi per step and
@@ -37,6 +38,7 @@ from state_keys import state_key  # noqa: E402
 
 GAMES = ["MiniGrid-DoorKey-6x6-v0", "MiniGrid-LavaCrossingS9N1-v0"]
 GAMMA, RISE, NOISE_SD, STEP_PENALTY = 1.0, 0.4, 0.1, 0.01
+BUMP_SDS = [0.01, 0.03, 0.05]  # bumps sweep: pbrs_noisy001 / 003 / 005
 
 
 def graph_distance(tr, R):
@@ -120,7 +122,11 @@ def main():
             "true": -RISE / d_fill[0] * (d_fill - 1),  # 0 one step before the goal, -RISE*(d0-1)/d0 at the start
             "line": -RISE / max(dl[0], 1) * dl,
         }
-        phi["noisy"] = phi["true"] + np.random.default_rng(0).normal(0, NOISE_SD, len(tr))
+        z_noise = np.random.default_rng(0).standard_normal(len(tr))  # same draws as normal(0, sd) with this seed
+        phi["noisy"] = phi["true"] + NOISE_SD * z_noise
+        # Bumps sweep (added 19 Nov 2026, Claim 3 optional test): the same noise pattern at smaller sizes.
+        for sd in BUMP_SDS:
+            phi[f"noisy{round(sd * 100):03d}"] = phi["true"] + sd * z_noise
         kinds = {f"pbrs_{k}": R + pbrs(tr, p) for k, p in phi.items()}
         kinds["step_penalty"] = R - STEP_PENALTY
         keys = np.array([hashlib.sha1(z["states"][i, : z["state_lengths"][i]].tobytes()).digest()

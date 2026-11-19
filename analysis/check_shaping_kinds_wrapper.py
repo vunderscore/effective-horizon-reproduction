@@ -21,7 +21,7 @@ from state_keys import state_key  # noqa: E402
 from train_logged import KindShaping  # noqa: E402
 
 GAMES = ["MiniGrid-DoorKey-6x6", "MiniGrid-LavaCrossingS9N1"]
-KINDS = ["pbrs_true", "pbrs_line", "pbrs_noisy", "step_penalty"]
+KINDS = ["pbrs_true", "pbrs_line", "pbrs_noisy", "pbrs_noisy001", "pbrs_noisy003", "pbrs_noisy005", "step_penalty"]
 
 
 def as_windows(state_bytes):

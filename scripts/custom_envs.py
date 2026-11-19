@@ -63,7 +63,26 @@ LAYOUTS = {
           "#.......G#",
           "##########"],
 }
+
+
+def trap_distance_layout(k):
+    """Corridor M with the dead end (decoy) k cells behind the start instead of 2; same goal path as M.
+    Added 19 Nov 2026 for the optional Claim 4 test "how far must the decoy be before H's 'impossible' holds?"."""
+    w = k + 8
+    return ["#" * w,
+            "#D" + "." * (k - 1) + "S" + "." * 5 + "#",
+            "#" * (k + 6) + ".#",
+            "#" * (k - 1) + "G" + "." * 7 + "#",
+            "#" * w]
+
+
+assert trap_distance_layout(2) == LAYOUTS["M"]
+for _k in (5, 8):
+    LAYOUTS[f"Md{_k}"] = trap_distance_layout(_k)
+
 REWARD_TYPES = ["Sparse", "Coins", "Trap"]
+# reward types built per layout: the trap-distance layouts only need Sparse (baseline) and Trap
+LAYOUT_REWARDS = {**{l: REWARD_TYPES for l in "SML"}, "Md5": ["Sparse", "Trap"], "Md8": ["Sparse", "Trap"]}
 TOY_KINDS, TOY_T, TOY_A = ["sparse", "dense", "delayed"], [5, 10, 20], 4
 # "fig2": the toys as built by analysis/figure2_synthetic.py (correct action = action 0 at every step);
 # "fig2shuf": the same toys with the action labels shuffled in every state (analysis/build_toy_shuffled.py).
@@ -202,7 +221,7 @@ def toy_name(kind, T, variant="fig2"):
 
 def _register_all():
     for layout in LAYOUTS:
-        for rt in REWARD_TYPES:
+        for rt in LAYOUT_REWARDS[layout]:
             if raw_corridor_id(layout, rt) not in registry:
                 register(id=raw_corridor_id(layout, rt), entry_point=CorridorEnv,
                          kwargs={"layout": layout, "reward_type": rt})

@@ -27,12 +27,16 @@ sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 from build_scaled_shaping import returns  # noqa: E402
 from check_custom_envs import returns_toy  # noqa: E402
-from custom_envs import LAYOUTS, REWARD_TYPES, TOY_A, TOY_KINDS, TOY_T, TOY_VARIANTS, toy_name  # noqa: E402
+from custom_envs import LAYOUT_REWARDS, LAYOUTS, REWARD_TYPES, TOY_A, TOY_KINDS, TOY_T, TOY_VARIANTS, toy_name  # noqa: E402
 
 pd.set_option("display.width", 200)
 
 
 def julia_values(d):
+    """(k_min, EPW, H) from the authors' Julia outputs; NaN while they are still being computed."""
+    if not os.path.exists(os.path.join(d, "consolidated_gorp_bounds.json")):
+        print(f"(Julia results missing for {os.path.basename(d)}: k_min, EPW, H left empty)", file=sys.stderr)
+        return np.nan, np.nan, np.nan
     an = json.load(open(os.path.join(d, "consolidated_analyzed.json")))
     bo = json.load(open(os.path.join(d, "consolidated_gorp_bounds.json")))
     h = bo["effective_horizon"]
@@ -43,7 +47,7 @@ def main():
     rows = []
     custom = os.path.expanduser("~/data/custom")
     for layout in LAYOUTS:
-        for rt in REWARD_TYPES:
+        for rt in LAYOUT_REWARDS[layout]:
             task = f"MiniGrid-EHRCorridor{layout}-{rt}"
             d = os.path.join(custom, task + "-v0")
             z = np.load(os.path.join(d, "consolidated.npz"))

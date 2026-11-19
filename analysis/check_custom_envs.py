@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import custom_envs  # noqa: E402
 from build_scaled_shaping import returns  # noqa: E402
-from custom_envs import LAYOUTS, REWARD_TYPES, TOY_KINDS, TOY_T, TOY_DIR, corridor_id, toy_name  # noqa: E402
+from custom_envs import LAYOUT_REWARDS, LAYOUTS, REWARD_TYPES, TOY_KINDS, TOY_T, TOY_DIR, corridor_id, toy_name  # noqa: E402
 
 N_EPISODES = 2000
 
@@ -33,7 +33,7 @@ def main():
     all_ok = True
     print(f"{'task':40s} {'states':>6s} {'optimal':>8s} {'P(rand opt)':>12s}  check")
     for layout in LAYOUTS:
-        for rt in REWARD_TYPES:
+        for rt in LAYOUT_REWARDS[layout]:
             name = corridor_id(layout, rt)
             z = np.load(os.path.join(root, name, "consolidated.npz"))
             tr, R = z["transitions"].astype(np.int64), z["rewards"].astype(np.float64)

@@ -56,7 +56,7 @@ def parse_args(argv=None):
                    help="default: reward_optimal from data/summary.csv")
     p.add_argument("--out", default=os.path.join(REPO_ROOT, "results", "reruns"))
     p.add_argument("--tag", default="", help="optional extra label for the run directory")
-    p.add_argument("--shaping-kind", default=None, choices=["pbrs_true", "pbrs_line", "pbrs_noisy", "step_penalty"],
+    p.add_argument("--shaping-kind", default=None, choices=["pbrs_true", "pbrs_line", "pbrs_noisy", "pbrs_noisy001", "pbrs_noisy003", "pbrs_noisy005", "step_penalty"],
                    help="Claim 3 step 4: on a *base* env, add one of our shaping kinds (analysis/build_shaping_kinds.py)")
     p.add_argument("--shaping-scale", type=float, default=None,
                    help="Claim 3: on a *Shaped env, use reward = base + c * shaping (needs --optimal-return)")
