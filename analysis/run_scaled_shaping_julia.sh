@@ -29,7 +29,9 @@ one() {
   m=$(date +%s)
   $JULIA --project=EffectiveHorizon.jl EffectiveHorizon.jl/src/compute_gorp_bounds.jl --mdp "$d/consolidated.npz" \
     --use_value_dists --horizon 100 --max_k 1 -o "$d/consolidated_gorp_bounds.json" > "$d/bounds.log" 2>&1
-  echo "$(basename "$d") analyze_exit=$a ($((m - s))s) bounds_exit=$? ($(( $(date +%s) - m ))s)"
+  b=$?  # capture before any other command (an earlier version printed the exit status of `date` here)
+  [ -f "$d/consolidated_gorp_bounds.json" ] || b="$b (no output file: failed or killed)"
+  echo "$(basename "$d") analyze_exit=$a ($((m - s))s) bounds_exit=$b ($(( $(date +%s) - m ))s)"
 }
 export -f one
 
