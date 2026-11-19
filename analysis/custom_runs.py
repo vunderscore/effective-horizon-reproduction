@@ -4,6 +4,11 @@ Written before the runs (16 Nov 2026), so the analysis is fixed in advance. Inpu
 (analysis/custom_theory.py) and results/custom/aggregated.csv (scripts/score_runs.py; rule R3, median over 5
 seeds, min over 2 settings, cap 2M).
 
+Main test set (18 tasks): the 9 corridor tasks + the 9 toy tasks with shuffled action labels (fig2shuf_*).
+The original toys (fig2_*, correct action always action 0) are analysed separately: a network can learn "press 0"
+once for all states, so they test that shortcut rather than exploration (found 19 Nov 2026, after the first runs;
+analysis/build_toy_shuffled.py). Everything else below was fixed before the runs.
+
 Three views:
   1. Table 2 metrics over all 18 tasks (analysis/table2.metrics): Spearman over solved tasks, median ratio,
      AUROC and accuracy for "solved by 2M".
@@ -42,34 +47,28 @@ def direction(x, x0, band=BAND):
     return 0 if abs(v) <= np.log1p(band) else int(np.sign(v))
 
 
-def pairs(t):
+def pairs(t, toy="fig2shuf"):
     out = []
     for size in ["S", "M", "L"]:
         sp = f"MiniGrid-EHRCorridor{size}-Sparse"
         out.append((f"Coins vs Sparse ({size})", f"MiniGrid-EHRCorridor{size}-Coins", sp))
         out.append((f"Trap vs Sparse ({size})", f"MiniGrid-EHRCorridor{size}-Trap", sp))
     for T in [5, 10, 20]:
-        out.append((f"Delayed vs Dense (T={T})", f"fig2_delayed_T{T}_A4", f"fig2_dense_T{T}_A4"))
-        out.append((f"Delayed vs Sparse (T={T})", f"fig2_delayed_T{T}_A4", f"fig2_sparse_T{T}_A4"))
-    return out
+        out.append((f"Delayed vs Dense (T={T})", f"{toy}_delayed_T{T}_A4", f"{toy}_dense_T{T}_A4"))
+        out.append((f"Delayed vs Sparse (T={T})", f"{toy}_delayed_T{T}_A4", f"{toy}_sparse_T{T}_A4"))
+    return [p for p in out if p[1] in t.index and p[2] in t.index]
 
 
-def main():
-    t = pd.read_csv("data/custom_mdps/summary.csv").set_index("task")
-    agg = pd.read_csv("results/custom/aggregated.csv")
-    agg["task"] = agg.env.str.replace("EHR/", "").str.replace("-v0", "")
-    for algo in ["PPO", "DQN"]:
-        a = agg[agg.algo == algo].set_index("task")
-        t[f"{algo}_steps"] = a.R3.reindex(t.index)
-
-    print("===== Per task (R3 steps; inf = median seed unsolved by 2M)")
+def report(t, title, toy):
+    print(f"\n################ {title}")
+    print("===== Per task (R3 steps; inf = median seed unsolved by 2M; R1 = first optimal greedy evaluation)")
     show = t[["family", "size", "S", "optimal_return", "p_random_optimal", "k_min", "EPW", "H",
-              "pred_H", "pred_EPW", "pred_1/P", "PPO_steps", "DQN_steps"]].copy()
-    for c in ["p_random_optimal", "pred_H", "pred_EPW", "pred_1/P", "PPO_steps", "DQN_steps"]:
+              "pred_H", "pred_EPW", "pred_1/P", "PPO_steps", "DQN_steps", "PPO_R1", "DQN_R1"]].copy()
+    for c in ["p_random_optimal", "pred_H", "pred_EPW", "pred_1/P", "PPO_steps", "DQN_steps", "PPO_R1", "DQN_R1"]:
         show[c] = show[c].map(lambda v: "inf" if not np.isfinite(v) else f"{v:.3g}")
     print(show.to_string())
 
-    print("\n===== Table 2 metrics over the 18 tasks")
+    print(f"\n===== Table 2 metrics over these {len(t)} tasks")
     for algo in ["PPO", "DQN"]:
         emp = t[f"{algo}_steps"].values
         print(f"{algo}: solved {int(np.isfinite(emp).sum())} of {len(emp)}")
@@ -79,7 +78,7 @@ def main():
 
     print("\n===== Planned comparisons: predicted vs measured direction (±25% = 'same')")
     rows = []
-    for label, x, y in pairs(t):
+    for label, x, y in pairs(t, toy):
         r = {"comparison": label}
         for name, col in PREDICTORS.items():
             r[name] = WORD[direction(t.loc[x, col], t.loc[y, col])]
@@ -94,6 +93,25 @@ def main():
         right = {name: int(((c[name] == m) | ((c[name] == "harder") & (m == "unsolved"))).sum())
                  for name in PREDICTORS}
         print(f"  {algo}: " + ", ".join(f"{k} {v}/{len(c)}" for k, v in right.items()))
+
+
+def main():
+    t = pd.read_csv("data/custom_mdps/summary.csv").set_index("task")
+    agg = pd.read_csv("results/custom/aggregated.csv")
+    agg["task"] = agg.env.str.replace("EHR/", "").str.replace("-v0", "")
+    for algo in ["PPO", "DQN"]:
+        a = agg[agg.algo == algo].set_index("task")
+        t[f"{algo}_steps"] = a.R3.reindex(t.index)
+        t[f"{algo}_R1"] = a.R1.reindex(t.index)
+    done = t.PPO_steps.notna() & t.DQN_steps.notna()
+    corridor = t.index.str.startswith("MiniGrid")
+    shuf, orig = t.index.str.startswith("fig2shuf_"), t.index.str.startswith("fig2_")
+    if (done & shuf).sum() == shuf.sum():
+        report(t[corridor | shuf], "MAIN TEST: 9 corridor tasks + 9 toy tasks with shuffled action labels", "fig2shuf")
+    else:
+        print(f"(shuffled toy runs not complete: {int((done & shuf).sum())} of {int(shuf.sum())} tasks)")
+        report(t[corridor & done], "CORRIDOR TASKS ONLY (shuffled toy runs not complete yet)", "fig2shuf")
+    report(t[orig & done], "ORIGINAL TOYS (correct action always 0: tests the shared-preference shortcut)", "fig2")
 
 
 if __name__ == "__main__":

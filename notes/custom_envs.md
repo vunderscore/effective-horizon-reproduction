@@ -60,3 +60,29 @@ Analysis script, also written before the runs: `analysis/custom_runs.py` (Table 
 ## Runs
 
 360 runs: 18 tasks × PPO/DQN × 2 settings × 5 seeds, cap 2M, rule R3. Command: `python scripts\run_rerun_set.py --custom --jobs 10` (writes to `results/custom`).
+
+## Results, part 1: corridor tasks (19 Nov 2026)
+
+**Result: on the corridor tasks, H's "impossible" for the Trap is wrong, and the simple measures rank the tasks better than H does. H is right that coins help on the larger corridors, where the random-player count wrongly says "no change".**
+
+Steps to solve (rule R3, median of 5 seeds, best of 2 settings; "not by 2M" = median seed unsolved within 2M steps). Script: `analysis/custom_runs.py` → `results/custom_envs/runs.txt`.
+
+| Corridor | H: Sparse / Coins / Trap | PPO: Sparse / Coins / Trap | DQN: Sparse / Coins / Trap |
+|---|---|---|---|
+| S (7 moves) | 2.29 / 2.86 / ∞ | 19k / 17k / 16k | 78k / 83k / 123k |
+| M (16 moves) | 4.88 / 3.39 / ∞ | 62k / 37k / 53k | 242k / 211k / 1.02M |
+| L (27 moves) | 11.40 / 3.48 / ∞ | 1.08M / 98k / not by 2M | not by 2M / 340k / not by 2M |
+
+- **Coins (H right, 1/P wrong).** On the large corridor, coins make PPO 11× faster and turn DQN from failing into solving (340k). On M, PPO is 1.7× faster. A random player wins exactly as often as without coins, so 1/P predicted no change. H predicted the speed-up. On S, H predicted a small slow-down, and nothing changed.
+- **Trap (H wrong on S and M).** H says the trap makes the task impossible. PPO solves it as fast as Sparse on S and M. DQN solves it too, 1.6× and 4.2× slower. Only on L do both fail, where even Sparse is barely solved. This is the same pattern as LavaCrossing in Claim 3: H is built on random play, a random player walks into the decoy half the time, so H is fooled. PPO and DQN learn from their own improving play and soon find that the goal (+1) beats the decoy (+0.5).
+- **Ranking all 9 corridor tasks** (rank correlation over solved tasks): PPO H +0.19, EPW +0.95, 1/P +0.87; DQN H +0.68, EPW +0.87, 1/P +0.95. H ranks worst, mainly because of its ∞ for the Trap.
+
+## The toy tasks had a shortcut (found 19 Nov 2026)
+
+**In the Figure 2 toys as built, the correct action is action 0 at every step. A neural network can learn "press 0" once for all states, so these toys did not test exploration.**
+
+- Evidence: on sparse T = 20, where a random player wins once in 10¹² games, PPO's greedy policy walked the whole path after 9k steps. Its training had not yet seen a single reward (first rewarded episode at 210k–546k steps).
+- The theory cannot see this: H, EPW and 1/P do not change when actions are relabelled. Like H's blindness to DQN's learning problems in Claim 3, this is something about the *learner* (here: generalisation across states through the shared output layer) that no number computed from the task alone can capture.
+- **Fix:** the same toys with the action labels shuffled in every state (`analysis/build_toy_shuffled.py`; the same correct-action sequence for sparse, dense and delayed). The authors' Julia code gives identical k_min, EPW and H for all 9 (`results/custom_envs/toy_shuffled_build.txt`). Quick check: PPO's greedy policy no longer solves sparse T = 20 within 60k steps. Dense T = 10 is still learned (55k steps, against 19k with the shortcut).
+- **Also seen:** on the toys, DQN's R3 number is set by its exploration schedule, not by learning. It is about 392k, 450k and 481k for T = 5, 10, 20 whatever the reward. R3 needs the median training episode to be optimal, which with ε-greedy noise on 20 steps only happens once ε has almost fully decayed. We will report the greedy-evaluation rule (R1) next to R3 for the toys.
+- 180 runs on the shuffled toys are running on the laptop (about 27 CPU-hours). The original-toy runs are kept as evidence of the shortcut (`results/custom_envs/runs.txt`, last section).

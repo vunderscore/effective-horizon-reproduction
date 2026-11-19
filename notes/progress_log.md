@@ -190,3 +190,13 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
   - Coins: H much lower on M and L, while 1/P is the same as Sparse.
   - Delayed: same H as Dense, while EPW = T.
 - **Trainer/runner:** `train_logged.py` handles the custom tasks, and `run_rerun_set.py --custom` runs the 360-run set. The analysis script `analysis/custom_runs.py` was written before the runs.
+
+## 19 Nov 2026: Claim 4 runs (360) done; toy shortcut found and fixed
+
+- **360 runs done** on the laptop, no errors. Scored (`results/custom/`; raw per-episode files stay on the laptop in `custom-all.tar.gz`).
+- **Corridor results** (`notes/custom_envs.md`):
+  - Coins help on larger corridors, as H predicts and 1/P does not.
+  - H's "impossible" for the Trap is wrong on S and M: PPO solves Trap as fast as Sparse.
+  - Over the 9 corridors, EPW and 1/P rank tasks better than H.
+- **Toy shortcut:** in the Figure 2 toys the correct action is always action 0, which a network learns once for all states, so PPO's greedy policy "solved" sparse T = 20 before any reward. Built shuffled-label toys (theory identical, checked with the authors' code) and sent 180 runs to the laptop.
+- **Repo hygiene:** the first commit of the runs included 1,080 raw per-episode files (~150 MB), because `results/custom` was not in `.gitignore`. Amended that one commit (pushed minutes earlier) and force-pushed our branch; `.gitignore` now covers `results/custom`.
