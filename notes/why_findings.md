@@ -139,4 +139,14 @@ Test of the "bumps" hypothesis above: DoorKey-6x6 with the ideal potential plus 
 | Compared with the true per-step rise (0.029) | none | smaller | larger | larger | much larger |
 | DQN, already measured | 200k, 10/10 solved | ? | ? | ? | not by 2M, 0/10 |
 
-Prediction (hypothesis): DQN keeps solving the task while the bumps are smaller than the per-step rise (sd 0.01). It starts failing somewhere between sd 0.01 and 0.03, where the bumps become larger than the signal. If instead DQN fails already at 0.01, or still succeeds at 0.05, the "bumps" explanation is wrong or incomplete. H for these versions (authors' Julia code) is being computed.
+Theory for these versions (authors' Julia code, k = 1, horizon 100; computed before the runs):
+
+| Noise sd | 0 (ideal) | 0.01 | 0.03 | 0.05 | 0.1 (noisy) |
+|---|---|---|---|---|---|
+| H | 3.79 | ∞ | ∞ | ∞ | ∞ |
+| EPW | 1 | 1 | 8 | 12 | 12 |
+
+Predictions:
+- **Our hypothesis:** DQN keeps solving the task while the bumps are smaller than the per-step rise (sd 0.01). It starts failing somewhere between sd 0.01 and 0.03, where the bumps become larger than the signal. If instead DQN fails already at 0.01, or still succeeds at 0.05, the "bumps" explanation is wrong or incomplete.
+- **H:** impossible for every bump size, even 0.01. Random-rollout estimates are noisy enough that tiny bumps already flip GORP's choices.
+- **EPW:** easy at 0.01 (EPW 1, as for the ideal bonus), harder at 0.03 and 0.05.
