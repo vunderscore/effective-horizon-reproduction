@@ -140,6 +140,36 @@ MiniGrid-DoorKey-6x6-OpenDoorsPickupShaped-v0_c0.5  PPO       nsteps128     4   
                 MiniGrid-DoorKey-6x6-v0_pbrs_noisy  PPO       nsteps128     2     662000        1062.7             623.0        1.358856  457000.0  303104.0  309768.0  462000.0  460000.0  303104.0  309768.0             False
                 MiniGrid-DoorKey-6x6-v0_pbrs_noisy  PPO       nsteps128     3     466000         795.2             586.0        1.358856  258000.0  163840.0  172696.0  266000.0  270000.0  163840.0  172696.0             False
                 MiniGrid-DoorKey-6x6-v0_pbrs_noisy  PPO       nsteps128     4     455000         837.5             543.3        1.358856  253000.0  147456.0  152000.0  255000.0  260000.0  147456.0  152000.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy001  DQN epsdecay5000000     0    1357002        3475.5             390.4        1.370171  554000.0  884000.0 1157002.0  722000.0  700000.0  554000.0  700000.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy001  DQN epsdecay5000000     1    1516672        3899.3             389.0        1.370171  813000.0 1043000.0 1316672.0  943000.0  980000.0  813000.0  980000.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy001  DQN epsdecay5000000     2    1374371        3528.2             389.5        0.075078  767000.0 1068000.0 1174371.0  790000.0  790000.0  767000.0  790000.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy001  DQN epsdecay5000000     3    1367121        3498.8             390.7        0.148250  550000.0 1047000.0 1167121.0  955000.0  550000.0  550000.0  550000.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy001  DQN epsdecay5000000     4    1292104        3352.9             385.4        0.120625  565000.0  982000.0 1092104.0  969000.0  760000.0  565000.0  760000.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy001  DQN  epsdecay500000     0     493000        1325.3             372.0        1.370171  181000.0  187000.0  201157.0  293000.0  310000.0  181000.0  201157.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy001  DQN  epsdecay500000     1     423000        1132.6             373.5        1.370171  221000.0  173000.0  221282.0  223000.0  230000.0  173000.0  221282.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy001  DQN  epsdecay500000     2     410000        1105.5             370.9        0.075078  188000.0  189000.0  209535.0  210000.0  210000.0  188000.0  209535.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy001  DQN  epsdecay500000     3     469000        1251.8             374.7        0.148250  154000.0  175000.0  189101.0  269000.0  210000.0  154000.0  189101.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy001  DQN  epsdecay500000     4     396000        1057.8             374.4        0.169033  178000.0  178000.0  185007.0  196000.0  210000.0  178000.0  185007.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy003  DQN epsdecay5000000     0    1542000        4197.2             367.4        1.367657 1161000.0 1283000.0 1333455.0 1342000.0 1290000.0 1161000.0 1290000.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy003  DQN epsdecay5000000     1    1682000        4554.6             369.3        0.035272 1262000.0 1307000.0 1456161.0 1482000.0 1480000.0 1262000.0 1456161.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy003  DQN epsdecay5000000     2    1674375        4581.4             365.5        0.035272 1290000.0 1391000.0 1474375.0 1460000.0 1290000.0 1290000.0 1290000.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy003  DQN epsdecay5000000     3    1569180        4225.1             371.4        0.159037 1190000.0 1260000.0 1369180.0 1298000.0 1190000.0 1190000.0 1190000.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy003  DQN epsdecay5000000     4    1643627        4464.2             368.2        0.035272 1078000.0 1246000.0 1443627.0 1278000.0 1260000.0 1078000.0 1260000.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy003  DQN  epsdecay500000     0     609000        1746.4             348.7        1.367657  270000.0  258000.0  273256.0  409000.0  270000.0  258000.0  270000.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy003  DQN  epsdecay500000     1     567000        1616.7             350.7        0.124501  356000.0  345000.0  350644.0  367000.0  370000.0  345000.0  350644.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy003  DQN  epsdecay500000     2     591000        1704.9             346.6        1.367657  321000.0  281000.0  287205.0  391000.0  330000.0  281000.0  287205.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy003  DQN  epsdecay500000     3     649000        1836.5             353.4        0.035272  319000.0  220000.0  272246.0  449000.0  340000.0  220000.0  272246.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy003  DQN  epsdecay500000     4     612000        1739.7             351.8        1.367657  336000.0  266000.0  280316.0  412000.0  410000.0  266000.0  280316.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy005  DQN epsdecay5000000     0    2000000        5711.6             350.2        0.169824 1650000.0 1645000.0 1886532.0       inf 1650000.0 1645000.0 1650000.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy005  DQN epsdecay5000000     1    2000000        5869.0             340.8       -0.005775 1755000.0 1720000.0 1846407.0 1890000.0 1890000.0 1720000.0 1846407.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy005  DQN epsdecay5000000     2    2000000        6025.2             331.9        0.000000       inf 1959000.0       inf       inf       inf 1959000.0       inf             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy005  DQN epsdecay5000000     3    2000000        6048.3             330.7       -0.005775 1951000.0 1752000.0 1943300.0       inf       inf 1752000.0 1943300.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy005  DQN epsdecay5000000     4    2000000        6220.5             321.5        0.020692 1918000.0 1897000.0 1919075.0       inf 1950000.0 1897000.0 1919075.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy005  DQN  epsdecay500000     0    1111000        3223.2             344.7        1.365142  876000.0  866000.0  877501.0  911000.0  910000.0  866000.0  877501.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy005  DQN  epsdecay500000     1    2000000        6297.9             317.6        0.078532       inf       inf       inf       inf       inf       inf       inf             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy005  DQN  epsdecay500000     2     978000        2852.7             342.8        1.365142  776000.0  763000.0  773400.0  778000.0  860000.0  763000.0  773400.0             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy005  DQN  epsdecay500000     3    2000000        6498.1             307.8        0.000000       inf       inf       inf       inf       inf       inf       inf             False
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy005  DQN  epsdecay500000     4    2000000        6715.3             297.8       -0.040845       inf       inf       inf       inf       inf       inf       inf             False
                  MiniGrid-DoorKey-6x6-v0_pbrs_true  DQN epsdecay5000000     0    1356910        4038.5             336.0        1.371429  844000.0  961000.0 1156910.0  846000.0  900000.0  844000.0  900000.0             False
                  MiniGrid-DoorKey-6x6-v0_pbrs_true  DQN epsdecay5000000     1    1348054        3928.8             343.1        1.371429  641000.0  774000.0 1148054.0  743000.0  730000.0  641000.0  730000.0             False
                  MiniGrid-DoorKey-6x6-v0_pbrs_true  DQN epsdecay5000000     2    1301645        3830.1             339.8        0.285714  613000.0  940000.0 1101645.0  697000.0  720000.0  613000.0  720000.0             False
@@ -371,6 +401,12 @@ MiniGrid-DoorKey-6x6-OpenDoorsPickupShaped-v0_c0.5  PPO      nsteps1280  502000.
                 MiniGrid-DoorKey-6x6-v0_pbrs_noisy  DQN epsdecay5000000       inf       inf       inf       inf       inf       inf       inf        5
                 MiniGrid-DoorKey-6x6-v0_pbrs_noisy  PPO       nsteps128  351000.0  241664.0  252088.0  353000.0  241664.0  370000.0  252088.0        5
                 MiniGrid-DoorKey-6x6-v0_pbrs_noisy  PPO      nsteps1280  646000.0  378880.0  374328.0  648000.0  378880.0  650000.0  374328.0        5
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy001  DQN  epsdecay500000  181000.0  178000.0  201157.0  223000.0  178000.0  210000.0  201157.0        5
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy001  DQN epsdecay5000000  565000.0 1043000.0 1167121.0  943000.0  565000.0  760000.0  760000.0        5
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy003  DQN  epsdecay500000  321000.0  266000.0  280316.0  409000.0  266000.0  340000.0  280316.0        5
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy003  DQN epsdecay5000000 1190000.0 1283000.0 1443627.0 1342000.0 1190000.0 1290000.0 1290000.0        5
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy005  DQN  epsdecay500000       inf       inf       inf       inf       inf       inf       inf        5
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy005  DQN epsdecay5000000 1918000.0 1752000.0 1919075.0       inf 1752000.0 1950000.0 1919075.0        5
                  MiniGrid-DoorKey-6x6-v0_pbrs_true  DQN  epsdecay500000  189000.0  182000.0  199644.0  244000.0  182000.0  250000.0  199644.0        5
                  MiniGrid-DoorKey-6x6-v0_pbrs_true  DQN epsdecay5000000  613000.0  940000.0 1101645.0  697000.0  613000.0  730000.0  730000.0        5
                  MiniGrid-DoorKey-6x6-v0_pbrs_true  PPO       nsteps128  215000.0   89088.0   96912.0  228000.0   89088.0  230000.0   96912.0        5
@@ -428,6 +464,9 @@ MiniGrid-DoorKey-6x6-OpenDoorsPickupShaped-v0_c0.5  PPO  502000.0  286720.0  284
                  MiniGrid-DoorKey-6x6-v0_pbrs_line  PPO       inf       inf       inf       inf       inf       inf       inf             False      NaN
                 MiniGrid-DoorKey-6x6-v0_pbrs_noisy  DQN       inf       inf       inf       inf       inf       inf       inf             False      NaN
                 MiniGrid-DoorKey-6x6-v0_pbrs_noisy  PPO  351000.0  241664.0  252088.0  353000.0  241664.0  370000.0  252088.0             False      NaN
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy001  DQN  181000.0  178000.0  201157.0  223000.0  178000.0  210000.0  201157.0             False      NaN
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy003  DQN  321000.0  266000.0  280316.0  409000.0  266000.0  340000.0  280316.0             False      NaN
+             MiniGrid-DoorKey-6x6-v0_pbrs_noisy005  DQN 1918000.0 1752000.0 1919075.0       inf 1752000.0 1950000.0 1919075.0             False      NaN
                  MiniGrid-DoorKey-6x6-v0_pbrs_true  DQN  189000.0  182000.0  199644.0  244000.0  182000.0  250000.0  199644.0             False      NaN
                  MiniGrid-DoorKey-6x6-v0_pbrs_true  PPO  215000.0   89088.0   96912.0  228000.0   89088.0  230000.0   96912.0             False      NaN
               MiniGrid-DoorKey-6x6-v0_step_penalty  DQN  293000.0  473000.0  472927.0  300000.0  293000.0  300000.0  300000.0             False      NaN

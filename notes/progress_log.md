@@ -217,3 +217,9 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
 - **Optional tests built and sent to the laptop** (110 runs, `run_rerun_set.py --extra`), predictions written first:
   - DQN bumps sweep on DoorKey (noise sd 0.01/0.03/0.05);
   - trap distance 5 and 8 on corridor M. H = ∞ at every distance, although a random player reaches the decoy in 46% / 15% / 3% of games.
+
+## 20 Nov 2026: optional tests done (110 runs)
+
+- **Bumps sweep** (`notes/why_findings.md`): DQN is unaffected at sd 0.01, 1.4× slower at 0.03, failing from 0.05. The "bumps" explanation holds in shape, with a threshold of about 1.5–2.5× the per-step signal (we predicted ~1×). H says impossible for all sizes (wrong at 0.01, 0.03); EPW follows the trend.
+- **Trap distance** (`notes/custom_envs.md`): DQN is slowed ~4× even at distance 8 (prediction wrong: the effect does not fade). PPO is never slowed and is even faster at distance 5. H is wrong everywhere.
+- With 95% seed intervals (`analysis/optional_tests.py`). Experiments are now complete.

@@ -1,0 +1,22 @@
+===== 1. Bumps sweep (Claim 3): DoorKey-6x6, ideal bonus + noise of size sd
+Typical bump between neighbouring positions = sd x sqrt(2); true per-step rise = 0.029.
+
+   sd   bump      H  EPW   DQN steps [95%]                   unsolved   ratio to sd 0 [95%]
+ 0.00  0.000   3.79    1   200k [168k, 219k]                     0/10   
+ 0.01  0.014    inf    1   201k [185k, 221k]                     0/10   1.01 [0.888, 1.25]
+ 0.03  0.042    inf    8   280k [272k, 351k]                     0/10   1.4 [1.28, 1.76]
+ 0.05  0.071    inf   12   1919k [773k, inf]                     4/10   9.61 [3.87, inf]
+ 0.10  0.141    inf   12   inf [inf, inf]                       10/10   inf [inf, inf]
+
+===== 2. Trap distance (Claim 4): corridor M, decoy k cells behind the start
+Random play reaches the decoy in 46% / 15% / 3% of games for k = 2 / 5 / 8 (results/custom_envs/trap_distance_random.txt).
+
+  k = 2: H Trap inf / Sparse 4.88
+     PPO: Sparse 62k [50k, 248k]            (3/10 unsolved)   Trap 53k [51k, 58k]             (4/10 unsolved)   Trap / Sparse 0.859 [0.207, 1.07]
+     DQN: Sparse 242k [187k, 296k]          (0/10 unsolved)   Trap 1021k [277k, 1504k]        (4/10 unsolved)   Trap / Sparse 4.21 [1.14, 6.21]
+  k = 5: H Trap inf / Sparse 4.88
+     PPO: Sparse 262k [56k, 1070k]          (3/10 unsolved)   Trap 45k [39k, 56k]             (0/10 unsolved)   Trap / Sparse 0.172 [0.0418, 0.932]
+     DQN: Sparse 278k [231k, 285k]          (1/10 unsolved)   Trap 430k [206k, 1167k]         (2/10 unsolved)   Trap / Sparse 1.55 [0.74, 4.82]
+  k = 8: H Trap inf / Sparse 4.88
+     PPO: Sparse 102k [55k, inf]            (4/10 unsolved)   Trap 51k [49k, 310k]            (2/10 unsolved)   Trap / Sparse 0.503 [0, 3.04]
+     DQN: Sparse 238k [218k, 253k]          (0/10 unsolved)   Trap 1011k [333k, inf]          (6/10 unsolved)   Trap / Sparse 4.25 [1.4, inf]

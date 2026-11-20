@@ -150,3 +150,18 @@ Predictions:
 - **Our hypothesis:** DQN keeps solving the task while the bumps are smaller than the per-step rise (sd 0.01). It starts failing somewhere between sd 0.01 and 0.03, where the bumps become larger than the signal. If instead DQN fails already at 0.01, or still succeeds at 0.05, the "bumps" explanation is wrong or incomplete.
 - **H:** impossible for every bump size, even 0.01. Random-rollout estimates are noisy enough that tiny bumps already flip GORP's choices.
 - **EPW:** easy at 0.01 (EPW 1, as for the ideal bonus), harder at 0.03 and 0.05.
+
+### Bumps sweep: results (20 Nov 2026)
+
+**Result: the "bumps" explanation holds in shape. DQN gets steadily worse as the bumps grow, but tolerates more than we predicted: no effect at 0.01, slower at 0.03, failing from 0.05. H calls every bump size impossible, so it is wrong at 0.01 and 0.03; EPW (1 → 8 → 12) follows DQN's slide.**
+
+| Noise sd (typical bump) | 0 | 0.01 (0.014) | 0.03 (0.042) | 0.05 (0.071) | 0.1 (0.14) |
+|---|---|---|---|---|---|
+| DQN steps [95% seed interval] | 200k [168k, 219k] | 201k [185k, 221k] | 280k [272k, 351k] | 1.92M [773k, not by 2M] | not by 2M |
+| Seeds unsolved | 0/10 | 0/10 | 0/10 | 4/10 | 10/10 |
+| Ratio to no bumps | 1 | 1.01 [0.89, 1.25] | 1.40 [1.28, 1.76] | 9.6 [3.9, ∞] | ∞ |
+| H / EPW | 3.79 / 1 | ∞ / 1 | ∞ / 8 | ∞ / 12 | ∞ / 12 |
+
+- Prediction check: "solves at 0.01" ✓. "Starts failing between 0.01 and 0.03" ✗: at 0.03 DQN is only 1.4× slower. Failure starts between 0.03 and 0.05, i.e. once the bumps are about 1.5–2.5× the true per-step rise (0.029), not as soon as they exceed it.
+- So DQN tolerates some bumpiness, slows down, then breaks. This fits "DQN gets trapped next to bumps" and gives it a size: roughly twice the real signal.
+- Script: `analysis/optional_tests.py` → `results/optional_tests/output.txt`.

@@ -146,3 +146,19 @@ Predictions:
 - **Our hypothesis** (from the main runs): the decoy slows learners by attracting play early on, so its effect should shrink as the decoy gets harder to stumble into. DQN's slowdown (4.2× at distance 2) should fall towards 1× at distance 8. PPO should stay about as fast as Sparse throughout.
 
 40 runs per distance (Trap + Sparse, PPO + DQN, 2 settings × 5 seeds), 80 in total, via `run_rerun_set.py --extra`.
+
+## Optional test, trap distance: results (20 Nov 2026)
+
+**Result: our prediction was wrong for DQN. The decoy slows DQN about 4× even when it sits 8 cells away, where random play reaches it in only 3% of games. PPO is never slowed by the decoy, at any distance. H's "impossible" is wrong at every distance.**
+
+Trap ÷ Sparse steps on the same layout [95% seed interval] (`analysis/optional_tests.py` → `results/optional_tests/output.txt`):
+
+| Decoy distance (random play hits it) | 2 (46%) | 5 (15%) | 8 (3%) |
+|---|---|---|---|
+| PPO | 0.86 [0.21, 1.07] | 0.17 [0.04, 0.93] | 0.50 [0, 3.0] |
+| DQN | 4.2 [1.1, 6.2] | 1.6 [0.7, 4.8] | 4.3 [1.4, ∞] |
+| H (Trap / Sparse) | ∞ / 4.88 | ∞ / 4.88 | ∞ / 4.88 |
+
+- **DQN:** the effect does not fade with distance, so it is not about stumbling into the decoy by chance. Once DQN has found the +0.5, it keeps going back: the same "settles for the first decent reward" behaviour as on shaped DoorKey (Claim 3).
+- **PPO:** never slower with the decoy. At distance 5 it is even clearly faster: Trap 45k with 0/10 seeds unsolved, against Sparse 262k with 3/10 unsolved. A possible reason (not tested): with a long dead end, Sparse games can waste many steps wandering into it, while in Trap the decoy ends those games early.
+- **H:** wrong everywhere. Both algorithms solve every trap at the median.
