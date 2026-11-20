@@ -69,4 +69,6 @@ Done also: new Claim 4 tasks built, checked, theory and predictions written (`no
 
 Done also: 540 Claim 4 runs, analysed (`analysis/custom_runs.py`). Experiments frozen 22 Nov.
 
-Next: reproducibility package (README per result, raw-data backup), report final, poster (timeline in `notes/progress_log.md`, 19 Nov).
+Done also (20 Nov): start-here brief (`notes/project_brief.md`), report snapshot (`report/report_draft.md`), README as reproducibility guide, own-task tables in `data/custom_tables/`.
+
+Next: script the corridor-table build (test rebuild gave 12 states, not 36; see README open items), raw-data backup, TA check-in, final report, poster (timeline in `notes/progress_log.md`, 19 Nov).

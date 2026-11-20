@@ -236,3 +236,5 @@ results/custom/**/episodes.csv
 results/custom/**/evals.csv
 results/custom/**/iterations.csv
 !data/shaping_potentials/*.npz
+!data/custom_mdps/**/*.npz
+!data/custom_tables/**/*.npz

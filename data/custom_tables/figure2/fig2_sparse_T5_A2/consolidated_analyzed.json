@@ -1,0 +1,1 @@
+{"min_k":1,"effective_horizon_results":{"ms":[767,473,281,163],"effective_horizon":5.0,"gaps":[0.0625,0.125,0.25,0.5],"vars":[0.0625,0.125,0.25,0.5],"ks":[1,2,3,4]},"effective_horizon":5.0,"epw":5,"min_occupancy_results":{"min_state_occupancy":0.0625,"min_sum_state_action_occupancy":0.03125,"min_sum_state_occupancy":0.0625,"min_state_action_occupancy":0.03125}}

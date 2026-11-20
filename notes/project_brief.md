@@ -1,80 +1,86 @@
-# Project brief: Effective Horizon reproduction (UZH RL course, Autumn 2026)
+# Start here: Effective Horizon reproduction (UZH RL course, Autumn 2026)
 
-*Briefing for anyone (or any new Claude conversation) joining the project. Last updated 2 Nov 2026.*
+*The entry point for anyone, or any new Claude conversation, joining the project. Last updated 20 Nov 2026. State: all experiments done; reporting, README, figures and poster left.*
 
-## Course setup
+## 1. What this project is
 
-- Group reproducibility project, MLRC-style (see `RL_Reproducibility_Project.pdf`). Study 1–3 central claims through reproduction, a generalization/stress test, or a theory check. Partial reproduction and well-defined failures are valid outcomes. Report uncertainty and document every deviation.
-- Deliverables: proposal (requested by TA now), scope (later), reproducible code package, report, poster (session 15 Dec 2026).
-- Group repo: `vunderscore/effective-horizon-reproduction` (GitHub). Compute: CPU workspace; RenkuLab available on request.
+- **Course:** a group reproducibility study, MLRC style, for the UZH Reinforcement Learning course. The brief is in `RL_Reproducibility_Project.pdf`.
+  - Deliverables: reproducible code package, final report, poster for the session on **15 Dec 2026**.
+  - Partial reproduction and well-defined failures count as valid outcomes.
+- **Group:** Vishaak Prabakar, Harjot Singh, Arjun Roy, Andrea Fraschetti.
+- **Paper:** Laidlaw, Russell, Dragan, *Bridging RL Theory and Practice with the Effective Horizon* (NeurIPS 2023; we use arXiv v3, Jan 2024). The PDF is in this project.
+- **Authors' code:** `cassidylaidlaw/effective-horizon` at commit `1a83eb7`.
+- **Data:** BRIDGE v1.1.1 on Zenodo.
+- **Our code:** GitHub `vunderscore/effective-horizon-reproduction`, branch `claude/initial-code-check`. Nothing is merged to `main` yet, by choice.
+  - The code is **not** in this project; the notes below describe everything it does.
+  - Every number in the notes is produced by a script named next to it.
+- **Live report draft:** the Claude Doc "Effective Horizon Reproduction: Report Draft" (https://claude.ai/artifact/QhmpxSzkjygnmGS7dN27HJ).
+  - A snapshot is in this project as `claude/report_draft.md`. The live doc wins if they differ.
 
-## The paper
+## 2. The paper in one paragraph
 
-Laidlaw, Russell, Dragan. *Bridging RL Theory and Practice with the Effective Horizon.* NeurIPS 2023 (our PDF is arXiv v3, Jan 2024). Code: `cassidylaidlaw/effective-horizon` (tested at commit `1a83eb7`). Data: BRIDGE on Zenodo.
+Deep RL often works on tasks where worst-case theory says it should be hopeless. The paper's explanation is a single number per task, the **effective horizon H**:
+- Imagine a very simple planner, **GORP** (greedy over random policy). At each step it tries every sequence of the next k actions, scores each with m random rollouts to the end of the episode, and takes the best first action.
+- **H = min over k of (k + log_A m_k)**, where m_k is the number of rollouts GORP needs to succeed with probability ≥ 1/2.
+- GORP then needs about **T²A^H** environment steps (T = horizon, A = number of actions).
 
-- **BRIDGE:** 155 deterministic MDPs (67 Atari, 55 Procgen, 33 MiniGrid) with full tabular representations, so bounds can be computed exactly.
-- **Key observation:** in about 2/3 of MDPs, acting greedily on the *random policy's* Q-function is optimal ("1-QVI-solvable").
-- **GORP (Greedy Over Random Policy):** at each timestep, try all k-step action sequences, evaluate each with m random rollouts, and pick the best first action.
-- **Effective horizon** H = min_k (k + log_A m_k); GORP's sample complexity is T²A^H. Theorem 5.4 bounds H via Q-value gaps; Appendix C gives tighter numerical bounds.
-- **Experiments:** PPO and DQN (Stable-Baselines3, 5M steps, 5 seeds, 2 hyperparameter settings) on every MDP. Empirical sample complexity = steps until an optimal policy is first found (median over seeds, min over settings).
+The paper claims this number also predicts how many steps PPO and DQN need, better than four earlier bounds (Table 2). It also claims it predicts whether a reward-shaping bonus helps (Table 3a).
 
-## The paper's testable claims
+To test this, the authors built **BRIDGE**: 155 deterministic tasks (67 Atari, 55 Procgen, 33 MiniGrid), each stored as a full table of states and transitions so that H can be computed exactly. They trained PPO and DQN on all of them. A key observation: on about two thirds of the tasks, acting greedily on the *random policy's* Q-values is already optimal ("1-QVI-solvable", k_min = 1).
 
-| # | Claim | Where |
-|---|---|---|
-| C1 | About 2/3 of MDPs are 1-QVI-solvable; more common where PPO succeeds | Table 1, Fig. 6 |
-| C2 | Effective-horizon bounds predict PPO/DQN sample complexity better than worst-case, covering length, EPW and UCB bounds (Spearman, median ratio, AUROC, accuracy) | Table 2 |
-| C3 | H predicts how reward shaping changes difficulty | Table 3a |
-| C4 | H predicts the effect of a pre-trained exploration policy | Table 3b |
-| C5 | GORP is competitive with PPO/DQN on full-length Atari | Fig. 3 |
-| C6 | Theory: GORP cost T²A^H, Theorem 5.4, goal-MDP bound | Sec. 5, App. B |
-| C7 | H can't capture generalization (Pong-30 example) | App. G.1 |
+## 3. Glossary (the terms used everywhere)
 
-C4 and C5 were judged too expensive or too much plumbing. Ideas from an earlier brainstorm:
-1. Recompute and stress-test Table 2: per-benchmark, against simple features (T, A, S), censoring, bootstrap CIs.
-2. Re-run PPO/DQN on a subset: seeds, γ = 1 vs 0.99, other algorithms.
-3. New tabular MDPs.
-4. Figure 2 synthetic MDPs (sparse, dense, delayed).
-5. Reward-shaping stress test (misleading or scaled potentials).
-6. Generalization gap.
+| Term | Meaning |
+|---|---|
+| Sample complexity | Environment steps until a training run first counts as "solved". Reported as the median over 5 seeds, then the minimum over 2 hyperparameter settings (as in the paper). `inf` / "not by 2M" = the median seed never solved it |
+| H, effective horizon | See above. Lower = easier. ∞ = GORP with k = 1 never becomes reliable, at any number of rollouts |
+| k_min, k-QVI-solvable | Smallest look-ahead k for which acting greedily on the random policy's k-step Q-values is optimal |
+| EPW | Effective planning window: how far ahead you must plan with *exact* values to act optimally. An earlier bound, T²A^EPW |
+| Other bounds | Worst case (A^T), covering length, UCB (S·A·T). The paper's Table 2 compares H against these and EPW |
+| 1/P | 1 / P(a uniformly random episode gets the optimal return): our "random-player count" baseline. Not in the paper |
+| R1–R8 | Our "solved" rules, scored from fully logged runs. R1 = first optimal greedy evaluation; R2 = >50% of an iteration's training episodes optimal; **R3 = the released code's rule (median of the last 100 training episodes is optimal)**; R4 = 3 optimal evaluations in a row; R6 = min(R1, R2) = the paper's text; R7 = R1 checked every 10k steps; R8 = min(R3, R7) = the full released code. R3 is our default |
+| Spearman, AUROC, median ratio | Table 2's metrics: rank correlation of bound vs steps (solved tasks only); how well the bound separates solved from unsolved; typical bound/actual ratio |
+| Bootstrap interval | Redraw the data with replacement 2,000 times and recompute. The middle 95% is the interval. For tasks, we redraw whole games (game-clustered); for seeds, we redraw the 5 seeds of every run |
+| PBRS | Potential-based reward shaping: bonus = Φ(next state) − Φ(state), with Φ reset to 0 when the episode ends. It cannot change the best policy (Ng et al. 1999) |
+| Three sources | (1) the paper's Table G.4; (2) the dataset's `summary.csv`; (3) our reruns of the released code. They disagree, mainly for DQN |
 
-## What we have done (details in `claude/code_check_step1.md` and `claude/dataset_comparison.md`)
+## 4. Our four claims and verdicts
 
-1. **Code check.** The authors' MDP analysis (`analyze_mdp.jl`, `compute_gorp_bounds.jl`) reproduces their saved outputs **exactly** on 3 MDPs, and GORP behaves as the theory predicts. A PPO/DQN rerun on MiniGrid KeyCorridorS3R1 (3 seeds) gives 236k / 128k steps against the paper's 331k / 172k.
-2. **Success detection in the released code.** Training stops when the median return of the last 100 *training* episodes is optimal, checked only after 100 episodes; evaluation runs every 10k steps. On easy MDPs, the measured sample complexity is just "steps to collect 100 episodes". On Empty-5x5 we measure about 5,300, against the paper's 1,020 (PPO) and 232 (DQN). The paper describes a different rule ("more than half of training episodes during an iteration").
-3. **Paper vs. dataset.** Our own implementation of the Table 1/2 metrics reproduces the paper's tables **exactly** from the paper's Table G.4 numbers.
-   - GORP results are identical between paper and dataset.
-   - The dataset's DQN numbers are about 6.7× higher than the paper's (19 MDPs flip to unsolved); PPO is about 1.9× apart with no direction.
-   - On the dataset's numbers, H still clearly beats EPW for PPO (Spearman diff 95% CI [0.05, 0.25]), but **not for DQN** ([−0.09, 0.12]).
-   - The paper's Tables G.3 and G.4 disagree on the H bound for 16 MDPs.
-4. **Three sources of PPO/DQN numbers disagree** (paper, dataset, our rerun of the released code). The likely cause is differing success-detection procedures.
+| # | Claim we test | Verdict | Main note |
+|---|---|---|---|
+| 1 | Tables 1 and 2 reproduce | **Reproduced.** Our metric code gives the tables exactly from Table G.4; the authors' Julia code matches their saved outputs; our 240 reruns match the paper (1.00× PPO, 1.03× DQN). The dataset's DQN numbers are ~8× higher (cause unknown) | `reruns_table2.md`, `dataset_comparison.md`, `code_check_step1.md` |
+| 2 | "H beats earlier bounds" survives other "solved" rules and evaluation choices | **Holds in direction, not significant.** H is best under all 7 rules (lead over EPW +0.10 to +0.15), but 95% intervals include 0 with 12 tasks. The power estimate shows that is expected: even the paper needs ~all 155 tasks. The paper's tables use the code's rule (R8), not the rule its text describes (R6) | `reruns_table2.md`, `zero_compute_checks.md`, `uncertainty.md` |
+| 3 | H predicts the effect of reward shaping | **Not supported.** Scaling the authors' bonus: H gets the direction wrong for both algorithms on both games. Five kinds of bonus: H right in 7 of 20 cases (EPW 5, 1/P 5; intervals overlap). H's "impossible" fails because random play is misleading (LavaCrossing). DQN's failures come from its own learning (flat values; stuck near bumpy bonuses) | `shaping_dose_response.md`, `why_findings.md`, `uncertainty.md` |
+| 4 | H predicts difficulty on tasks we built ourselves (changed from "independent H implementation" on 16 Nov) | **Partly supported.** H beats EPW on delayed rewards (the paper's Figure 2 argument, trained for the first time) and beats 1/P on frequent rewards (coins). But its "impossible" for decoy tasks is wrong, it overstates effect sizes by orders of magnitude, and over all 18 tasks 1/P ranks difficulty best | `custom_envs.md`, `own_effective_horizon.md`, `uncertainty.md` |
 
-## Current leading candidate claim
+## 5. Where to find what
 
-**"The conclusions of Table 2 (C2) are robust to how empirical sample complexity is measured."** Test in layers:
-- (a) no compute: recompute Table 2 per source and under floor/censoring treatments (partly done);
-- (b) small compute: rerun PPO/DQN on 10–15 MiniGrid MDPs with alternative success rules;
-- (c) conclude how much of the evidence depends on the measurement choice.
+| Doc | What it covers |
+|---|---|
+| `claude/report_draft.md` | The whole study written up, claim by claim (snapshot of the live report) |
+| `claude/claims_and_controls.md` | The paper's claims, our four claims, success rules, control variables, why Claim 4 changed |
+| `claude/code_check_step1.md` | Setting up and checking the authors' code; deviations log D1–D11 |
+| `claude/dataset_comparison.md` | Paper vs dataset numbers |
+| `claude/zero_compute_checks.md` | Table 2 robustness without new runs (bootstrap, per benchmark, 1/P baseline); Table 3a |
+| `claude/pilot_doorkey8x8.md` | Timing pilot for the reruns |
+| `claude/reruns_table2.md` | The 240 reruns: Claims 1 and 2 under rules R1–R8 |
+| `claude/shaping_dose_response.md` | Claim 3: bonus strength and the four other bonus kinds |
+| `claude/why_findings.md` | The "why" behind results: random baseline, DQN getting stuck, the bumps test |
+| `claude/own_effective_horizon.md` | Our own H implementation (the old Claim 4, now the check on H) |
+| `claude/custom_envs.md` | Claim 4: our 18 tasks, predictions, results, toy shortcut, trap-distance test |
+| `claude/uncertainty.md` | Seed intervals for Claims 3 and 4; power estimate for Claim 2 |
+| `claude/methods_review.md` | How good reproductions are written (MLRC / ReScience) and our gap check |
+| `claude/progress_log.md` | Dated record of every step |
 
-An extension (e.g., Figure 2 synthetic MDPs, reward-shaping stress test, new tabular MDPs) is still to be chosen. Step 2, a table of the paper's control variables (T, A, γ, k, m, frameskip, horizon, exploration policy, shaping, budget, seeds, success rule, …), is not done yet.
+## 6. Mistakes we found and fixed (worth knowing, and reported)
 
-## Constraints
+- **State-lookup bugs (14 Nov):** the shaping-kind bonus was looked up by a hash that differed between Windows and Linux, and numpy cut off keys ending in a zero byte. 118 runs were redone, and an exhaustive check now confirms the bonus matches the tables.
+- **Toy-task shortcut (19 Nov):** in the Figure 2 toys, the correct action was always action 0, so a network could learn "press 0" everywhere. The toys were rebuilt with shuffled labels (theory unchanged) and rerun. The original runs are kept as evidence of the shortcut.
+- **Crashed runs counted as finished:** fixed in the trainer and scorer. A batch script also misreported one exit code; that is fixed too.
 
-- About 6 weeks to the poster.
-- CPU only; PPO/DQN runs on MiniGrid take 3–7 min each (single thread).
-- The full 18 GB MDP archive is not downloaded; `summary.csv` is in the repo.
-- Proposal structure agreed:
-  1. paper summary;
-  2. claims;
-  3. preliminary work;
-  4. planned study per claim (method, what confirms / partially confirms / refutes);
-  5. progression plan without dates;
-  6. compute;
-  7. risks.
+## 7. What is left
 
-## Update, 8 Nov 2026
-
-- Logging trainer, scorer and cross-platform batch runner are built (`scripts/`).
-- DoorKey-8x8 pilot done: 240 reruns need 60–100 CPU-hours.
-- A 23-folder MiniGrid subset of the dataset is available for the shaping and own-H work.
-- Running dated record: `notes/progress_log.md` (project doc `claude/progress_log.md`).
+1. README / reproducibility package (one command per result, raw-data backup). In progress.
+2. TA check-in with the report draft. Possible changes follow.
+3. Figures, final report, poster (15 Dec). Group Q&A preparation.
+4. Optional: email the authors about the dataset's PPO/DQN columns, the GORP tie rule and the "solved" rule.

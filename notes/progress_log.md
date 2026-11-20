@@ -223,3 +223,10 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
 - **Bumps sweep** (`notes/why_findings.md`): DQN is unaffected at sd 0.01, 1.4× slower at 0.03, failing from 0.05. The "bumps" explanation holds in shape, with a threshold of about 1.5–2.5× the per-step signal (we predicted ~1×). H says impossible for all sizes (wrong at 0.01, 0.03); EPW follows the trend.
 - **Trap distance** (`notes/custom_envs.md`): DQN is slowed ~4× even at distance 8 (prediction wrong: the effect does not fade). PPO is never slowed and is even faster at distance 5. H is wrong everywhere.
 - With 95% seed intervals (`analysis/optional_tests.py`). Experiments are now complete.
+
+## 20 Nov 2026 (afternoon): hand-over material and README
+
+- **Start-here brief rewritten** (`notes/project_brief.md`): claims and verdicts, glossary, map of notes, fixed mistakes, what is left. With the report snapshot (`report/report_draft.md`, from the live Claude Doc), a new conversation in the Project has the full picture.
+- **README rewritten** as the reproducibility guide: one row per result (command → output → note), setup and data, raw data, deviations D1–D16, bugs fixed, open items.
+- **Our own tasks' tables now ship with the repo** (`data/custom_tables/`, 0.8 MB; toy tables in `data/custom_mdps/`). Checked: `custom_theory.py` and `trap_distance_random.py` reproduce their outputs exactly from these files alone.
+- **Open item found:** a from-scratch rebuild of corridor S with `construct_mdp.jl` gave 12 states instead of 36. The checked tables are unaffected (they match the live games), but the build step is not yet scripted. To fix before the final package.
