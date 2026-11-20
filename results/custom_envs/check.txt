@@ -8,6 +8,10 @@ MiniGrid-EHRCorridorM-Trap-v0                64    1.000     0.000506  OK
 MiniGrid-EHRCorridorL-Sparse-v0             104    1.000     3.78e-08  OK
 MiniGrid-EHRCorridorL-Coins-v0             1292    3.200     3.78e-08  OK
 MiniGrid-EHRCorridorL-Trap-v0               100    1.000     3.78e-08  OK
+MiniGrid-EHRCorridorMd5-Sparse-v0            80    1.000     0.000508  OK
+MiniGrid-EHRCorridorMd5-Trap-v0              76    1.000     0.000508  OK
+MiniGrid-EHRCorridorMd8-Sparse-v0            92    1.000     0.000508  OK
+MiniGrid-EHRCorridorMd8-Trap-v0              88    1.000     0.000508  OK
 fig2_sparse_T5_A4                             6    1.000     0.000977  (played from table)
 fig2_sparse_T10_A4                           11    1.000     9.54e-07  (played from table)
 fig2_sparse_T20_A4                           21    1.000     9.09e-13  (played from table)

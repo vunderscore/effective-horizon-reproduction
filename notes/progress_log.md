@@ -230,3 +230,4 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
 - **README rewritten** as the reproducibility guide: one row per result (command → output → note), setup and data, raw data, deviations D1–D16, bugs fixed, open items.
 - **Our own tasks' tables now ship with the repo** (`data/custom_tables/`, 0.8 MB; toy tables in `data/custom_mdps/`). Checked: `custom_theory.py` and `trap_distance_random.py` reproduce their outputs exactly from these files alone.
 - **Open item found:** a from-scratch rebuild of corridor S with `construct_mdp.jl` gave 12 states instead of 36. The checked tables are unaffected (they match the live games), but the build step is not yet scripted. To fix before the final package.
+- **Table check rerun from the shipped tables** (`analysis/check_custom_envs.py`): same result as before, and it now also covers the 4 trap-distance tasks (all OK: tables match 2,000 random live games each).
