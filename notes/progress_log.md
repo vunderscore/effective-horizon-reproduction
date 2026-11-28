@@ -231,3 +231,15 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
 - **Our own tasks' tables now ship with the repo** (`data/custom_tables/`, 0.8 MB; toy tables in `data/custom_mdps/`). Checked: `custom_theory.py` and `trap_distance_random.py` reproduce their outputs exactly from these files alone.
 - **Open item found:** a from-scratch rebuild of corridor S with `construct_mdp.jl` gave 12 states instead of 36. The checked tables are unaffected (they match the live games), but the build step is not yet scripted. To fix before the final package.
 - **Table check rerun from the shipped tables** (`analysis/check_custom_envs.py`): same result as before, and it now also covers the 4 trap-distance tasks (all OK: tables match 2,000 random live games each).
+
+## 27 Nov 2026: TA feedback; step-by-step report and findings sheet
+
+- **TA feedback:** the long report was hard to follow in order. We wrote a shorter step-by-step report for the TA (Claude Doc "Effective Horizon Reproduction: What We Did, Step by Step": for each claim, the chain test → result → why → next test) and a personal findings sheet ("Our Findings So Far": 12 findings).
+- **The TA suggested more MDPs if they add something.** Decision: no more plain MiniGrid tasks (on MiniGrid H ≈ 1/P, and even all 33 tasks cannot make Claim 2 significant). Instead:
+  - **A (doing):** the authors' own shaped versions of tasks we already have unshaped runs for (30 MDPs). This reruns the paper's Table 3a with our own training on 13 games, instead of the dataset's numbers plus our 2 games.
+  - **B (only if time allows, after a pilot):** a few Atari tasks where H and 1/P disagree most, on the GPU.
+
+## 28 Nov 2026: snapshot of the frozen results; set A prepared
+
+- **Snapshot:** git tag `snapshot-2026-11-28`, with checksums of all 68 result files (`notes/snapshot_2026-11-28.sha256`) and a summary (`notes/snapshot_2026-11-28.md`). This is the fallback if A or B are not finished: 1,230 runs, 0 errors, verdicts as in the step-by-step report.
+- **Rules from here on:** new runs only go to new folders (`results/shaping_bridge/`, `results/atari/`), and no existing output is overwritten.
