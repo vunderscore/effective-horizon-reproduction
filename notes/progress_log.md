@@ -248,3 +248,5 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
   - analysis `analysis/table3a_reruns.py`, written first and tested on the 2 pairs that already exist; a half-finished MDP is never counted.
   - On the dataset's own numbers for the 32 pairs, H predicts PPO's change well (Spearman 0.55 [0.21, 0.83]) and DQN's not (−0.06). Set A tests whether the PPO part survives our own runs.
 - **Trainer:** `--device` added, default `cpu` (D17), so installing CUDA torch for the Atari set cannot move MiniGrid runs to the GPU.
+
+- **Handover:** this work happened in a separate conversation; summary for other conversations in `notes/handover_2026-11-28.md`.

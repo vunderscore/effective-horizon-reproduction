@@ -71,6 +71,6 @@ Done also: 540 Claim 4 runs, analysed (`analysis/custom_runs.py`). Experiments f
 
 Done also (20 Nov): start-here brief (`notes/project_brief.md`), report snapshot (`report/report_draft.md`), README as reproducibility guide, own-task tables in `data/custom_tables/`.
 
-Snapshot (28 Nov): branch `claude/snapshot-2026-11-28` + `notes/snapshot_2026-11-28.md/.sha256` = frozen fallback; never write into its result folders. Set A (authors' shaped versions, 600 runs) → `results/shaping_bridge/`, analysis `analysis/table3a_reruns.py`, plan `notes/table3a_reruns.md`. Set B (Atari on GPU) only after a timing pilot.
+Handover from the TA-follow-up conversation: `notes/handover_2026-11-28.md`. Snapshot (28 Nov): branch `claude/snapshot-2026-11-28` + `notes/snapshot_2026-11-28.md/.sha256` = frozen fallback; never write into its result folders. Set A (authors' shaped versions, 600 runs) → `results/shaping_bridge/`, analysis `analysis/table3a_reruns.py`, plan `notes/table3a_reruns.md`. Set B (Atari on GPU) only after a timing pilot.
 
 Next: script the corridor-table build (test rebuild gave 12 states, not 36; see README open items), raw-data backup, TA check-in, final report, poster (timeline in `notes/progress_log.md`, 19 Nov).
