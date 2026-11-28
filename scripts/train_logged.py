@@ -56,6 +56,9 @@ def parse_args(argv=None):
                    help="default: reward_optimal from data/summary.csv")
     p.add_argument("--out", default=os.path.join(REPO_ROOT, "results", "reruns"))
     p.add_argument("--tag", default="", help="optional extra label for the run directory")
+    p.add_argument("--device", default="cpu",
+                   help="torch device. Default cpu, as for every run up to 28 Nov 2026 (CPU-only torch); "
+                        "pinned so that installing CUDA torch cannot silently move the MiniGrid sets to a GPU")
     p.add_argument("--shaping-kind", default=None, choices=["pbrs_true", "pbrs_line", "pbrs_noisy", "pbrs_noisy001", "pbrs_noisy003", "pbrs_noisy005", "step_penalty"],
                    help="Claim 3 step 4: on a *base* env, add one of our shaping kinds (analysis/build_shaping_kinds.py)")
     p.add_argument("--shaping-scale", type=float, default=None,
@@ -283,9 +286,11 @@ def main(argv=None):
                          learning_starts=0, target_update_interval=1000, train_freq=4, gradient_steps=1,
                          exploration_fraction=a.eps_decay_steps / a.cap, exploration_final_eps=0.01,
                          optimize_memory_usage=False, seed=a.seed)
-    model = getattr(stable_baselines3, a.algo)("MlpPolicy", env, policy_kwargs=policy_kwargs, **algo_args)
+    model = getattr(stable_baselines3, a.algo)("MlpPolicy", env, policy_kwargs=policy_kwargs, device=a.device,
+                                               **algo_args)
 
-    meta = dict(vars(a), env_id=env_id, optimal_return=opt, n_envs=n_envs, algo_args=algo_args,
+    meta = dict(vars(a), device_used=str(model.device), env_id=env_id, optimal_return=opt, n_envs=n_envs,
+                algo_args=algo_args,
                 python=sys.version.split()[0], sb3=stable_baselines3.__version__, torch=torch.__version__,
                 platform=platform.platform(), obs_space=str(env.observation_space))
     cb = RuleLogger(a, opt, eval_env, out_dir)

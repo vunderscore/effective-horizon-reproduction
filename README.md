@@ -7,7 +7,7 @@ Group: Vishaak Prabakar, Harjot Singh, Arjun Roy, Andrea Fraschetti.
 - **Authors' code:** [cassidylaidlaw/effective-horizon](https://github.com/cassidylaidlaw/effective-horizon), tested at commit `1a83eb7` (2024-06-26). We call it; we don't copy it.
 - **Dataset:** [BRIDGE v1.1.1 on Zenodo](https://zenodo.org/records/10966777). Only `data/summary.csv` is in this repo. The full MDP archive is about 18 GB.
 
-*Status (20 Nov 2026): all experiments done (about 1,230 training runs). Report, figures and poster still to come.*
+*Status (28 Nov 2026): 1,230 training runs done and frozen in the snapshot `claude/snapshot-2026-11-28` (see `notes/snapshot_2026-11-28.md`). Extra set A (600 runs, Claim 3) prepared; set B (Atari) only if time allows.*
 
 ## Results in one table
 
@@ -84,6 +84,7 @@ Run every command below **from the repo root**. Analysis scripts print their res
 | Kind runs (160) and results | `python scripts/run_rerun_set.py --kinds`, score as above, `python analysis/shaping_kinds_runs.py` | `results/shaping_kinds/runs.txt` | same |
 | Why DQN gets stuck (traces, Double DQN, time-out variants, tabular Q, value gaps) | `dqn_shaping_trace.py`, `dqn_shaping_mechanism.py`, `shaping_dqn_behaviour.py`, `tabular_q_shaping.py`, `shaping_gap_profile.py`, `shaping_optimal_policy_check.py` (all in `analysis/`; usage at the top of each) | `results/shaping_why/` | `notes/why_findings.md` |
 | Seed intervals for Claims 3 and 4 | `python analysis/seed_bootstrap.py` | `results/uncertainty/output.txt` | `notes/uncertainty.md` |
+| **Set A (after the 28 Nov snapshot):** the authors' shaped versions of our tasks, 30 MDPs, 600 runs | `python scripts/run_rerun_set.py --bridge-shaped --jobs 10`, then `python analysis/table3a_reruns.py` | `results/shaping_bridge/`, `results/table3a_reruns/output.txt` | `notes/table3a_reruns.md` (plan and predictions written before the runs) |
 
 ### Claim 4: our own tasks
 
@@ -129,6 +130,7 @@ Run every command below **from the repo root**. Analysis scripts print their res
 | D14 | Figure 2 toys trained with PPO/DQN on a one-hot state observation; rebuilt with shuffled action labels | The paper only computes their theory. The original toys let a network learn "always press 0" | Theory unchanged (checked); original-toy runs kept as evidence |
 | D15 | DQN mechanism variants (Double DQN, time-out as episode end), tabular Q-learning | Claim 3 "why" tests | Diagnostics only |
 | D16 | State lookup by a platform-independent key (`scripts/state_keys.py`) | The authors' pickled state differs between Windows and Linux (int32 vs int64) | None after the fix; 118 affected runs were redone |
+| D17 | `train_logged.py --device`, default `cpu` (recorded as `device_used` in `meta.json`) | All runs up to 28 Nov used CPU-only torch; pinning keeps the MiniGrid sets on the CPU if CUDA torch is installed for the Atari set | None: SB3's default `auto` was already the CPU |
 
 ## Bugs we found and fixed (in our own code)
 

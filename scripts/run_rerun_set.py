@@ -13,6 +13,7 @@ Usage (from the repo root, with the Python environment from setup/SETUP.md activ
     python scripts/run_rerun_set.py --kinds                 # Claim 3 shaping-kinds set (160 runs)
     python scripts/run_rerun_set.py --custom                # Claim 4 custom-task set (540 runs)
     python scripts/run_rerun_set.py --extra                 # optional follow-up tests (110 runs)
+    python scripts/run_rerun_set.py --bridge-shaped         # set A: authors' shaped versions of our tasks (600 runs)
 """
 import argparse
 import json
@@ -53,6 +54,24 @@ EXTRA_SET = ([("MiniGrid-DoorKey-6x6-v0", ["--shaping-kind", k], f"MiniGrid-Door
               for k in ["pbrs_noisy001", "pbrs_noisy003", "pbrs_noisy005"]]
              + [(f"MiniGrid-EHRCorridor{l}-{r}-v0", [], f"MiniGrid-EHRCorridor{l}-{r}-v0", ["PPO", "DQN"], "custom")
                 for l in ["Md5", "Md8"] for r in ["Sparse", "Trap"]])
+# Set A (added 28 Nov 2026): the authors' own shaped versions (BRIDGE "reward_shaping" MDPs) of every base task
+# for which we already have unshaped runs: the 12 rerun tasks (results/reruns) and DoorKey-6x6 (results/shaping,
+# c = 0). DoorKey-6x6-OpenDoorsPickupShaped and LavaCrossingS9N1-DistanceShaped are left out: they were already
+# run at c = 1 in the dose-response set. 30 MDPs; each runs exactly as the authors' env (no rescaling).
+BRIDGE_SHAPED_BASES = RERUN_ENVS + ["MiniGrid-DoorKey-6x6-v0"]
+BRIDGE_SHAPED_DONE = ["MiniGrid-DoorKey-6x6-OpenDoorsPickupShaped-v0", "MiniGrid-LavaCrossingS9N1-DistanceShaped-v0"]
+
+
+def bridge_shaped_envs():
+    """The set-A MDPs from data/summary.csv, quickest first (by the dataset's slower algorithm), so that whole
+    MDPs finish early and the long, probably unsolved ones (dataset: never solved) run last."""
+    import pandas as pd
+    d = pd.read_csv(os.path.join(REPO_ROOT, "data", "summary.csv"), index_col=0)
+    s = d[(d.type == "reward_shaping") & d.base_mdp_name.isin(BRIDGE_SHAPED_BASES) & ~d.mdp_name.isin(BRIDGE_SHAPED_DONE)]
+    cost = s[["sample_complexity_ppo", "sample_complexity_dqn"]].max(axis=1)
+    return list(s.assign(cost=cost).sort_values(["cost", "mdp_name"]).mdp_name)
+
+
 SETTINGS = {"PPO": [("--n-steps", "128", "nsteps128"), ("--n-steps", "1280", "nsteps1280")],
             "DQN": [("--eps-decay-steps", "500000", "epsdecay500000"), ("--eps-decay-steps", "5000000", "epsdecay5000000")]}
 
@@ -78,13 +97,18 @@ def main():
     p.add_argument("--custom", action="store_true", help="run the Claim 4 custom-task set (CUSTOM_SET)")
     p.add_argument("--extra", action="store_true",
                    help="run the optional follow-up tests (EXTRA_SET; writes to results/shaping and results/custom)")
+    p.add_argument("--bridge-shaped", action="store_true",
+                   help="run set A: the authors' shaped versions of our tasks (30 MDPs, 600 runs, results/shaping_bridge)")
     p.add_argument("--dry-run", action="store_true")
     a = p.parse_args()
     a.out = a.out or os.path.join(REPO_ROOT, "results",
-                                  "custom" if a.custom else "shaping" if (a.shaping or a.kinds) else "reruns")
+                                  "shaping_bridge" if a.bridge_shaped else "custom" if a.custom
+                                  else "shaping" if (a.shaping or a.kinds) else "reruns")
 
     # each job: (env, extra args, directory name, algorithms, output folder)
-    if a.extra:
+    if a.bridge_shaped:
+        jobs = [(e, [], e, a.algos, a.out) for e in bridge_shaped_envs()]
+    elif a.extra:
         jobs = [(e, x, d, algos, os.path.join(REPO_ROOT, "results", o)) for e, x, d, algos, o in EXTRA_SET]
     elif a.custom:
         jobs = [(e, [], e.replace("EHR/", ""), a.algos, a.out) for e in CUSTOM_SET]

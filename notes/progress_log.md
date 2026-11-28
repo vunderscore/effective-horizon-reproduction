@@ -241,5 +241,10 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
 
 ## 28 Nov 2026: snapshot of the frozen results; set A prepared
 
-- **Snapshot:** git tag `snapshot-2026-11-28`, with checksums of all 68 result files (`notes/snapshot_2026-11-28.sha256`) and a summary (`notes/snapshot_2026-11-28.md`). This is the fallback if A or B are not finished: 1,230 runs, 0 errors, verdicts as in the step-by-step report.
+- **Snapshot:** frozen branch `claude/snapshot-2026-11-28` (commit ed36781; a tag could not be pushed from the cloud workspace), with checksums of all 68 result files (`notes/snapshot_2026-11-28.sha256`) and a summary (`notes/snapshot_2026-11-28.md`). This is the fallback if A or B are not finished: 1,230 runs, 0 errors, verdicts as in the step-by-step report.
 - **Rules from here on:** new runs only go to new folders (`results/shaping_bridge/`, `results/atari/`), and no existing output is overwritten.
+- **Set A prepared** (`notes/table3a_reruns.md`, plan and predictions written before any run):
+  - 30 of the authors' shaped MDPs, 600 runs (`run_rerun_set.py --bridge-shaped`), quickest first;
+  - analysis `analysis/table3a_reruns.py`, written first and tested on the 2 pairs that already exist; a half-finished MDP is never counted.
+  - On the dataset's own numbers for the 32 pairs, H predicts PPO's change well (Spearman 0.55 [0.21, 0.83]) and DQN's not (−0.06). Set A tests whether the PPO part survives our own runs.
+- **Trainer:** `--device` added, default `cpu` (D17), so installing CUDA torch for the Atari set cannot move MiniGrid runs to the GPU.
