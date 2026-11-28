@@ -238,3 +238,6 @@ results/custom/**/iterations.csv
 !data/shaping_potentials/*.npz
 !data/custom_mdps/**/*.npz
 !data/custom_tables/**/*.npz
+results/shaping_bridge/**/episodes.csv
+results/shaping_bridge/**/evals.csv
+results/shaping_bridge/**/iterations.csv
