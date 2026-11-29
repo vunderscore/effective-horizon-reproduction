@@ -250,3 +250,9 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
 - **Trainer:** `--device` added, default `cpu` (D17), so installing CUDA torch for the Atari set cannot move MiniGrid runs to the GPU.
 
 - **Handover:** this work happened in a separate conversation; summary for other conversations in `notes/handover_2026-11-28.md`.
+
+## 29 Nov 2026: continuity check before starting set A
+
+- **Plan checked and kept.** Set A answers the TA's "more MDPs only if they add something": it reruns the paper's own Table 3a test (the authors' bonuses, 14 games) with our training, where our Claim 3 verdict so far rested on 2 games. The analysis was fixed before the runs and runs correctly on the 2 pairs that exist.
+- **Gap found in the 28 Nov steps:** the laptop folder is not a git clone (code has always reached it as tarballs), so `git checkout … && git pull` cannot work there. Its scripts were exactly the 20 Nov versions (checked by checksums). Only `run_rerun_set.py` and `train_logged.py` changed for set A; they were copied over directly, together with a new pre-flight check. The snapshot checksum step is not needed on the laptop: set A only writes to the new folder `results/shaping_bridge/`.
+- **Pre-flight check** (`scripts/check_set_a.py`): all 30 set-A environments build, and 200 random episodes never beat the dataset's optimal return (on 10 easy MDPs random play reaches it exactly, so the success threshold is reachable). The dataset's optimal returns also match the exact tables for the 9 shaped MDPs we have (`~/data/bridge`). A 20k-step trainer smoke test on the cloud ran on the CPU and recorded `device_used`.
