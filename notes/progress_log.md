@@ -264,3 +264,4 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
 - **DQN:** every bonus that pays for picking up the key stops it (11 of 12 pairs); door-only and distance bonuses never do.
 - **Predictions:** 1 partly right, 2 right, 3 wrong for PPO (H's "much harder" held on 4 of 6 games), 4 right.
 - **Suggested Claim 3 verdict with set A added:** partly supported (direction yes, size and ranking no).
+- **Docs updated with set A** (same structure and word count): the step-by-step TA report gets Claim 3 "Step 6" and the verdict "partly supported" (4,227 → 4,224 words); the findings sheet updates findings 7 and 11. Set B (Atari) is on hold until the group decides.
