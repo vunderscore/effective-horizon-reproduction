@@ -256,3 +256,11 @@ A dated record of what we did, what we found, and why. Newest entries at the bot
 - **Plan checked and kept.** Set A answers the TA's "more MDPs only if they add something": it reruns the paper's own Table 3a test (the authors' bonuses, 14 games) with our training, where our Claim 3 verdict so far rested on 2 games. The analysis was fixed before the runs and runs correctly on the 2 pairs that exist.
 - **Gap found in the 28 Nov steps:** the laptop folder is not a git clone (code has always reached it as tarballs), so `git checkout … && git pull` cannot work there. Its scripts were exactly the 20 Nov versions (checked by checksums). Only `run_rerun_set.py` and `train_logged.py` changed for set A; they were copied over directly, together with a new pre-flight check. The snapshot checksum step is not needed on the laptop: set A only writes to the new folder `results/shaping_bridge/`.
 - **Pre-flight check** (`scripts/check_set_a.py`): all 30 set-A environments build, and 200 random episodes never beat the dataset's optimal return (on 10 easy MDPs random play reaches it exactly, so the success threshold is reachable). The dataset's optimal returns also match the exact tables for the 9 shaped MDPs we have (`~/data/bridge`). A 20k-step trainer smoke test on the cloud ran on the CPU and recorded `device_used`.
+
+## 5 Dec 2026: set A done (600 runs) and analysed (Claim 3)
+
+- **600 runs** of the authors' shaped MiniGrid MDPs on the laptop CPU, 0 crashes, all with `device_used` = cpu. Scoring redone in the cloud: identical. Raw logs in `results/shaping_bridge_raw_logs.tar.gz`.
+- **Result** (`notes/table3a_reruns.md`, `results/table3a_reruns/output.txt`): H gets the direction of the bonus effect right more often than EPW and 1/P (PPO 18 / 12 / 11 of 32; DQN 15 / 7 / 5), but its rank correlation is not significant and weaker than the dataset's (PPO 0.37 [−0.16, +0.77] vs 0.55), and "no change" predicts the size better.
+- **DQN:** every bonus that pays for picking up the key stops it (11 of 12 pairs); door-only and distance bonuses never do.
+- **Predictions:** 1 partly right, 2 right, 3 wrong for PPO (H's "much harder" held on 4 of 6 games), 4 right.
+- **Suggested Claim 3 verdict with set A added:** partly supported (direction yes, size and ranking no).

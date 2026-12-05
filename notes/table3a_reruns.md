@@ -37,3 +37,34 @@ So on the dataset's numbers, the authors' bonuses support the paper for PPO and 
 600 runs on the laptop CPU. The quickest MDPs run first, so results arrive MDP by MDP. The runs most likely to hit the 2M cap (the DoorKey-8x8 and ObstructedMaze bonus versions) run last. Estimate: 35–60 h with 10 parallel jobs. The 240 reruns took 19 h, and this set has more runs that hit the cap.
 
 If time runs out, the analysis uses whatever MDPs are complete. It lists unfinished pairs as pending and leaves them out; a half-finished MDP never enters a result.
+
+## Results (5 Dec 2026; all 600 runs, 0 crashes, all on the CPU)
+
+**Result: with the authors' own bonuses on 14 games, H is the best of the three predictors at saying *which way* a bonus moves training (PPO 18 of 32 pairs, DQN 15 of 32; EPW and 1/P 5–12). But its rank correlation with the size of the change is weaker than on the dataset's numbers and not significant (PPO 0.37 [−0.16, +0.77]), and "no change" still predicts the size better. A bonus that pays for picking up the key breaks DQN almost everywhere.**
+
+Source: `analysis/table3a_reruns.py` → `results/table3a_reruns/output.txt` (rule R3; R1 as a check). The laptop's scoring was redone in the cloud and is identical (all 600 runs, all rules).
+
+| | PPO (our runs) | PPO (dataset, same pairs) | DQN (our runs) | DQN (dataset) |
+|---|---|---|---|---|
+| Pairs in the paper's filter | 24 (14 games) | 27 (13 games) | 20 (13 games) | 19 (10 games) |
+| Spearman H [95%, by game] | **0.37 [−0.16, +0.77]** | 0.55 [+0.21, +0.84] | 0.24 [−0.33, +0.73] | −0.06 [−0.58, +0.46] |
+| Spearman EPW / 1/P | 0.32 / 0.18 | −0.24 / −0.28 | 0.33 / 0.38 | 0.44 / −0.04 |
+| Median ratio H / no change (closer to 1 = better size) | 1.94 / **1.33** | 3.02 / 2.77 | 5.17 / **1.54** | 2.34 / 1.43 |
+| Direction right, all 32 pairs: H / EPW / 1/P | **18** / 12 / 11 | – | **15** / 7 / 5 | – |
+| Pairs the filter drops: shaping breaks / rescues | 8 / 0 | | 11 / 1 | |
+
+How to read it: Spearman asks whether H puts the 24 bonus effects in the right order; the median ratio asks how far off H's predicted size is (1 = exact). R1 gives the same picture (PPO H 0.33, DQN H 0.36).
+
+### Predictions checked
+
+1. **Does PPO's support survive our runs? Partly.** H's Spearman is 0.37 (we said 0.3 or more counts as holding), but the interval includes 0, so not the clear "holds" we defined. It is weaker than the dataset's 0.55, as we guessed. H does beat EPW and 1/P on direction (18 vs 12 and 11 of 32), which was the other half of the "holds" test.
+2. **DQN fails with key/door bonuses: right, and sharper than predicted.** Every bonus that pays for *picking up* the key stops DQN within 2M steps (11 of 12 such pairs; the 12th, DoorKey-5x5 OpenDoors+Pickup, is 11× slower). The door-only bonus never does (7 of 7 solved, 0.66–1.9×). So the trigger is the pickup bonus, which can be collected again by dropping and re-picking the key: the same loop we found on DoorKey-6x6 (`notes/why_findings.md`). The smooth Distance bonus never stops DQN (all 14 solved).
+3. **H fooled by the Distance bonus on key/door games: wrong for PPO, mixed for DQN.** H jumps to 13–27 on these 6 games. PPO fails 4 of 6 within 2M (DoorKey-5x5, 6x6, 8x8, ObstructedMaze; solves KeyCorridor and LavaGap), so H's "much harder" was right for PPO more often than we expected (we predicted PPO solves at least 3; it solved 2). DQN solves all 6, 0.56–3.25× its unshaped time, where H predicts millions of times slower.
+4. **"No change" stays closest in size: right** for both algorithms (1.33 vs H 1.94 for PPO; 1.54 vs 5.17 for DQN).
+
+### What this means for Claim 3
+
+- On the authors' own bonuses, H carries real information about the **direction** of a bonus's effect, more than EPW or 1/P. That is the part of the paper's Table 3a that survives our runs.
+- It does not reliably rank or size the effects: correlations are not significant and smaller than the dataset's, and predicting "no change" is closer in size.
+- The failures follow two patterns we had already seen: DQN gets stuck on bonuses it can collect repeatedly, which no task measure sees; and H's "impossible" can be right (PPO, Distance bonus on key/door games) or wrong (DQN on the same games; PPO on LavaCrossing), depending on the learner.
+- Suggested verdict, with set A added: **partly supported** (direction yes, size and ranking no), instead of "not supported".
