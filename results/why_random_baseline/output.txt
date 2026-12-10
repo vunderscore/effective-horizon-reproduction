@@ -1,0 +1,23 @@
+MDPs with finite H and P > 0: 155
+Spearman(log T^2A^H, log 1/P) overall: 0.79
+  MiniGrid     n= 33  Spearman 0.99
+  atlantis     n=  6  Spearman 1.00
+  breakout     n=  8  Spearman 1.00
+  freeway      n=  8  Spearman 0.98
+  jumper       n=  5  Spearman 1.00
+  maze         n=  5  Spearman 0.97
+  pong         n=  6  Spearman 0.94
+Regression log bound ~ a + b log(1/P) + c log(T^2 A): b = 0.75, c = 2.83, R^2 = 0.46
+
+Where they disagree most (|rank difference| largest):
+             mdp_name  effective_horizon  reward_optimal_probability  k_min  rank_diff
+      bowling_30_fs30          18.510000                2.045281e-02      2      116.0
+         pong_30_fs30          14.910000                3.485656e-03      6       90.0
+       tennis_10_fs30           8.210000                7.486985e-03      3       85.0
+     atlantis_20_fs30           4.725606                5.960464e-08      1      -81.0
+      freeway_30_fs30           7.824757                1.687299e-11      1      -80.0
+      freeway_40_fs30           7.895127                6.803387e-14      1      -76.0
+      freeway_50_fs30           8.087247                4.220118e-16      1      -73.0
+      freeway_70_fs30           9.129729                3.541889e-25      1      -68.0
+crazy_climber_30_fs30           3.934295                1.098681e-08      1      -61.0
+         pong_40_fs30          14.350000                1.100019e-04      6       57.0

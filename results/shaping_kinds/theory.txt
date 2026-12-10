@@ -1,0 +1,21 @@
+                     game                         shaping  k_min  epw    H
+     MiniGrid-DoorKey-6x6                            none      1   14 4.98
+     MiniGrid-DoorKey-6x6 authors (OpenDoorsPickupShaped)      1   14 4.64
+     MiniGrid-DoorKey-6x6                       pbrs_true      1    1 3.79
+     MiniGrid-DoorKey-6x6                       pbrs_line      6   13  inf
+     MiniGrid-DoorKey-6x6                      pbrs_noisy      3   12  inf
+     MiniGrid-DoorKey-6x6                    step_penalty      1   14 7.06
+MiniGrid-LavaCrossingS9N1                            none      1   14 3.72
+MiniGrid-LavaCrossingS9N1        authors (DistanceShaped)      1   10 4.57
+MiniGrid-LavaCrossingS9N1                       pbrs_true      7    1  inf
+MiniGrid-LavaCrossingS9N1                       pbrs_line      7   14  inf
+MiniGrid-LavaCrossingS9N1                      pbrs_noisy      6   13  inf
+MiniGrid-LavaCrossingS9N1                    step_penalty     13   14  inf
+
+Bumps sweep (DoorKey-6x6): ideal potential plus the same noise pattern at sd 0, 0.01, 0.03, 0.05, 0.1
+                game       shaping  k_min  epw    H
+MiniGrid-DoorKey-6x6     pbrs_true      1    1 3.79
+MiniGrid-DoorKey-6x6    pbrs_noisy      3   12  inf
+MiniGrid-DoorKey-6x6 pbrs_noisy001      1    1  inf
+MiniGrid-DoorKey-6x6 pbrs_noisy003      1    8  inf
+MiniGrid-DoorKey-6x6 pbrs_noisy005      1   12  inf

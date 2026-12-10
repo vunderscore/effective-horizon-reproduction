@@ -1,0 +1,23 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/root/eh-venv/lib/python3.10/site-packages/gymnasium/envs/registration.py:513: DeprecationWarning: [33mWARN: The environment MiniGrid-ObstructedMaze-2Dlhb-v0 is out of date. You should consider upgrading to version `v1`.[0m
+  logger.deprecation(
+/root/eh-venv/lib/python3.10/site-packages/gymnasium/envs/registration.py:513: DeprecationWarning: [33mWARN: The environment MiniGrid-ObstructedMaze-1Q-v0 is out of date. You should consider upgrading to version `v1`.[0m
+  logger.deprecation(
+/root/eh-venv/lib/python3.10/site-packages/gymnasium/envs/registration.py:513: DeprecationWarning: [33mWARN: The environment MiniGrid-ObstructedMaze-2Q-v0 is out of date. You should consider upgrading to version `v1`.[0m
+  logger.deprecation(
+/root/eh-venv/lib/python3.10/site-packages/gymnasium/envs/registration.py:513: DeprecationWarning: [33mWARN: The environment MiniGrid-ObstructedMaze-Full-v0 is out of date. You should consider upgrading to version `v1`.[0m
+  logger.deprecation(
+c = 1.0, seed = 0, trained 600000 steps, final epsilon 0.010
+
+greedy: totals over 10 episodes: {'key picked up': 10}
+   {"episode": 0, "steps": 100, "ret": 0.2, "events": {"key picked up": 1}, "actions": {"right": 3, "pickup": 1, "toggle": 96}, "q_first_steps": [[0, "right", [0.6299999952316284, 0.6299999952316284, 0.6269999742507935, 0.628000020980835, 0.6290000081062317, 0.6299999952316284]], [1, "right", [0.6269999742507935, 0.6320000290870667, 0.6259999871253967, 0.6269999742507935, 0.628000020980835, 0.6299999952316284]], [2, "right", [0.6290000081062317, 0.6340000033378601, 0.6159999966621399, 0.6269999742507935, 0.6309999823570251, 0.6320000290870667]], [3, "pickup", [0.6299999952316284, 0.625, 0.6320000290870667, 0.6330000162124634, 0.6290000081062317, 0.6330000162124634]], [4, "toggle", [0.625, 0.6240000128746033, 0.6110000014305115, 0.6259999871253967, 0.6290000081062317, 0.6299999952316284]]], "actual_discounted_return_first_steps": [0.194, 0.196, 0.198, 0.2, 0.0]}
+   {"episode": 1, "steps": 100, "ret": 0.2, "events": {"key picked up": 1}, "actions": {"right": 3, "pickup": 1, "toggle": 96}, "q_first_steps": [], "actual_discounted_return_first_steps": [0.194, 0.196, 0.198, 0.2, 0.0]}
+   {"episode": 2, "steps": 100, "ret": 0.2, "events": {"key picked up": 1}, "actions": {"right": 3, "pickup": 1, "toggle": 96}, "q_first_steps": [], "actual_discounted_return_first_steps": [0.194, 0.196, 0.198, 0.2, 0.0]}
+
+epsilon 0.05: totals over 10 episodes: {'key picked up': 22, 'key dropped': 12}
+   {"episode": 0, "steps": 100, "ret": 0.2, "events": {"key picked up": 3, "key dropped": 2}, "actions": {"right": 6, "left": 3, "pickup": 3, "toggle": 86, "drop": 2}, "q_first_steps": [[0, "right", [0.6299999952316284, 0.6299999952316284, 0.6269999742507935, 0.628000020980835, 0.6290000081062317, 0.6299999952316284]], [1, "right", [0.6269999742507935, 0.6320000290870667, 0.6259999871253967, 0.6269999742507935, 0.628000020980835, 0.6299999952316284]], [2, "left", [0.6290000081062317, 0.6340000033378601, 0.6159999966621399, 0.6269999742507935, 0.6309999823570251, 0.6320000290870667]], [3, "right", [0.6269999742507935, 0.6320000290870667, 0.6259999871253967, 0.6269999742507935, 0.628000020980835, 0.6299999952316284]], [4, "right", [0.6290000081062317, 0.6340000033378601, 0.6159999966621399, 0.6269999742507935, 0.6309999823570251, 0.6320000290870667]]], "actual_discounted_return_first_steps": [0.19, 0.192, 0.194, 0.196, 0.198]}
+   {"episode": 1, "steps": 100, "ret": 0.2, "events": {"key picked up": 3, "key dropped": 2}, "actions": {"right": 3, "pickup": 5, "toggle": 90, "drop": 2}, "q_first_steps": [], "actual_discounted_return_first_steps": [0.194, 0.196, 0.198, 0.2, 0.0]}
+   {"episode": 2, "steps": 100, "ret": 0.2, "events": {"key picked up": 2, "key dropped": 1}, "actions": {"right": 4, "pickup": 2, "toggle": 92, "drop": 1, "left": 1}, "q_first_steps": [], "actual_discounted_return_first_steps": [0.194, 0.196, 0.198, 0.2, 0.0]}

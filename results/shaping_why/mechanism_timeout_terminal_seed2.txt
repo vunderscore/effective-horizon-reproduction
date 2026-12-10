@@ -1,0 +1,5 @@
+variant=timeout_terminal c=1.0 seed=2 steps=600000
+greedy totals over 10 episodes: {}
+goal reached in 0 of 10 greedy episodes
+Q(start) = [0.473, 0.468, 0.466, 0.48, 0.475, 0.479]  actual discounted return from start = 0.0
+first greedy episode actions: {'pickup': 100}

@@ -1,0 +1,16 @@
+Random play, 20000 episodes per MDP, limit 100 steps. Mean shaped return by how the episode ends.
+
+MDP                                                    goal   lava/other end         time-out
+DoorKey-6x6 none                              0.0%   +1.000      0%           100.0%   +0.000
+DoorKey-6x6 pbrs_true                         0.0%   +1.371      0%           100.0%   +0.014
+DoorKey-6x6 pbrs_line                         0.0%   +1.400      0%           100.0%   -0.016
+DoorKey-6x6 pbrs_noisy                        0.0%   +1.359      0%           100.0%   -0.005
+DoorKey-6x6 step_penalty                      0.0%   +0.139      0%           100.0%   -1.000
+
+LavaCrossingS9N1 none                         0.3%   +1.000   75.0%   +0.000   24.6%   +0.000
+LavaCrossingS9N1 pbrs_true                    0.3%   +1.371   75.0%   +0.371   24.6%   +0.076
+LavaCrossingS9N1 pbrs_line                    0.3%   +1.400   75.0%   +0.400   24.6%   +0.103
+LavaCrossingS9N1 pbrs_noisy                   0.3%   +1.359   75.0%   +0.359   24.6%   +0.062
+LavaCrossingS9N1 step_penalty                 0.3%   +0.218   75.0%   -0.395   24.6%   -1.000
+
+Each cell: share of episodes, then their mean shaped return.

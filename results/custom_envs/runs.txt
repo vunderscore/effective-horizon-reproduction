@@ -1,0 +1,119 @@
+
+################ MAIN TEST: 9 corridor tasks + 9 toy tasks with shuffled action labels
+===== Per task (R3 steps; inf = median seed unsolved by 2M; R1 = first optimal greedy evaluation)
+                                              family  size     S  optimal_return p_random_optimal  k_min  EPW          H    pred_H  pred_EPW  pred_1/P PPO_steps DQN_steps    PPO_R1    DQN_R1
+task                                                                                                                                                                                          
+MiniGrid-EHRCorridorS-Sparse         corridor sparse     S    36             1.0            0.113      1    7   2.285097     6e+05   2.8e+09      8.82   1.9e+04  7.83e+04  1.11e+05   7.3e+04
+MiniGrid-EHRCorridorS-Coins           corridor coins     S   136             1.5            0.113      1    5   2.859739  1.68e+06  7.78e+07      8.82  1.72e+04  8.28e+04   1.1e+05   9.8e+04
+MiniGrid-EHRCorridorS-Trap             corridor trap     S    32             1.0            0.109      2    7        inf       inf   2.8e+09      9.18  1.63e+04  1.23e+05  1.19e+05  1.42e+05
+MiniGrid-EHRCorridorM-Sparse         corridor sparse     M    68             1.0         0.000509      1   16   4.875569  6.22e+07  2.82e+16  1.96e+03  6.17e+04  2.42e+05     3e+05  2.38e+05
+MiniGrid-EHRCorridorM-Coins           corridor coins     M   536             2.3         0.000509      1   10   3.394551  4.38e+06  6.05e+11  1.96e+03  3.65e+04  2.11e+05     2e+05  2.09e+05
+MiniGrid-EHRCorridorM-Trap             corridor trap     M    64             1.0         0.000506     14   16        inf       inf  2.82e+16  1.98e+03   5.3e+04  1.02e+06  2.74e+05  4.91e+05
+MiniGrid-EHRCorridorL-Sparse         corridor sparse     L   104             1.0         3.78e-08      1   27  11.400628  7.44e+12  1.02e+25  2.64e+07  1.08e+06       inf  1.71e+06       inf
+MiniGrid-EHRCorridorL-Coins           corridor coins     L  1292             3.2         3.78e-08      1   21   3.479491   5.1e+06  2.19e+20  2.64e+07  9.82e+04   3.4e+05  2.86e+05  3.36e+05
+MiniGrid-EHRCorridorL-Trap             corridor trap     L   100             1.0         3.78e-08     25   27        inf       inf  1.02e+25  2.65e+07       inf       inf       inf       inf
+fig2shuf_sparse_T5_A4          toy sparse (shuffled)   T=5     6             1.0         0.000977      1    5   4.788714  1.91e+04  2.56e+04  1.02e+03  2.82e+04  3.89e+05   2.3e+04     6e+03
+fig2shuf_sparse_T10_A4         toy sparse (shuffled)  T=10    11             1.0         9.54e-07      1   10   9.794555  7.89e+07  1.05e+08  1.05e+06  2.98e+05  4.49e+05  2.26e+05  1.46e+05
+fig2shuf_sparse_T20_A4         toy sparse (shuffled)  T=20    21             1.0         9.09e-13      1   20  20.504973  8.86e+14   4.4e+14   1.1e+12       inf  6.89e+05       inf  6.79e+05
+fig2shuf_dense_T5_A4            toy dense (shuffled)   T=5     6             5.0         0.000977      1    1   2.160964       500       100  1.02e+03  2.22e+04  3.89e+05   1.1e+04     6e+03
+fig2shuf_dense_T10_A4           toy dense (shuffled)  T=10    11            10.0         9.54e-07      1    1   2.850220   5.2e+03       400  1.05e+06  5.49e+04  4.49e+05     5e+04  2.02e+05
+fig2shuf_dense_T20_A4           toy dense (shuffled)  T=20    21            20.0         9.09e-13      1    1   3.604727  5.92e+04   1.6e+03   1.1e+12  1.42e+05  4.81e+05  1.38e+05  4.04e+05
+fig2shuf_delayed_T5_A4        toy delayed (shuffled)   T=5    15             5.0         0.000977      1    5   2.160964       500  2.56e+04  1.02e+03  2.64e+04  3.89e+05   1.9e+04   4.2e+04
+fig2shuf_delayed_T10_A4       toy delayed (shuffled)  T=10    55            10.0         9.54e-07      1   10   2.850220   5.2e+03  1.05e+08  1.05e+06  7.35e+04  4.49e+05     7e+04  3.04e+05
+fig2shuf_delayed_T20_A4       toy delayed (shuffled)  T=20   210            20.0         9.09e-13      1   20   3.604727  5.92e+04   4.4e+14   1.1e+12  2.49e+05  1.09e+06  2.48e+05  1.08e+06
+
+===== Table 2 metrics over these 18 tasks
+PPO: solved 16 of 18
+  H    Spearman +0.16  median ratio       52.4  AUROC 0.91  accuracy 0.89
+  EPW  Spearman +0.36  median ratio    7.6e+04  AUROC 0.84  accuracy 0.89
+  1/P  Spearman +0.92  median ratio       27.2  AUROC 0.91  accuracy 0.89
+  UCB  Spearman +0.09  median ratio       16.1  AUROC 0.55  accuracy 0.89
+DQN: solved 16 of 18
+  H    Spearman -0.05  median ratio       86.3  AUROC 0.88  accuracy 0.89
+  EPW  Spearman +0.01  median ratio   1.34e+04  AUROC 1.00  accuracy 1.00
+  1/P  Spearman +0.80  median ratio        380  AUROC 0.80  accuracy 0.89
+  UCB  Spearman -0.39  median ratio        134  AUROC 0.81  accuracy 0.89
+
+===== Planned comparisons: predicted vs measured direction (±25% = 'same')
+              comparison        H    EPW  1/P    UCB PPO measured DQN measured
+     Coins vs Sparse (S)   harder easier same harder         same         same
+      Trap vs Sparse (S) unsolved   same same   same         same       harder
+     Coins vs Sparse (M)   easier easier same harder       easier         same
+      Trap vs Sparse (M) unsolved   same same   same         same       harder
+     Coins vs Sparse (L)   easier easier same harder       easier       easier
+      Trap vs Sparse (L) unsolved   same same   same     unsolved         same
+  Delayed vs Dense (T=5)     same harder same harder         same         same
+ Delayed vs Sparse (T=5)   easier   same same harder         same         same
+ Delayed vs Dense (T=10)     same harder same harder       harder         same
+Delayed vs Sparse (T=10)   easier   same same harder       easier         same
+ Delayed vs Dense (T=20)     same harder same harder       harder       harder
+Delayed vs Sparse (T=20)   easier   same same harder       easier       harder
+
+Right (predicted direction = measured; 'harder' also counts when the run is unsolved):
+  PPO: H 6/12, EPW 7/12, 1/P 5/12, UCB 4/12
+  DQN: H 3/12, EPW 5/12, 1/P 7/12, UCB 3/12
+
+===== Size of each effect: ratio (first task / second task) of steps, predicted vs measured
+(R3 for PPO; for DQN both R3 and R1, as DQN's R3 on the toys is set by its exploration schedule)
+              comparison H predicts EPW predicts 1/P predicts PPO measured DQN measured DQN R1 measured
+     Coins vs Sparse (S)        2.8       0.0278            1        0.905         1.06            1.34
+      Trap vs Sparse (S)        inf            1         1.04         0.86         1.57            1.95
+     Coins vs Sparse (M)     0.0704     2.14e-05            1        0.592        0.871           0.878
+      Trap vs Sparse (M)        inf            1         1.01        0.859         4.21            2.06
+     Coins vs Sparse (L)   6.86e-07     2.14e-05            1       0.0912            0               0
+      Trap vs Sparse (L)        inf            1            1          inf          n/a             n/a
+  Delayed vs Dense (T=5)          1          256            1         1.19            1               7
+ Delayed vs Sparse (T=5)     0.0262            1            1        0.939            1               7
+ Delayed vs Dense (T=10)          1     2.62e+05            1         1.34            1             1.5
+Delayed vs Sparse (T=10)   6.59e-05            1            1        0.247            1            2.08
+ Delayed vs Dense (T=20)          1     2.75e+11            1         1.76         2.26            2.69
+Delayed vs Sparse (T=20)   6.68e-11            1            1            0         1.58             1.6
+
+################ ORIGINAL TOYS (correct action always 0: tests the shared-preference shortcut)
+===== Per task (R3 steps; inf = median seed unsolved by 2M; R1 = first optimal greedy evaluation)
+                                     family  size    S  optimal_return p_random_optimal  k_min  EPW          H    pred_H  pred_EPW  pred_1/P PPO_steps DQN_steps PPO_R1    DQN_R1
+task                                                                                                                                                                             
+fig2_sparse_T5_A4     toy sparse (action 0)   T=5    6             1.0         0.000977      1    5   4.788714  1.91e+04  2.56e+04  1.02e+03  1.67e+04  3.92e+05  2e+03     4e+03
+fig2_sparse_T10_A4    toy sparse (action 0)  T=10   11             1.0         9.54e-07      1   10   9.794555  7.89e+07  1.05e+08  1.05e+06  9.44e+04   4.5e+05  4e+03     6e+04
+fig2_sparse_T20_A4    toy sparse (action 0)  T=20   21             1.0         9.09e-13      1   20  20.504973  8.86e+14   4.4e+14   1.1e+12  3.51e+05  4.81e+05  9e+03   9.4e+04
+fig2_dense_T5_A4       toy dense (action 0)   T=5    6             5.0         0.000977      1    1   2.160964       500       100  1.02e+03   1.4e+04  3.92e+05  2e+03     1e+03
+fig2_dense_T10_A4      toy dense (action 0)  T=10   11            10.0         9.54e-07      1    1   2.850220   5.2e+03       400  1.05e+06  1.86e+04   4.5e+05  2e+03     1e+03
+fig2_dense_T20_A4      toy dense (action 0)  T=20   21            20.0         9.09e-13      1    1   3.604727  5.92e+04   1.6e+03   1.1e+12  2.67e+04  4.81e+05  2e+03     2e+03
+fig2_delayed_T5_A4   toy delayed (action 0)   T=5   15             5.0         0.000977      1    5   2.160964       500  2.56e+04  1.02e+03  1.67e+04  3.92e+05  2e+03   1.8e+04
+fig2_delayed_T10_A4  toy delayed (action 0)  T=10   55            10.0         9.54e-07      1   10   2.850220   5.2e+03  1.05e+08  1.05e+06  2.58e+04   4.5e+05  2e+03   4.2e+04
+fig2_delayed_T20_A4  toy delayed (action 0)  T=20  210            20.0         9.09e-13      1   20   3.604727  5.92e+04   4.4e+14   1.1e+12  4.58e+04  4.82e+05  2e+03  4.37e+05
+
+===== Table 2 metrics over these 9 tasks
+PPO: solved 9 of 9
+  H    Spearman +0.91  median ratio       4.97  AUROC nan  accuracy 1.00
+  EPW  Spearman +0.76  median ratio        140  AUROC nan  accuracy 1.00
+  1/P  Spearman +0.85  median ratio       40.6  AUROC nan  accuracy 1.00
+  UCB  Spearman +0.72  median ratio       55.7  AUROC nan  accuracy 1.00
+DQN: solved 9 of 9
+  H    Spearman +0.72  median ratio       86.5  AUROC nan  accuracy 1.00
+  EPW  Spearman +0.57  median ratio        301  AUROC nan  accuracy 1.00
+  1/P  Spearman +0.99  median ratio        383  AUROC nan  accuracy 1.00
+  UCB  Spearman +0.89  median ratio   1.02e+03  AUROC nan  accuracy 1.00
+
+===== Planned comparisons: predicted vs measured direction (±25% = 'same')
+              comparison      H    EPW  1/P    UCB PPO measured DQN measured
+  Delayed vs Dense (T=5)   same harder same harder         same         same
+ Delayed vs Sparse (T=5) easier   same same harder         same         same
+ Delayed vs Dense (T=10)   same harder same harder       harder         same
+Delayed vs Sparse (T=10) easier   same same harder       easier         same
+ Delayed vs Dense (T=20)   same harder same harder       harder         same
+Delayed vs Sparse (T=20) easier   same same harder       easier         same
+
+Right (predicted direction = measured; 'harder' also counts when the run is unsolved):
+  PPO: H 3/6, EPW 3/6, 1/P 2/6, UCB 2/6
+  DQN: H 3/6, EPW 3/6, 1/P 6/6, UCB 0/6
+
+===== Size of each effect: ratio (first task / second task) of steps, predicted vs measured
+(R3 for PPO; for DQN both R3 and R1, as DQN's R3 on the toys is set by its exploration schedule)
+              comparison H predicts EPW predicts 1/P predicts PPO measured DQN measured DQN R1 measured
+  Delayed vs Dense (T=5)          1          256            1          1.2            1              18
+ Delayed vs Sparse (T=5)     0.0262            1            1            1            1             4.5
+ Delayed vs Dense (T=10)          1     2.62e+05            1         1.39            1              42
+Delayed vs Sparse (T=10)   6.59e-05            1            1        0.274            1             0.7
+ Delayed vs Dense (T=20)          1     2.75e+11            1         1.71            1             218
+Delayed vs Sparse (T=20)   6.68e-11            1            1        0.131            1            4.65

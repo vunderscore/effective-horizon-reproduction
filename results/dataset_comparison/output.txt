@@ -1,0 +1,89 @@
+Matched MDPs: 155 of 155
+
+=== 1. Effective-horizon bound: paper Table G.4 vs dataset (= paper Table G.3) ===
+Agree (within 0.05 orders of magnitude): 139 of 155
+    paper_name  horizon  num_actions  effective_horizon     eh_bound  eh_bound_csv  H_implied_by_G4
+    ATLANTIS40       40            4              27.69 3.140000e+11  7.501725e+19            13.77
+     BOWLING30       30            6              18.51 9.720000e+06  2.279408e+17             5.18
+    BREAKOUT10       10            4               4.12 2.240000e+04  3.040000e+04             3.90
+    BREAKOUT50       50            4              17.31 1.580000e+11  6.600829e+13            12.96
+      CHASERE0       20            9              12.06 8.890000e+09  1.288916e+14             7.70
+      CHASERE2       20            9              15.17 4.950000e+14  1.196517e+17            12.67
+   DODGEBALLE1       10           10               9.13 2.990000e+07  1.348963e+11             5.48
+    FREEWAY200      200            3              30.32 2.000000e+12  1.170514e+19            16.14
+NAMETHISGAME20       20            6               8.00 3.800000e+07  6.718464e+08             6.40
+        PONG20       20            6               3.25 8.640000e+04  1.344000e+05             3.00
+        PONG30       30            6              14.91 4.660000e+09  3.601452e+14             8.63
+       QBERT20       20            6              14.55 4.990000e+13  8.397706e+13            14.26
+   STARPILOTE0       10           11               8.01 1.990000e+09  2.195611e+10             7.01
+   STARPILOTH0       10           11               9.25 1.040000e+10  4.294201e+11             7.70
+      TENNIS10       10           18               8.21 1.010000e+08  2.022028e+12             4.78
+VIDEOPINBALL10       10            9               9.51 1.380000e+08  1.188082e+11             6.43
+
+=== 2. Empirical sample complexities: paper G.4 vs dataset ===
+PPO: solved in paper 95, in dataset 98; solved only in paper 6, only in dataset 9
+   both solved n=89: median ratio 1.88, median dataset/paper 1.00, >10x apart: 2
+     atari    n= 36 median ratio 1.95
+     procgen  n= 32 median ratio 1.65
+     minigrid n= 21 median ratio 2.04
+DQN: solved in paper 117, in dataset 99; solved only in paper 19, only in dataset 1
+   both solved n=98: median ratio 6.67, median dataset/paper 6.67, >10x apart: 37
+     atari    n= 45 median ratio 5.97
+     procgen  n= 36 median ratio 6.41
+     minigrid n= 17 median ratio 10.40
+GORP: solved in paper 114, in dataset 114; solved only in paper 0, only in dataset 0
+   both solved n=114: median ratio 1.00, median dataset/paper 1.00, >10x apart: 0
+     atari    n= 49 median ratio 1.00
+     procgen  n= 41 median ratio 1.00
+     minigrid n= 24 median ratio 1.00
+Smallest dataset PPO values: [1005, 1005, 1005, 1005, 1005, 1005, 1005, 1005, 1005, 1005]
+Smallest dataset DQN values: [10400, 10400, 10400, 10500, 10500, 10500, 10500, 10500, 20800, 20800]
+Smallest paper PPO values: [224, 888, 1000, 1000, 1020, 2000, 2000, 2000, 2050, 3000]
+Smallest paper DQN values: [20, 46, 66, 232, 411, 543, 1000, 2000, 2000, 3000]
+
+=== 3. Table 1 (claim C1): 1-QVI-solvable vs PPO solves within 5M ===
+PPO solved (paper G.4)  False  True 
+1-QVI-solvable                      
+False                      36     15
+True                       24     80
+share 1-QVI overall 0.67; among PPO-solved 0.84
+
+PPO solved (dataset)  False  True 
+1-QVI-solvable                    
+False                    33     18
+True                     24     80
+share 1-QVI overall 0.67; among PPO-solved 0.82
+
+=== 4. Table 2 recomputed ===
+(A) paper G.4 numbers (validates our implementation against the printed Table 2)
+            Bound  PPO rho  PPO ratio  PPO AUROC  PPO acc  DQN rho  DQN ratio  DQN AUROC  DQN acc
+       Worst-case    0.239    7.2e+10       0.57    0.632    0.149   5.51e+10      0.675    0.761
+  Covering length    0.351   6.33e+06      0.783    0.723     0.27    3.9e+06       0.86    0.845
+              EPW    0.688   1.13e+05      0.781    0.748    0.583   7.97e+04      0.884    0.852
+              UCB     0.26       19.6      0.679    0.671    0.313       30.5       0.67    0.774
+Effective horizon    0.814       31.1      0.921    0.865     0.74         67      0.923    0.865
+    Other deep RL    0.772       2.32      0.922    0.877    0.773       3.22      0.886    0.839
+
+(B) paper empirical numbers + EH bound consistent with G.3/dataset
+            Bound  PPO rho  PPO ratio  PPO AUROC  PPO acc  DQN rho  DQN ratio  DQN AUROC  DQN acc
+       Worst-case    0.239    7.2e+10       0.57    0.632    0.149   5.51e+10      0.675    0.761
+  Covering length    0.351   6.33e+06      0.783    0.723     0.27    3.9e+06       0.86    0.845
+              EPW    0.688   1.13e+05      0.781    0.748    0.583   7.97e+04      0.884    0.852
+              UCB     0.26       19.6      0.679    0.671    0.313       30.5       0.67    0.774
+Effective horizon    0.803       31.1       0.91    0.871    0.746       85.1      0.897    0.839
+    Other deep RL    0.772       2.32      0.922    0.877    0.773       3.22      0.886    0.839
+
+(C) dataset summary.csv only
+            Bound  PPO rho  PPO ratio  PPO AUROC  PPO acc  DQN rho  DQN ratio  DQN AUROC  DQN acc
+       Worst-case   0.0846   6.19e+09      0.655    0.665    0.218   1.13e+08      0.676    0.677
+  Covering length    0.343   3.45e+06      0.813    0.774    0.231   1.16e+06      0.773    0.742
+              EPW    0.651   4.55e+04      0.854    0.806    0.631   8.61e+03      0.826    0.774
+              UCB    0.288       32.4      0.666    0.665    0.206       13.5      0.639    0.658
+Effective horizon    0.792       16.1      0.925    0.877    0.645       9.58      0.835    0.774
+    Other deep RL    0.712       10.3      0.898    0.865    0.711       10.3      0.893    0.852
+
+=== 5. Bootstrap (2000 resamples of MDPs): effective horizon vs EPW ===
+(A) PPO: Spearman diff 95% CI [0.04 0.23] (P>0: 1.00); AUROC diff 95% CI [0.09 0.2 ] (P>0: 1.00)
+(A) DQN: Spearman diff 95% CI [0.04 0.27] (P>0: 1.00); AUROC diff 95% CI [-0.01  0.09] (P>0: 0.94)
+(C) PPO: Spearman diff 95% CI [0.05 0.25] (P>0: 1.00); AUROC diff 95% CI [0.02 0.13] (P>0: 1.00)
+(C) DQN: Spearman diff 95% CI [-0.09  0.12] (P>0: 0.62); AUROC diff 95% CI [-0.05  0.07] (P>0: 0.62)

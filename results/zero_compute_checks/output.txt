@@ -1,0 +1,100 @@
+MDPs: 155; games (clusters): 65; largest clusters: {'atari:breakout': 8, 'atari:freeway': 8, 'atari:atlantis': 6, 'atari:pong': 6, 'procgen:jumper': 5}
+
+====================================================================================================
+A. Does the effective horizon beat simple features?  (Spearman over solved MDPs, AUROC for 'solved in 5M')
+====================================================================================================
+
+[paper]
+                        Predictor  PPO rho  PPO AUROC  DQN rho  DQN AUROC
+Effective horizon bound (T^2 A^H)     0.81       0.92     0.74       0.92
+              EPW bound (T^2 A^W)     0.69       0.78     0.58       0.88
+                          H alone     0.78       0.90     0.70       0.89
+                        T^2 alone     0.26       0.54     0.13       0.65
+                        Horizon T     0.26       0.54     0.13       0.65
+                        Actions A    -0.23       0.53    -0.03       0.46
+                         States S     0.19       0.66     0.26       0.62
+                    Min k (k-QVI)     0.35       0.75     0.45       0.66
+    1 / P(random episode optimal)     0.69       0.89     0.59       0.90
+  PPO: EH bound minus '1/P(random optimal)', Spearman diff, game-clustered 95% CI [+0.01, +0.25]; AUROC diff [-0.04, +0.10]
+  DQN: EH bound minus '1/P(random optimal)', Spearman diff, game-clustered 95% CI [-0.01, +0.31]; AUROC diff [-0.04, +0.09]
+
+[dataset]
+                        Predictor  PPO rho  PPO AUROC  DQN rho  DQN AUROC
+Effective horizon bound (T^2 A^H)     0.79       0.93     0.65       0.84
+              EPW bound (T^2 A^W)     0.65       0.85     0.63       0.83
+                          H alone     0.77       0.91     0.56       0.83
+                        T^2 alone     0.11       0.63     0.19       0.66
+                        Horizon T     0.11       0.63     0.19       0.66
+                        Actions A    -0.14       0.48    -0.07       0.43
+                         States S     0.25       0.62     0.14       0.59
+                    Min k (k-QVI)     0.40       0.72     0.31       0.60
+    1 / P(random episode optimal)     0.68       0.88     0.52       0.82
+  PPO: EH bound minus '1/P(random optimal)', Spearman diff, game-clustered 95% CI [-0.00, +0.23]; AUROC diff [-0.02, +0.12]
+  DQN: EH bound minus '1/P(random optimal)', Spearman diff, game-clustered 95% CI [-0.04, +0.31]; AUROC diff [-0.06, +0.10]
+
+====================================================================================================
+B. Is 'effective horizon beats EPW' robust?  95% CI of (EH - EPW) Spearman difference
+====================================================================================================
+
+[paper]
+  PPO: resample MDPs [+0.03, +0.23] | resample games [+0.03, +0.24]
+       drop MDPs with P(random optimal) >= 0.5 (n dropped = 3): rho EH 0.80 vs EPW 0.67, game-clustered CI [+0.03, +0.27]
+       drop MDPs with P(random optimal) >= 0.1 (n dropped = 11): rho EH 0.76 vs EPW 0.60, game-clustered CI [+0.03, +0.33]
+       partial Spearman controlling for T and A: EH 0.81, EPW 0.69
+  DQN: resample MDPs [+0.04, +0.27] | resample games [+0.01, +0.28]
+       drop MDPs with P(random optimal) >= 0.5 (n dropped = 3): rho EH 0.72 vs EPW 0.55, game-clustered CI [+0.03, +0.31]
+       drop MDPs with P(random optimal) >= 0.1 (n dropped = 11): rho EH 0.67 vs EPW 0.47, game-clustered CI [+0.03, +0.35]
+       partial Spearman controlling for T and A: EH 0.74, EPW 0.61
+
+[dataset]
+  PPO: resample MDPs [+0.05, +0.24] | resample games [+0.03, +0.28]
+       drop MDPs with P(random optimal) >= 0.5 (n dropped = 3): rho EH 0.78 vs EPW 0.63, game-clustered CI [+0.03, +0.30]
+       drop MDPs with P(random optimal) >= 0.1 (n dropped = 11): rho EH 0.74 vs EPW 0.56, game-clustered CI [+0.03, +0.36]
+       partial Spearman controlling for T and A: EH 0.80, EPW 0.71
+  DQN: resample MDPs [-0.09, +0.12] | resample games [-0.10, +0.13]
+       drop MDPs with P(random optimal) >= 0.5 (n dropped = 3): rho EH 0.62 vs EPW 0.60, game-clustered CI [-0.11, +0.15]
+       drop MDPs with P(random optimal) >= 0.1 (n dropped = 11): rho EH 0.53 vs EPW 0.52, game-clustered CI [-0.14, +0.16]
+       partial Spearman controlling for T and A: EH 0.63, EPW 0.62
+
+Per benchmark (Spearman over solved MDPs; n = solved MDPs)
+
+[paper]
+Benchmark Alg  n   EH  EPW  1/P(rand opt)     T
+    atari PPO 37 0.73 0.43           0.63  0.35
+    atari DQN 49 0.71 0.38           0.46  0.10
+  procgen PPO 32 0.87 0.87           0.91 -0.31
+  procgen DQN 42 0.81 0.87           0.88 -0.13
+ minigrid PPO 26 0.91 0.85           0.89   NaN
+ minigrid DQN 26 0.78 0.69           0.81   NaN
+
+[dataset]
+Benchmark Alg  n   EH  EPW  1/P(rand opt)     T
+    atari PPO 40 0.72 0.51           0.62  0.25
+    atari DQN 45 0.65 0.52           0.57  0.28
+  procgen PPO 36 0.87 0.83           0.90 -0.22
+  procgen DQN 37 0.63 0.68           0.73 -0.33
+ minigrid PPO 22 0.88 0.84           0.87   NaN
+ minigrid DQN 17 0.84 0.87           0.88   NaN
+
+====================================================================================================
+C. Table 3a (reward shaping) recomputed from the dataset
+====================================================================================================
+Shaped MDPs: 77 from 33 base MDPs
+Paper Table 3a: PPO  EH 0.48 / 2.4, EPW 0.20 / 2.1, no-change 0.00 / 1.3 (correl / median ratio)
+                DQN  EH 0.35 / 12,  EPW 0.70 / 12,  no-change 0.00 / 1.9
+
+PPO: solved with and without shaping n = 39 (from 22 base MDPs); excluded by the paper's filter: 13 rescued by shaping, 4 broken by shaping, 21 unsolved both
+          Predictor  Spearman        95% CI  Median ratio        95% CI 
+  Effective horizon      0.60  [0.35, 0.79]          2.95   [1.98, 3.52]
+                EPW     -0.04 [-0.37, 0.33]          5.49 [4.35, 530.88]
+No change (ratio 1)       NaN             -          2.40   [1.64, 3.04]
+  EH predicts the direction (faster / slower) correctly for 77% (38 with a nonzero prediction)
+  base MDP already at the dataset's measurement floor (1,005 steps): 5 of 39
+
+DQN: solved with and without shaping n = 26 (from 17 base MDPs); excluded by the paper's filter: 8 rescued by shaping, 6 broken by shaping, 37 unsolved both
+          Predictor  Spearman        95% CI  Median ratio        95% CI 
+  Effective horizon      0.20 [-0.19, 0.58]          2.16   [1.74, 3.08]
+                EPW      0.48  [0.01, 0.78]          1.90 [1.41, 650.52]
+No change (ratio 1)       NaN             -          1.53   [1.30, 2.00]
+  EH predicts the direction (faster / slower) correctly for 50% (25 with a nonzero prediction)
+  base MDP already at the dataset's measurement floor (~10,400 steps): 2 of 26

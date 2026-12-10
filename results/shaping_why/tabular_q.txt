@@ -1,0 +1,37 @@
+MiniGrid-DoorKey-6x6-v0: potential recovered from the authors' shaping, inconsistent transitions = 0
+MiniGrid-LavaCrossingS9N1-v0: potential recovered from the authors' shaping, inconsistent transitions = 0
+
+Tabular Q-learning, 2M steps, 5 seeds (median); goal shares are of training episodes (epsilon-greedy)
+             mdp         shaping    c  eps_decay  first_greedy_goal_median  solved_seeds  goal_share_end  goal_share_500k
+     DoorKey-6x6         authors -1.0     500000                       inf             0        0.000000         0.000000
+     DoorKey-6x6         authors -1.0    5000000                  509000.0             5        0.945115         0.003000
+     DoorKey-6x6         authors  0.0     500000                  373000.0             5        1.000000         0.999258
+     DoorKey-6x6         authors  0.0    5000000                  527000.0             5        0.986944         0.001000
+     DoorKey-6x6         authors  0.5     500000                   60000.0             5        1.000000         1.000000
+     DoorKey-6x6         authors  0.5    5000000                  256000.0             5        0.986241         0.031809
+     DoorKey-6x6         authors  1.0     500000                   60000.0             5        1.000000         1.000000
+     DoorKey-6x6         authors  1.0    5000000                  235000.0             5        0.985756         0.019920
+     DoorKey-6x6         authors  2.0     500000                   60000.0             5        1.000000         1.000000
+     DoorKey-6x6         authors  2.0    5000000                  226000.0             5        0.985002         0.030815
+     DoorKey-6x6 potential-based -1.0     500000                       inf             0        0.000000         0.000000
+     DoorKey-6x6 potential-based -1.0    5000000                  609000.0             5        0.986791         0.001000
+     DoorKey-6x6 potential-based  0.5     500000                   68000.0             5        1.000000         1.000000
+     DoorKey-6x6 potential-based  0.5    5000000                  235000.0             5        0.988406         0.029851
+     DoorKey-6x6 potential-based  1.0     500000                   68000.0             5        1.000000         1.000000
+     DoorKey-6x6 potential-based  1.0    5000000                  235000.0             5        0.989403         0.026866
+     DoorKey-6x6 potential-based  2.0     500000                   69000.0             5        1.000000         1.000000
+     DoorKey-6x6 potential-based  2.0    5000000                  240000.0             5        0.989418         0.031778
+LavaCrossingS9N1         authors  0.0     500000                   52000.0             5        1.000000         0.999202
+LavaCrossingS9N1         authors  0.0    5000000                   52000.0             5        0.915488         0.105198
+LavaCrossingS9N1         authors  0.5     500000                   19000.0             5        1.000000         0.999681
+LavaCrossingS9N1         authors  0.5    5000000                   19000.0             5        0.900567         0.103136
+LavaCrossingS9N1         authors  1.0     500000                   19000.0             5        1.000000         0.999521
+LavaCrossingS9N1         authors  1.0    5000000                   19000.0             5        0.900567         0.103136
+LavaCrossingS9N1         authors  2.0     500000                   19000.0             5        1.000000         0.999681
+LavaCrossingS9N1         authors  2.0    5000000                   19000.0             5        0.900567         0.103136
+LavaCrossingS9N1 potential-based  0.5     500000                   16000.0             5        1.000000         0.999201
+LavaCrossingS9N1 potential-based  0.5    5000000                   20000.0             5        0.914820         0.103791
+LavaCrossingS9N1 potential-based  1.0     500000                  131000.0             5        1.000000         0.999362
+LavaCrossingS9N1 potential-based  1.0    5000000                  487000.0             5        0.917210         0.047031
+LavaCrossingS9N1 potential-based  2.0     500000                  333000.0             5        1.000000         0.999203
+LavaCrossingS9N1 potential-based  2.0    5000000                  964000.0             5        0.917368         0.037631

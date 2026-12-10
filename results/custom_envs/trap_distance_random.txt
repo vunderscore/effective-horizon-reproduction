@@ -1,0 +1,7 @@
+task                                  reaches goal  reaches decoy
+corridor M, decoy 2 behind (Sparse)          0.07%           0.0%
+corridor M, decoy 2 behind (Trap)            0.04%          46.4%
+corridor M, decoy 5 behind (Sparse)          0.07%           0.0%
+corridor M, decoy 5 behind (Trap)            0.03%          15.1%
+corridor M, decoy 8 behind (Sparse)          0.06%           0.0%
+corridor M, decoy 8 behind (Trap)            0.07%           3.2%

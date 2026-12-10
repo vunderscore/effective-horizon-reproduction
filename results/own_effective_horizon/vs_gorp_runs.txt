@@ -1,0 +1,32 @@
+{'mdp': 'DoorKey-5x5', 'm': 16, 'runs': 101, 'observed_success': 0.624, 'exact_uniform_ties': 0.639, 'z_uniform_ties': -0.31, 'exact_first_action_wins_ties': 0.479, 'z_first_action_wins_ties': 2.91}
+{'mdp': 'DoorKey-6x6', 'm': 128, 'runs': 101, 'observed_success': 0.515, 'exact_uniform_ties': 0.436, 'z_uniform_ties': 1.6, 'exact_first_action_wins_ties': 0.494, 'z_first_action_wins_ties': 0.42}
+{'mdp': 'DoorKey-8x8', 'm': 1666, 'runs': 101, 'observed_success': 0.317, 'exact_uniform_ties': 0.301, 'z_uniform_ties': 0.34, 'exact_first_action_wins_ties': 0.3, 'z_first_action_wins_ties': 0.37}
+{'mdp': 'Empty-16x16', 'm': 1042, 'runs': 101, 'observed_success': 0.505, 'exact_uniform_ties': 0.814, 'z_uniform_ties': -8.0, 'exact_first_action_wins_ties': 0.402, 'z_first_action_wins_ties': 2.11}
+{'mdp': 'Empty-5x5', 'm': 2, 'runs': 101, 'observed_success': 0.99, 'exact_uniform_ties': 0.998, 'z_uniform_ties': -1.57, 'exact_first_action_wins_ties': 0.984, 'z_first_action_wins_ties': 0.48}
+{'mdp': 'Empty-8x8', 'm': 3, 'runs': 101, 'observed_success': 0.644, 'exact_uniform_ties': 0.88, 'z_uniform_ties': -7.31, 'exact_first_action_wins_ties': 0.628, 'z_first_action_wins_ties': 0.32}
+{'mdp': 'FourRooms', 'm': 187, 'runs': 101, 'observed_success': 0.554, 'exact_uniform_ties': 0.511, 'z_uniform_ties': 0.88, 'exact_first_action_wins_ties': 0.502, 'z_first_action_wins_ties': 1.05}
+{'mdp': 'KeyCorridorS3R1', 'm': 50, 'runs': 101, 'observed_success': 0.505, 'exact_uniform_ties': 0.684, 'z_uniform_ties': -3.87, 'exact_first_action_wins_ties': 0.502, 'z_first_action_wins_ties': 0.05}
+{'mdp': 'LavaCrossingS9N1', 'm': 22, 'runs': 101, 'observed_success': 0.594, 'exact_uniform_ties': 0.482, 'z_uniform_ties': 2.26, 'exact_first_action_wins_ties': 0.566, 'z_first_action_wins_ties': 0.56}
+{'mdp': 'LavaGapS6', 'm': 4, 'runs': 101, 'observed_success': 0.525, 'exact_uniform_ties': 0.447, 'z_uniform_ties': 1.57, 'exact_first_action_wins_ties': 0.5, 'z_first_action_wins_ties': 0.5}
+{'mdp': 'MultiRoom-N2-S4', 'm': 2, 'runs': 101, 'observed_success': 0.693, 'exact_uniform_ties': 0.751, 'z_uniform_ties': -1.34, 'exact_first_action_wins_ties': 0.745, 'z_first_action_wins_ties': -1.21}
+{'mdp': 'ObstructedMaze-1Dl', 'm': 124, 'runs': 101, 'observed_success': 0.525, 'exact_uniform_ties': 0.455, 'z_uniform_ties': 1.4, 'exact_first_action_wins_ties': 0.477, 'z_first_action_wins_ties': 0.95}
+{'mdp': 'SimpleCrossingS9N1', 'm': 18, 'runs': 101, 'observed_success': 0.535, 'exact_uniform_ties': 0.523, 'z_uniform_ties': 0.24, 'exact_first_action_wins_ties': 0.549, 'z_first_action_wins_ties': -0.3}
+{'mdp': 'Unlock', 'm': 96, 'runs': 101, 'observed_success': 0.554, 'exact_uniform_ties': 0.673, 'z_uniform_ties': -2.54, 'exact_first_action_wins_ties': 0.535, 'z_first_action_wins_ties': 0.39}
+
+               mdp    m  runs  observed_success  exact_uniform_ties  z_uniform_ties  exact_first_action_wins_ties  z_first_action_wins_ties
+       DoorKey-5x5   16   101             0.624               0.639           -0.31                         0.479                      2.91
+       DoorKey-6x6  128   101             0.515               0.436            1.60                         0.494                      0.42
+       DoorKey-8x8 1666   101             0.317               0.301            0.34                         0.300                      0.37
+       Empty-16x16 1042   101             0.505               0.814           -8.00                         0.402                      2.11
+         Empty-5x5    2   101             0.990               0.998           -1.57                         0.984                      0.48
+         Empty-8x8    3   101             0.644               0.880           -7.31                         0.628                      0.32
+         FourRooms  187   101             0.554               0.511            0.88                         0.502                      1.05
+   KeyCorridorS3R1   50   101             0.505               0.684           -3.87                         0.502                      0.05
+  LavaCrossingS9N1   22   101             0.594               0.482            2.26                         0.566                      0.56
+         LavaGapS6    4   101             0.525               0.447            1.57                         0.500                      0.50
+   MultiRoom-N2-S4    2   101             0.693               0.751           -1.34                         0.745                     -1.21
+ObstructedMaze-1Dl  124   101             0.525               0.455            1.40                         0.477                      0.95
+SimpleCrossingS9N1   18   101             0.535               0.523            0.24                         0.549                     -0.30
+            Unlock   96   101             0.554               0.673           -2.54                         0.535                      0.39
+uniform_ties: |z| < 2 in 9 of 14 MDPs (about 95% expected if the probabilities are right); mean |observed - exact| = 0.095
+first_action_wins_ties: |z| < 2 in 12 of 14 MDPs (about 95% expected if the probabilities are right); mean |observed - exact| = 0.039

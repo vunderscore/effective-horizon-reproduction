@@ -1,0 +1,5 @@
+variant=double c=1.0 seed=2 steps=600000
+greedy totals over 10 episodes: {'key picked up': 10}
+goal reached in 0 of 10 greedy episodes
+Q(start) = [0.661, 0.655, 0.653, 0.654, 0.649, 0.651]  actual discounted return from start = 0.198
+first greedy episode actions: {'left': 2, 'pickup': 95, 'forward': 3}

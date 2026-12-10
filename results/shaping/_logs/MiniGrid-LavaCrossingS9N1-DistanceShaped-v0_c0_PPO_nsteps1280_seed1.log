@@ -1,0 +1,15 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+C:\Users\visha\anaconda3\envs\eh\lib\site-packages\gymnasium\envs\registration.py:513: DeprecationWarning: [33mWARN: The environment MiniGrid-ObstructedMaze-2Dlhb-v0 is out of date. You should consider upgrading to version `v1`.[0m
+  logger.deprecation(
+C:\Users\visha\anaconda3\envs\eh\lib\site-packages\gymnasium\envs\registration.py:513: DeprecationWarning: [33mWARN: The environment MiniGrid-ObstructedMaze-1Q-v0 is out of date. You should consider upgrading to version `v1`.[0m
+  logger.deprecation(
+C:\Users\visha\anaconda3\envs\eh\lib\site-packages\gymnasium\envs\registration.py:513: DeprecationWarning: [33mWARN: The environment MiniGrid-ObstructedMaze-2Q-v0 is out of date. You should consider upgrading to version `v1`.[0m
+  logger.deprecation(
+C:\Users\visha\anaconda3\envs\eh\lib\site-packages\gymnasium\envs\registration.py:513: DeprecationWarning: [33mWARN: The environment MiniGrid-ObstructedMaze-Full-v0 is out of date. You should consider upgrading to version `v1`.[0m
+  logger.deprecation(
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.21)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+{"env": "MiniGrid-LavaCrossingS9N1-DistanceShaped-v0", "algo": "PPO", "seed": 1, "steps": 633000, "wall_seconds": 1058.7, "steps_per_second": 597.9, "online_rules_first_step": {"R1": 431000, "R2": 317440, "R3": 304432, "R4": 433000}}

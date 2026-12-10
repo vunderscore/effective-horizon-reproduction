@@ -1,0 +1,135 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/root/eh-venv/lib/python3.10/site-packages/gymnasium/envs/registration.py:513: DeprecationWarning: [33mWARN: The environment MiniGrid-ObstructedMaze-2Dlhb-v0 is out of date. You should consider upgrading to version `v1`.[0m
+  logger.deprecation(
+/root/eh-venv/lib/python3.10/site-packages/gymnasium/envs/registration.py:513: DeprecationWarning: [33mWARN: The environment MiniGrid-ObstructedMaze-1Q-v0 is out of date. You should consider upgrading to version `v1`.[0m
+  logger.deprecation(
+/root/eh-venv/lib/python3.10/site-packages/gymnasium/envs/registration.py:513: DeprecationWarning: [33mWARN: The environment MiniGrid-ObstructedMaze-2Q-v0 is out of date. You should consider upgrading to version `v1`.[0m
+  logger.deprecation(
+/root/eh-venv/lib/python3.10/site-packages/gymnasium/envs/registration.py:513: DeprecationWarning: [33mWARN: The environment MiniGrid-ObstructedMaze-Full-v0 is out of date. You should consider upgrading to version `v1`.[0m
+  logger.deprecation(
+INFO - train_sb3 - Running command 'main'
+INFO - train_sb3 - Started run with ID "1"
+Logging to /root/check/rl/BRIDGE_MiniGrid-Empty-5x5-v0/logs/PPO/BRIDGE/MiniGrid-Empty-5x5-v0/MlpPolicy/2026-10-31_16-49-43/1
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 40.4     |
+|    ep_rew_mean     | 0.85     |
+|    ep_rew_median   | 1        |
+| time/              |          |
+|    fps             | 874      |
+|    iterations      | 1        |
+|    time_elapsed    | 1        |
+|    total_timesteps | 1024     |
+---------------------------------
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 43.1         |
+|    ep_rew_mean          | 0.925        |
+|    ep_rew_median        | 1            |
+| time/                   |              |
+|    fps                  | 737          |
+|    iterations           | 2            |
+|    time_elapsed         | 2            |
+|    total_timesteps      | 2048         |
+| train/                  |              |
+|    approx_kl            | 0.0011445533 |
+|    clip_fraction        | 0            |
+|    clip_range           | 0.1          |
+|    entropy_loss         | -1.1         |
+|    explained_variance   | -0.0335      |
+|    learning_rate        | 0.00025      |
+|    loss                 | 0.00229      |
+|    n_updates            | 4            |
+|    policy_gradient_loss | -0.00215     |
+|    value_loss           | 0.0416       |
+------------------------------------------
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 45.3         |
+|    ep_rew_mean          | 0.869        |
+|    ep_rew_median        | 1            |
+| time/                   |              |
+|    fps                  | 679          |
+|    iterations           | 3            |
+|    time_elapsed         | 4            |
+|    total_timesteps      | 3072         |
+| train/                  |              |
+|    approx_kl            | 0.0028372747 |
+|    clip_fraction        | 0.0303       |
+|    clip_range           | 0.1          |
+|    entropy_loss         | -1.09        |
+|    explained_variance   | 0.186        |
+|    learning_rate        | 0.00025      |
+|    loss                 | -0.00644     |
+|    n_updates            | 8            |
+|    policy_gradient_loss | -0.00184     |
+|    value_loss           | 0.0291       |
+------------------------------------------
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 47.9         |
+|    ep_rew_mean          | 0.852        |
+|    ep_rew_median        | 1            |
+| time/                   |              |
+|    fps                  | 719          |
+|    iterations           | 4            |
+|    time_elapsed         | 5            |
+|    total_timesteps      | 4096         |
+| train/                  |              |
+|    approx_kl            | 0.0048466185 |
+|    clip_fraction        | 0.225        |
+|    clip_range           | 0.1          |
+|    entropy_loss         | -1.08        |
+|    explained_variance   | 0.00692      |
+|    learning_rate        | 0.00025      |
+|    loss                 | -0.0047      |
+|    n_updates            | 12           |
+|    policy_gradient_loss | -0.00295     |
+|    value_loss           | 0.02         |
+------------------------------------------
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 48.9         |
+|    ep_rew_mean          | 0.847        |
+|    ep_rew_median        | 1            |
+| time/                   |              |
+|    fps                  | 693          |
+|    iterations           | 5            |
+|    time_elapsed         | 7            |
+|    total_timesteps      | 5120         |
+| train/                  |              |
+|    approx_kl            | 0.0019091817 |
+|    clip_fraction        | 0.0181       |
+|    clip_range           | 0.1          |
+|    entropy_loss         | -1.08        |
+|    explained_variance   | 0.203        |
+|    learning_rate        | 0.00025      |
+|    loss                 | -0.0107      |
+|    n_updates            | 16           |
+|    policy_gradient_loss | -0.00134     |
+|    value_loss           | 0.0132       |
+------------------------------------------
+Stopping training because the median reward 1.00 is above the threshold 1
+------------------------------------------
+| rollout/                |              |
+|    ep_rew_median        | 1            |
+| time/                   |              |
+|    total_timesteps      | 5272         |
+| train/                  |              |
+|    approx_kl            | 0.0027212957 |
+|    clip_fraction        | 0.136        |
+|    clip_range           | 0.1          |
+|    entropy_loss         | -1.06        |
+|    explained_variance   | 0.174        |
+|    learning_rate        | 0.00025      |
+|    loss                 | -0.00963     |
+|    n_updates            | 20           |
+|    policy_gradient_loss | -0.00301     |
+|    value_loss           | 0.0141       |
+------------------------------------------
+Saving final policy to /root/check/rl/BRIDGE_MiniGrid-Empty-5x5-v0/logs/PPO/BRIDGE/MiniGrid-Empty-5x5-v0/MlpPolicy/2026-10-31_16-49-43/1/policy.pt...
+INFO - train_sb3 - Result: {'policy_path': '/root/check/rl/BRIDGE_MiniGrid-Empty-5x5-v0/logs/PPO/BRIDGE/MiniGrid-Empty-5x5-v0/MlpPolicy/2026-10-31_16-49-43/1/policy.pt'}
+INFO - train_sb3 - Completed after 0:00:11

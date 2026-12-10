@@ -1,0 +1,5 @@
+numba==0.68.1
+numpy==1.26.4
+scipy
+pandas
+scikit-learn==1.7.2
