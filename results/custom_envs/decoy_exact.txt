@@ -1,0 +1,11 @@
+task                               decoy behind start    P(goal)  P(decoy)
+MiniGrid-EHRCorridorS-Sparse                        -    11.343%      0.0%
+MiniGrid-EHRCorridorS-Trap                    2 cells    10.890%     46.4%
+MiniGrid-EHRCorridorM-Sparse                        -     0.051%      0.0%
+MiniGrid-EHRCorridorM-Trap                    2 cells     0.051%     46.3%
+MiniGrid-EHRCorridorL-Sparse                        -     0.000%      0.0%
+MiniGrid-EHRCorridorL-Trap                    2 cells     0.000%     46.3%
+MiniGrid-EHRCorridorMd5-Sparse                      -     0.051%      0.0%
+MiniGrid-EHRCorridorMd5-Trap                  5 cells     0.051%     14.6%
+MiniGrid-EHRCorridorMd8-Sparse                      -     0.051%      0.0%
+MiniGrid-EHRCorridorMd8-Trap                  8 cells     0.051%      3.2%

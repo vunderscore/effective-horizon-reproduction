@@ -14,7 +14,7 @@ The paper claims that one number per task, the **effective horizon H**, predicts
 
 | # | Claim we test | Verdict |
 |---|---|---|
-| 1 | The paper's Tables 1 and 2 reproduce | **Reproduced.** Our metric code recomputes both tables exactly from the paper's per-task numbers. Our 240 reruns of the released code match the paper (median ratio 1.00× PPO, 1.03× DQN). The published dataset's DQN column is about 8× higher than both, for reasons we could not determine |
+| 1 | The paper's Tables 1 and 2 reproduce | **Reproduced.** Our metric code recomputes both tables exactly from the paper's per-task numbers. Our 240 reruns of the released code match the paper (median ratio 1.00× PPO, 1.03× DQN). The published dataset's DQN column is several times higher than both (6.7× the paper's over 98 tasks; 8× our reruns on the 8 tasks both solve), for reasons we could not determine |
 | 2 | "H predicts sample complexity better than earlier bounds" survives other definitions of "solved" | **Holds in direction, not significant.** H is the best of the paper's five bounds under all 7 rules (lead over EPW +0.10 to +0.15 Spearman), but every 95% interval includes 0 with 12 tasks. A power analysis shows this is expected even if the paper is right |
 | 3 | H predicts the effect of reward shaping | **Partly supported.** On the authors' own bonuses across 14 games (32 pairs, 600 runs), H predicts the direction of the effect more often than EPW or a random-play baseline (PPO 18/32 vs 12 and 11). It does not predict the size or ranking of effects, and it is wrong on bonuses we designed where random play is misleading |
 | 4 | H predicts difficulty on tasks we built (corridors, the paper's Figure 2 toys) | **Partly supported.** H is right where the paper argues it should be (delayed rewards; frequent small rewards). But it calls decoy tasks impossible that PPO solves, it overstates effect sizes, and the random-play baseline 1/P ranks the 18 tasks best |
@@ -74,6 +74,7 @@ Run every command below **from the repository root**. Analysis scripts print the
 | The comparison under rules R1–R8 on our reruns | `python analysis/table2_reruns.py` | `results/table2_reruns/output.txt` | [`claim1_2_reruns.md`](docs/claim1_2_reruns.md) |
 | Power: how many tasks are needed to see H beat EPW | `python analysis/power_claim2.py` | `results/power_claim2/output.txt` | [`uncertainty.md`](docs/uncertainty.md) |
 | Why the random-play baseline does so well | `python analysis/why_random_baseline.py` | `results/why_random_baseline/output.txt` | [`why_findings.md`](docs/why_findings.md) |
+| H vs 1/P and EPW per benchmark (paper's and dataset's numbers), game-clustered intervals | `python analysis/benchmark_h_vs_random.py` | `results/zero_compute_checks/benchmark_h_vs_random.txt` | [`poster_check.md`](docs/poster_check.md) |
 
 ### Claim 3: reward shaping
 
@@ -86,6 +87,7 @@ Run every command below **from the repository root**. Analysis scripts print the
 | Their theory values; why LavaCrossing gives H = ∞ | `analysis/run_scaled_shaping_julia.sh ~/data/kinds`; `python analysis/shaping_kinds_theory.py`; `python analysis/shaping_kinds_why.py` | `results/shaping_kinds/theory.txt`, `why.txt` | same |
 | Bonus-kind runs (160) and results | `python scripts/run_rerun_set.py --kinds`, then `python analysis/shaping_kinds_runs.py` | `results/shaping_kinds/runs.txt` | same |
 | The authors' bonuses on 14 games (set A, 600 runs): pre-flight check, runs, analysis | `python scripts/check_set_a.py`; `python scripts/run_rerun_set.py --bridge-shaped --jobs 10`; `python analysis/table3a_reruns.py` | `results/shaping_bridge/`, `results/table3a_reruns/output.txt` | [`claim3_authors_bonuses.md`](docs/claim3_authors_bonuses.md) |
+| Set A: is H's lead on direction more than chance? (game-level tests, constant-guess baselines) | `python analysis/claim3_direction_test.py` | `results/table3a_reruns/direction_test.txt` | [`poster_check.md`](docs/poster_check.md) |
 | Why DQN gets stuck (traces, Double DQN, time-out variants, tabular Q-learning, value gaps) | `dqn_shaping_trace.py`, `dqn_shaping_mechanism.py`, `shaping_dqn_behaviour.py`, `tabular_q_shaping.py`, `shaping_gap_profile.py`, `shaping_optimal_policy_check.py` (in `analysis/`; usage at the top of each) | `results/shaping_why/` | [`why_findings.md`](docs/why_findings.md) |
 | Seed intervals for Claims 3 and 4 | `python analysis/seed_bootstrap.py` | `results/uncertainty/output.txt` | [`uncertainty.md`](docs/uncertainty.md) |
 
@@ -98,6 +100,7 @@ Run every command below **from the repository root**. Analysis scripts print the
 | Theory values and predictions (written before training) | `python analysis/custom_theory.py` | `results/custom_envs/theory.txt`, `data/custom_mdps/summary.csv` | same |
 | Training runs (540 main + 110 optional) | `python scripts/run_rerun_set.py --custom`; `python scripts/run_rerun_set.py --extra` | `results/custom/` | same |
 | Results; optional tests (bump size, decoy distance) | `python analysis/custom_runs.py`; `python analysis/trap_distance_random.py`; `python analysis/optional_tests.py` | `results/custom_envs/runs.txt`, `trap_distance_random.txt`, `results/optional_tests/output.txt` | same |
+| Exact chance that random play reaches the goal or the decoy, all corridors | `python analysis/decoy_exact.py` | `results/custom_envs/decoy_exact.txt` | [`poster_check.md`](docs/poster_check.md) |
 | Our independent H implementation, vs the authors' bound and GORP runs | `python analysis/own_effective_horizon.py`; `python analysis/own_eh_vs_gorp_runs.py`; `python analysis/own_eh_table2.py` | `results/own_effective_horizon/` | [`own_effective_horizon.md`](docs/own_effective_horizon.md) |
 
 ### Training tools
