@@ -24,7 +24,7 @@ Sample complexity = median over seeds, min over settings, as in the paper.
 3. **"Effective horizon beats the other bounds" holds under every rule, but 12 MDPs are too few to be sure.**
    - Of the five bounds in the paper's Table 2, the effective-horizon bound has the highest Spearman correlation under every rule, for both algorithms: PPO 0.79–0.87, DQN 0.86–0.94.
    - Its lead over EPW is +0.10 to +0.15 under every rule, for PPO and DQN. That is the same direction and size as on the paper's numbers (+0.07, +0.10).
-   - Game-clustered 95% CIs include 0 (for example, DQN R3: +0.14, CI [−0.02, +0.63]).
+   - Game-clustered 95% CIs include 0 (for example, DQN R3: +0.14, CI [−0.03, +0.69]).
    - The ranking of the bounds barely changes from rule to rule.
 4. **The dataset's "H does not beat EPW for DQN" result does not reappear in our runs.** On the dataset's DQN numbers the difference is −0.02. On ours it is +0.10 to +0.15 under all four rules. Together with point 1, this suggests that earlier finding comes from the dataset's DQN numbers, not from DQN itself.
 5. **The simple baseline 1/P(random episode optimal) is as good as the effective horizon** on these 12 MDPs. Under every rule the two are within ±0.07 Spearman.
@@ -41,8 +41,11 @@ We added three rules computed from the same logs (no new runs):
 | R6 (paper's text) | 0.72× | 0.86× |
 | R8 (released code) | 1.00× | 1.03× |
 
-- **R6 equals R2 in every run**, because the training-episode check always fires before the greedy evaluation.
-- **R8 equals R3**, because the 10k evaluation never fires first.
+- **R6 equals R2 in every PPO run and in 76 of the 120 DQN runs.**
+  - In the other 44 DQN runs, mostly with the slow ε decay, the greedy evaluation fires first.
+  - After taking the median of 5 seeds and the better setting, R6 and R2 differ only on DQN DoorKey-8x8 and Empty-16x16, by less than 0.5%.
+- **R8 gives the same aggregated numbers as R3 for all 24 task–algorithm pairs.** In 44 DQN runs (41 with the slow ε decay) the 10k evaluation fires first, but the aggregated numbers are unchanged.
+- *(Corrected 13 Dec: this section first said "in every run" and "never fires first". Counts: `results/reruns/runs_scored.csv`.)*
 - So the **paper's tables match the released code's rule, not the rule its text describes**. The text's rule would give somewhat smaller numbers (0.7–0.9×).
 - The conclusions do not change: EH − EPW is +0.15 (R6) and +0.15 / +0.14 (R8, PPO / DQN). The CIs still include 0.
 - Greedy evaluation every 10k steps (R7, close to the follow-up paper's rule) gives DQN numbers of only 0.18× the dataset. So that rule does **not** explain the dataset's DQN values either.

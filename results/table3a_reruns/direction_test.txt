@@ -1,0 +1,41 @@
+Pairs: 32 from 14 base games (as in results/table3a_reruns/output.txt).
+Direction rule: faster / same / slower / unsolved, 25% band; resampling: 10,000 draws of whole games.
+
+===== PPO, rule R3 (main): 32 pairs with a direction to get right
+  measured: faster 10, same 11, slower 3, unsolved shaped 8
+  pairs right: H 18, EPW 12, 1/P 11, always same 11, always faster 10, always slower 11
+  H minus ...          diff   share [95% interval, by game]   H-only/other-only   sign-flip p (2-sided / H better)   McNemar p
+  EPW                         +6/32  +0.19 [-0.14, +0.45]             13 / 7              0.383 / 0.191                  0.263
+  1/P                         +7/32  +0.22 [-0.14, +0.52]             15 / 8              0.324 / 0.162                  0.210
+  always same (best constant)  +7/32  +0.22 [-0.15, +0.52]             15 / 8              0.324 / 0.162                  0.210
+
+===== DQN, rule R3 (main): 32 pairs with a direction to get right
+  measured: faster 5, rescued (faster) 1, same 5, slower 10, unsolved shaped 11
+  pairs right: H 15, EPW 7, 1/P 5, always same 5, always faster 6, always slower 21
+  H minus ...          diff   share [95% interval, by game]   H-only/other-only   sign-flip p (2-sided / H better)   McNemar p
+  EPW                         +8/32  +0.25 [+0.04, +0.49]             12 / 4              0.109 / 0.055                  0.077
+  1/P                        +10/32  +0.31 [+0.10, +0.56]             13 / 3              0.035 / 0.018                  0.021
+  always same                +10/32  +0.31 [+0.10, +0.56]             13 / 3              0.035 / 0.018                  0.021
+  always slower (best constant)  -6/32  -0.19 [-0.39, +0.08]              4 / 10             0.285 / 0.941                  0.180
+
+===== PPO, rule R1 (check): 32 pairs with a direction to get right
+  measured: faster 9, same 11, slower 4, unsolved shaped 8
+  pairs right: H 16, EPW 10, 1/P 11, always same 11, always faster 9, always slower 12
+  H minus ...          diff   share [95% interval, by game]   H-only/other-only   sign-flip p (2-sided / H better)   McNemar p
+  EPW                         +6/32  +0.19 [-0.14, +0.45]             13 / 7              0.383 / 0.191                  0.263
+  1/P                         +5/32  +0.16 [-0.22, +0.46]             14 / 9              0.514 / 0.257                  0.405
+  always same                 +5/32  +0.16 [-0.22, +0.46]             14 / 9              0.514 / 0.257                  0.405
+  always slower (best constant)  +4/32  +0.12 [-0.07, +0.38]              8 / 4              0.500 / 0.250                  0.388
+
+===== DQN, rule R1 (check): 32 pairs with a direction to get right
+  measured: faster 8, same 3, slower 10, unsolved shaped 11
+  pairs right: H 14, EPW 9, 1/P 3, always same 3, always faster 8, always slower 21
+  H minus ...          diff   share [95% interval, by game]   H-only/other-only   sign-flip p (2-sided / H better)   McNemar p
+  EPW                         +5/32  +0.16 [-0.12, +0.41]             11 / 6              0.500 / 0.250                  0.332
+  1/P                        +11/32  +0.34 [+0.16, +0.58]             13 / 2              0.008 / 0.004                  0.007
+  always same                +11/32  +0.34 [+0.16, +0.57]             13 / 2              0.008 / 0.004                  0.007
+  always slower (best constant)  -7/32  -0.22 [-0.41, +0.00]              3 / 10             0.180 / 0.973                  0.092
+
+Reading: a sign-flip p below 0.05 means a lead this large would be unlikely if H and the other predictor
+were equally good at calling the direction. The one-sided value tests the direction fixed in advance
+(prediction 1: H beats EPW and 1/P); the comparison with the constant guesses was added afterwards.

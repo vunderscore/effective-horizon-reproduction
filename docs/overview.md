@@ -17,9 +17,9 @@ The paper's claims:
 
 | # | What we tested | Verdict | Key numbers |
 |---|---|---|---|
-| 1 | The paper's Tables 1–2 can be regenerated | **Reproduced** | Our metric code recomputes both tables exactly from the paper's own per-task numbers. 240 reruns match the paper: 1.00× PPO, 1.03× DQN. The published dataset's DQN numbers are about 8× off, cause unknown |
+| 1 | The paper's Tables 1–2 can be regenerated | **Reproduced** | Our metric code recomputes both tables exactly from the paper's own per-task numbers. 240 reruns match the paper: 1.00× PPO, 1.03× DQN. The published dataset's DQN numbers are 6.7× the paper's (98 tasks) and 8× our reruns (8 tasks), cause unknown |
 | 2 | "H beats earlier bounds" survives other "solved" rules | **Holds in direction, not significant** | H is best under all 7 rules, leading EPW by +0.10 to +0.15 Spearman. Every interval includes 0 with 12 tasks. A power check shows even all 33 MiniGrid tasks could not make it significant |
-| 3 | H predicts what a reward bonus does | **Partly supported** | Two games where we varied the bonus ourselves: H gets the direction wrong. The authors' own bonuses on 14 games (600 runs): H gets the direction right most often (PPO 18/32, DQN 15/32; EPW 12/7, 1/P 11/5), but its ranking is not significant (PPO 0.37) and "no change" sizes effects better. DQN gets stuck on every key-pickup bonus (11/12 pairs) |
+| 3 | H predicts what a reward bonus does | **Partly supported** | Two games where we varied the bonus ourselves: H gets the direction wrong. The authors' own bonuses on 14 games (600 runs): H gets the direction right most often (PPO 18/32, DQN 15/32; EPW 12/7, 1/P 11/5), but its ranking is not significant (PPO 0.37) and "no change" sizes effects better. DQN gets stuck on key-pickup bonuses (11 of 12 pairs) |
 | 4 | H predicts difficulty on tasks we built (corridors, the paper's Figure 2 toys) | **Partly supported** | H beats EPW on delayed rewards and beats 1/P on frequent rewards. It wrongly calls decoy tasks impossible, and it overstates effect sizes. Over the 18 tasks, 1/P ranks difficulty best (+0.92 vs H +0.16, PPO) |
 
 **In one sentence:** the paper's numbers reproduce, but its main idea holds only in a weaker form. H points the right way more often than older measures, yet it is fooled when random play is misleading, cannot see learner-specific failures (DQN), and on MiniGrid is almost the same as "how often a random player wins".
@@ -56,6 +56,7 @@ The paper's claims:
 | [`claim4_custom_tasks.md`](claim4_custom_tasks.md) | Claim 4: our 18 tasks, the toy shortcut, decoy distance |
 | [`own_effective_horizon.md`](own_effective_horizon.md) | Our independent H implementation |
 | [`uncertainty.md`](uncertainty.md) | Seed intervals; power for Claim 2 |
+| [`poster_check.md`](poster_check.md) | Check of the poster numbers (13 Dec); tests of Claim 3's direction lead and of H vs 1/P per benchmark |
 | [`lab_notebook.md`](lab_notebook.md) | Dated record of every step and decision |
 
 ## Mistakes we found and fixed
