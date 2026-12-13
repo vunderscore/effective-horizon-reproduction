@@ -1,6 +1,6 @@
 # Check of the poster numbers and the handoff notes
 
-*13 Dec 2026, before printing (poster session Tue 15 Dec, morning). Every number in the handoff notes of 13 Dec was traced to a file in this repository; the poster PDF itself and `FACTS.md` / `HANDOVER.md` are not in the repository, so poster wording is checked as quoted in the handoff. Three new zero-compute tests were added (section 3). Nothing here needed new training.*
+*13 Dec 2026, before printing (poster session Tue 15 Dec, morning). Every number in the handoff notes of 13 Dec was traced to a file in this repository. Sections 1–5 check the poster wording as the handoff quotes it. Later the same day the poster PDF, `FACTS.md` and `HANDOVER.md` were shared (not in the repository); sections 6 and 7 check them line by line. Three new zero-compute tests were added (section 3). Nothing here needed new training.*
 
 ## Summary
 
@@ -13,6 +13,7 @@
   - For DQN, the constant guess "slower" beats H.
   - 1/P predicts "no change" for every bonus pair, so it cannot compete there.
 - **One wrong detail in the handoff:** "18 corridor tasks" should be 9 corridors + 9 toys.
+- **The poster PDF (section 6):** besides the panel 03 headline, panel 01's chart needs labels. Its blue dots are both algorithms, but the orange dataset points are DQN only.
 - **No GPU is needed** (section 5).
 
 ## 1. The five items of the handoff review
@@ -70,7 +71,9 @@ So "about 8× higher than both" (`README.md:17`, fixed in this branch) and "abou
 
 What this shows:
 - **PPO: the lead is within chance.** 18 vs 12 could easily arise if H and EPW were equally good. R1 gives the same picture (16 vs 10 and 11).
-- **1/P cannot see these bonuses.** It predicts "no change" for all 32 pairs: the authors' bonuses leave the set of optimal games unchanged, so P does not move. Its 11 is the "always same" score.
+- **1/P hardly sees these bonuses.** It predicts "no change" for all 32 pairs, so its 11 is the "always same" score.
+  - P is identical for 23 pairs.
+  - For the 9 door-opening bonuses it falls slightly (1/P up 6–15%), still inside the 25% band. A random game that closes a door again no longer gets the best shaped score.
 - **EPW never predicts "slower"** (10 faster, 22 same). H is the only predictor that can call a slowdown, and that is where most of its extra hits come from:
   - against EPW, 8 of H's 13 extra hits for PPO are pairs the bonus slowed or left unsolved; 4 are speed-ups that EPW called "same";
   - for DQN, 11 of its 12 extra hits are slowed or unsolved pairs;
@@ -134,10 +137,72 @@ The warnings printed on stderr were the same in both.
 - That is the honest remaining gap, but it is expensive. One task is 20 runs (2 algorithms × 2 settings × 5 seeds) of up to 5M steps. The frame-skip of 30 makes stepping the emulator CPU-bound even with a GPU, so a rough estimate is tens of GPU-hours per task.
 - That is not realistic before the 18 Dec report and not needed for it. Put it in "future work".
 
-## 6. Changes in this branch
+## 6. The poster itself, line by line (PDF of 13 Dec)
+
+The PDF is one image with a text layer. Every text block and every plotted value was read off the image and compared with the files named below.
+
+### Must change before printing
+
+| Where | Poster says | Problem | Change to |
+|---|---|---|---|
+| Panel 03 headline | "H calls which way bonuses act. Not how much." | Breaks `FACTS.md` wording rule 2 ("18 of 32 is just over half … not 'H predicts the direction'"). The lead is also not significant (section 3.1) | "H calls the direction more often. / Not significantly. Not how much." |
+| Panel 01 chart | Blue "Our reruns": 23 points, both algorithms (the dots at 1k, 16k, 36k, 70k and 835k paper steps exist only in the PPO column). Orange "Published dataset": DQN only (8 points + 4 triangles). Nothing says so | A reader takes the dataset as off for both algorithms. For PPO the dataset matches the paper (median dataset ÷ paper 1.00 over 89 tasks, `results/dataset_comparison/output.txt:25`) | Label "Published dataset (DQN)" and "Our reruns (PPO + DQN)", or plot only the 12 DQN reruns |
+| Panel 01 band | "DATASET: 'NEVER SOLVED' · 4 TASKS" | `inf` in the dataset means not solved within the paper's 5M steps | "DQN DATASET: UNSOLVED IN 5M STEPS · 4 TASKS" |
+
+### Should change (one line each)
+
+| Where | Poster says | Problem | Change to |
+|---|---|---|---|
+| Panel 03 caption | – | The chart alone suggests H is good at direction | Add: "PPO's lead is within chance (p = 0.19); for DQN, always guessing 'slower' scores 21." |
+| Panel 03 chart | Dotted "HALF" line | `HANDOVER.md` says to draw no chance line: there are four outcomes, so there is no 50% level. The useful reference is the best fixed guess: PPO 11 ("same"), DQN 21 ("slower") | Remove it, or mark the fixed guesses instead |
+| Panel 04 caption | "not EPW's 10¹¹×" | EPW predicts 256× / 2.6×10⁵× / 2.8×10¹¹× for lengths 5 / 10 / 20. 10¹¹ is only the length-20 case (`results/custom_envs/runs.txt:65-69`) | "not EPW's up to 10¹¹×" |
+| Panel 04, Coins row | "PPO 11× faster on large" | The panel shows EPW's size error but not H's, although "overstates effect sizes" is part of the Claim 4 verdict. Here H predicts 1.5×10⁶× faster (`runs.txt:63`) | "PPO 11× faster on large (H: 10⁶×)" |
+
+### Optional
+
+- 46% (tile and blue box): "(decoy 2 cells behind the start)". The Trap drawing already shows the distance.
+- Panel 01 axes: a decade on the y-axis is about a quarter of a decade on the x-axis. So y = x runs at about 14°, and every gap looks 4× smaller than it is. Equal decades would make y = x a 45° line.
+
+### Talking points this check turned up
+
+- **Two blue dots sit near the 10× line.** These are Empty-5x5: PPO 5.2× and DQN 24× the paper. The code's rule needs 100 finished games, so on this easy task it measures the time to play 100 games (about 5,300 steps), not learning (`report/interim_report.md`, Claim 2). The median ratios (1.00× / 1.03×) are not affected.
+- **Coins: H is right on the medium and large corridors.** On the small one it predicts 2.8× harder, and nothing changes (`runs.txt:39,59`). EPW gets the same two right (it says "easier" for all three sizes). So Coins separates H and EPW from 1/P, which says "same", not H from EPW.
+- **Large Trap:** PPO doesn't solve it within 2M, though it solves the large Sparse corridor (1.08M steps). There H's "impossible" matches; "fooled" applies to the small and medium traps.
+- **Decoy further away:** at 8 cells only 3.2% of random games reach the decoy, and H still says impossible. Random play reaches the goal even less often (0.05% in the medium corridor, `results/custom_envs/decoy_exact.txt`).
+- **"R2 Paper's text rule":** strictly, the text describes R6 = R1 or R2. After aggregation R6 equals R2 on 22 of 24 task–algorithm pairs (the other 2 differ by less than 0.5%), so the chart is fine.
+
+### Checked and right
+
+- **Header and tiles:** title and subtitle (1,830 runs), method line, and all four tiles (1.00×; 6.7× over 98 tasks; 0–2%; 46%).
+- **Panel 00:** H = k + log_A m, T²·A^H, and the definitions of EPW and 1/P. The tree has 3 actions, 9 two-step sequences and 3 random games each.
+- **Panel 01:** the caption (240 reruns, 1.00× / 1.03×) and every plotted point, against `results/reruns/aggregated.csv` and G.4.
+- **Panel 02:** all 8 plotted intervals match `results/table2_reruns/output.txt` within reading precision. "+0.10 to +0.15 under all 7" and "every interval crosses 0" are right.
+- **Panel 03:** the bars (18 / 12 / 11 and 15 / 7 / 5) and "11 of 12".
+- **Panel 04:** 11× on large Coins; PPO solves the small and medium Trap; 1.2–1.8×; +0.92 / +0.36 / +0.16 on the 18 designed tasks, with the required caveat.
+- **Bottom:** the blue box; lessons 01–03 ("6.7× apart overall" already says between what); limits; references (arXiv 2304.09853, Zenodo 10966777, commit 1a83eb7); and the AI-use line.
+
+## 7. FACTS.md and HANDOVER.md
+
+Almost every number in `FACTS.md` traces to the file it names. Corrections:
+
+| Where | Says | Should say | Source |
+|---|---|---|---|
+| FACTS §4, "Why is the dataset 8× off?" | "the closest gives 0.18×" | "the closest rule (R4) gives 0.19×". 0.18× is R7, the 10k-step greedy check | `results/table2_reruns/output.txt:59` |
+| FACTS §2 rule 9 and §4; HANDOVER §2, Claim 1 | "Dataset 8×", "about 8× higher" | The poster says 6.7×. Say which comparison: 6.7× the paper's (98 tasks), 8.5× our reruns (8 tasks) | section 1 |
+| FACTS §1, bump test | "bump size 0.01 / 0.03 / 0.05 / 0.10" | These are the noise sd. The typical bump is √2 larger (0.014 / 0.042 / 0.071 / 0.141), against a true per-step rise of 0.029 | `results/optional_tests/output.txt`, section 1 |
+| HANDOVER §4 | "No 'chance' line" | The poster's HALF line works as one (section 6) | – |
+
+`FACTS.md` (10 Dec) predates the Claim 3 test. Add: "H's lead on direction is not significant for PPO (one-sided p = 0.19 vs EPW); for DQN, always guessing 'slower' scores 21 of 32" (`results/table3a_reruns/direction_test.txt`).
+
+This check also fixed two small errors in the repository's docs:
+- **"In every run".** `docs/claim1_2_reruns.md` and `docs/why_findings.md` said R6 equals R2 and R8 equals R3 "in every run". Per run, each pair differs in 44 of the 240 runs, all DQN and mostly with the slow ε decay. The aggregated numbers are identical (R8) or within 0.5% (R6), so no conclusion changes.
+- **A stale interval.** `docs/claim1_2_reruns.md` quoted the DQN R3 interval as [−0.02, +0.63]; the current output says [−0.03, +0.69], which is the one the poster uses.
+
+## 8. Changes in this branch
 
 - New: `analysis/claim3_direction_test.py`, `analysis/benchmark_h_vs_random.py`, `analysis/decoy_exact.py` and their outputs; this note.
 - `README.md`: the dataset-gap sentence and the reproduce tables (new scripts).
 - `docs/overview.md`: the dataset-gap sentence, "every key-pickup bonus (11/12)" → "key-pickup bonuses (11 of 12)", and the reading-order table.
 - `setup/requirements-analysis.txt`: added `gymnasium` and `minigrid` (needed by `custom_theory.py`), and pinned pandas and scipy to the tested versions.
+- `docs/claim1_2_reruns.md`, `docs/why_findings.md`: "R6 equals R2 / R8 equals R3 in every run" corrected (section 7), and the stale DQN R3 interval.
 - Not changed: `report/interim_report.md` (dated, already given to the TA). Its line 189 ("about 8× the paper's") and line 48 ("0.18×") should be corrected in the final report.

@@ -20,8 +20,8 @@
 (To do: show the R3 "100 episodes" floor and the greedy-evaluation lag directly from episode counts.)
 
 So far:
-- The paper's text rule (R6) is always reached through its training-episode half (R2).
-- The released code's full rule (R8) is always reached through its median half (R3).
+- The paper's text rule (R6) is reached through its training-episode half (R2) in every PPO run and in 76 of 120 DQN runs. The aggregated numbers differ by less than 0.5%.
+- The released code's full rule (R8) gives the same aggregated numbers as its median half (R3) for every task. In 44 DQN runs the 10k-step greedy check fires first.
 - The paper's tables match R8 (1.00×), not R6 (0.7–0.9×). See `docs/claim1_2_reruns.md`.
 
 ## Claim 3: why does DQN get stuck on shaped DoorKey?
