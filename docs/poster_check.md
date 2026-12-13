@@ -141,11 +141,13 @@ The warnings printed on stderr were the same in both.
 
 The PDF is one image with a text layer. Every text block and every plotted value was read off the image and compared with the files named below.
 
+**Applied on 13 Dec.** All "Must" and "Should" changes below are in the revised poster PDF (an edited copy of the image, in the poster's own fonts, Geist and Geist Mono). The "Optional" ones are not. The revised PDF has no OCR text layer.
+
 ### Must change before printing
 
 | Where | Poster says | Problem | Change to |
 |---|---|---|---|
-| Panel 03 headline | "H calls which way bonuses act. Not how much." | Breaks `FACTS.md` wording rule 2 ("18 of 32 is just over half … not 'H predicts the direction'"). The lead is also not significant (section 3.1) | "H calls the direction more often. / Not significantly. Not how much." |
+| Panel 03 headline | "H calls which way bonuses act. Not how much." | Breaks `FACTS.md` wording rule 2 ("18 of 32 is just over half … not 'H predicts the direction'"). The lead is also not significant (section 3.1) | "H calls the direction more often. / Not reliably. Not how much." ("Not significantly" would be wrong for DQN against 1/P, p = 0.018; "reliably" covers both: within chance for PPO, beaten by a constant guess for DQN) |
 | Panel 01 chart | Blue "Our reruns": 23 points, both algorithms (the dots at 1k, 16k, 36k, 70k and 835k paper steps exist only in the PPO column). Orange "Published dataset": DQN only (8 points + 4 triangles). Nothing says so | A reader takes the dataset as off for both algorithms. For PPO the dataset matches the paper (median dataset ÷ paper 1.00 over 89 tasks, `results/dataset_comparison/output.txt:25`) | Label "Published dataset (DQN)" and "Our reruns (PPO + DQN)", or plot only the 12 DQN reruns |
 | Panel 01 band | "DATASET: 'NEVER SOLVED' · 4 TASKS" | `inf` in the dataset means not solved within the paper's 5M steps | "DQN DATASET: UNSOLVED IN 5M STEPS · 4 TASKS" |
 
@@ -153,7 +155,7 @@ The PDF is one image with a text layer. Every text block and every plotted value
 
 | Where | Poster says | Problem | Change to |
 |---|---|---|---|
-| Panel 03 caption | – | The chart alone suggests H is good at direction | Add: "PPO's lead is within chance (p = 0.19); for DQN, always guessing 'slower' scores 21." |
+| Panel 03 caption | – | The chart alone suggests H is good at direction | Add: "PPO's lead is within chance (p = 0.19); for DQN, always guessing 'slower' scores 21 of 32." |
 | Panel 03 chart | Dotted "HALF" line | `HANDOVER.md` says to draw no chance line: there are four outcomes, so there is no 50% level. The useful reference is the best fixed guess: PPO 11 ("same"), DQN 21 ("slower") | Remove it, or mark the fixed guesses instead |
 | Panel 04 caption | "not EPW's 10¹¹×" | EPW predicts 256× / 2.6×10⁵× / 2.8×10¹¹× for lengths 5 / 10 / 20. 10¹¹ is only the length-20 case (`results/custom_envs/runs.txt:65-69`) | "not EPW's up to 10¹¹×" |
 | Panel 04, Coins row | "PPO 11× faster on large" | The panel shows EPW's size error but not H's, although "overstates effect sizes" is part of the Claim 4 verdict. Here H predicts 1.5×10⁶× faster (`runs.txt:63`) | "PPO 11× faster on large (H: 10⁶×)" |
@@ -205,4 +207,5 @@ This check also fixed two small errors in the repository's docs:
 - `docs/overview.md`: the dataset-gap sentence, "every key-pickup bonus (11/12)" → "key-pickup bonuses (11 of 12)", and the reading-order table.
 - `setup/requirements-analysis.txt`: added `gymnasium` and `minigrid` (needed by `custom_theory.py`), and pinned pandas and scipy to the tested versions.
 - `docs/claim1_2_reruns.md`, `docs/why_findings.md`: "R6 equals R2 / R8 equals R3 in every run" corrected (section 7), and the stale DQN R3 interval.
+- `docs/poster_check.md` (13 Dec, later): the panel 03 headline is "Not reliably" instead of "Not significantly" (see the table in section 6), and the fixes are marked as applied to the poster.
 - Not changed: `report/interim_report.md` (dated, already given to the TA). Its line 189 ("about 8× the paper's") and line 48 ("0.18×") should be corrected in the final report.
