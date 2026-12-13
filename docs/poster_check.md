@@ -141,7 +141,7 @@ The warnings printed on stderr were the same in both.
 
 The PDF is one image with a text layer. Every text block and every plotted value was read off the image and compared with the files named below.
 
-**Applied on 13 Dec.** All "Must" and "Should" changes below are in the revised poster PDF (an edited copy of the image, in the poster's own fonts, Geist and Geist Mono). The "Optional" ones are not. The revised PDF has no OCR text layer.
+**Applied on 13 Dec.** All "Must" and "Should" changes below are in the revised poster PDF (an edited copy of the image, in the poster's own fonts, Geist and Geist Mono). The "Optional" ones are not. The revised PDF has no OCR text layer. Later the same day, the group dropped the panel 03 caption addition to keep the panel short (its numbers stand; say them aloud if asked) and changed the header from "Autumn 2026" to "Fall 2026", which is UZH's own name for the semester.
 
 ### Must change before printing
 
